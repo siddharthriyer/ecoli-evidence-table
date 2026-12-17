@@ -488,9 +488,8 @@ function openDrawer(r){
 
   const nb = neighbourhood(r);
   if (nb) h += `<div class="sect"><h3>Neighbourhood</h3>${nb}
-    <p style="color:var(--sub);font-size:12px;margin-top:4px">Forward strand above the line,
-    reverse below; colour is the knowledge verdict, grey is a non-coding or pseudogene locus.
-    Click a neighbour to open it.</p></div>`;
+    <p style="color:var(--sub);font-size:12px;margin-top:4px">A grey colour indicates a
+    non-coding or pseudogene locus. Clicking a neighbouring gene will open its entry.</p></div>`;
 
   h += `<div class="sect"><h3>Protein sequence</h3>
     <div id="seqwrap"><p style="color:var(--faint)">Loading…</p></div></div>`;
