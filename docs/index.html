@@ -238,7 +238,11 @@ const fmt = n => n.toLocaleString("en-US");
 /* ---------- load ---------- */
 let LOCI = [], LOCI_AT = {}, SEQS = null, seqPending = null;
 
-const grab = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ": " + r.status); return r.json(); });
+// bumped whenever the data files change, so a returning visitor is not served a
+// stale genes.json out of the browser cache
+const DATA_VERSION = "2026-12-17a";
+const grab = u => fetch(u + "?v=" + DATA_VERSION)
+  .then(r => { if (!r.ok) throw new Error(u + ": " + r.status); return r.json(); });
 
 Promise.all([grab("genes.json"), grab("loci.json")])
   .then(([d, l]) => {
