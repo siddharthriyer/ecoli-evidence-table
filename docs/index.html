@@ -334,9 +334,7 @@ function apply(){
     return x.localeCompare(y, "en") * d;
   });
   drawDist(); paint();
-  $("status").textContent =
-    `${fmt(view.length)} of ${fmt(DATA.length)} genes shown` +
-    (view.length ? ` · ${fmt(view.filter(r => r.v === "Nothing at all").length)} with nothing at all` : "");
+  $("status").textContent = `${fmt(view.length)} of ${fmt(DATA.length)} genes shown`;
 }
 
 function drawDist(){
