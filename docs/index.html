@@ -236,10 +236,24 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;
 const fmt = n => n.toLocaleString("en-US");
 
 /* ---------- load ---------- */
-fetch("genes.json")
-  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(d => { DATA = d; boot(); })
-  .catch(e => { $("status").textContent = "Could not load genes.json (" + e.message + ")."; });
+let LOCI = [], LOCI_AT = {}, SEQS = null, seqPending = null;
+
+const grab = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ": " + r.status); return r.json(); });
+
+Promise.all([grab("genes.json"), grab("loci.json")])
+  .then(([d, l]) => {
+    DATA = d; LOCI = l;
+    LOCI.forEach((x, i) => LOCI_AT[x[0]] = i);
+    boot();
+  })
+  .catch(e => { $("status").textContent = "Could not load the data (" + e.message + ")."; });
+
+// sequences are 1.4 MB, so they load on the first gene opened, not at boot
+function loadSeqs(){
+  if (SEQS) return Promise.resolve(SEQS);
+  if (!seqPending) seqPending = grab("seqs.json").then(s => (SEQS = s));
+  return seqPending;
+}
 
 function boot(){
   DATA.forEach(r => { r._s = [r.g, r.b, r.acc, r.n, r.fam, r.pf].join(" ").toLowerCase(); });
@@ -363,6 +377,66 @@ function paint(){
     el.addEventListener("click", () => openDrawer(view[+el.dataset.i])));
 }
 
+/* ---------- neighbourhood map ---------- */
+const KINDCOL = {tRNA:"var(--faint)", rRNA:"var(--faint)", ncRNA:"var(--faint)",
+                 pseudo:"var(--faint)", other:"var(--faint)"};
+
+function neighbourhood(r){
+  const i = LOCI_AT[r.b];
+  if (i == null) return "";
+  const W = 400, H = 118, PAD = 10, AX = 62;
+  const from = Math.max(0, i - 4), to = Math.min(LOCI.length, i + 5);
+  const win = LOCI.slice(from, to);
+  const lo = win[0][2], hi = win[win.length - 1][3], span = hi - lo || 1;
+  const X = bp => PAD + (bp - lo) / span * (W - 2 * PAD);
+  const byB = Object.fromEntries(DATA.map(g => [g.b, g]));
+
+  let out = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img"
+    aria-label="Genes flanking ${esc(r.g)} on the chromosome">
+    <line x1="${PAD}" y1="${AX}" x2="${W-PAD}" y2="${AX}" stroke="var(--line)"/>`;
+
+  const lastRight = {up: -99, down: -99};        // keeps labels from colliding
+  for (const [b, name, st, en, strand, kind] of win){
+    const x1 = X(st), x2 = X(en), w = Math.max(x2 - x1, 3);
+    const fwd = strand === "+";
+    const y = fwd ? AX - 20 : AX + 6;          // forward above the axis, reverse below
+    const head = Math.min(7, w * 0.4);
+    const self = b === r.b;
+    const gene = byB[b];
+    const fill = gene ? VCOLOR[gene.v] : (KINDCOL[kind] || "var(--faint)");
+    const path = fwd
+      ? `M${x1},${y} L${x1+w-head},${y} L${x1+w},${y+7} L${x1+w-head},${y+14} L${x1},${y+14} Z`
+      : `M${x1+w},${y} L${x1+head},${y} L${x1},${y+7} L${x1+head},${y+14} L${x1+w},${y+14} Z`;
+    const label = name || b;
+    out += `<path d="${path}" fill="${fill}" fill-opacity="${self ? 1 : 0.5}"
+      stroke="${self ? "var(--ink)" : "none"}" stroke-width="1.5"
+      ${gene ? `data-b="${esc(b)}" style="cursor:pointer"` : ""}>
+      <title>${esc(label)} · ${esc(b)} · ${st.toLocaleString()}\u2013${en.toLocaleString()} (${strand})${gene ? "" : " · " + kind}</title></path>`;
+    const half = label.length * 2.9, mid = x1 + w / 2, row = fwd ? "up" : "down";
+    if (self || (w > 16 && mid - half > lastRight[row] + 3)){
+      lastRight[row] = Math.max(lastRight[row], mid + half);
+      out += `<text x="${mid}" y="${fwd ? y - 5 : y + 25}" text-anchor="middle"
+        font-size="9.5" fill="${self ? "var(--ink)" : "var(--sub)"}"
+        font-weight="${self ? 650 : 400}"
+        font-family="ui-monospace,SFMono-Regular,Menlo,monospace">${esc(label)}</text>`;
+    }
+  }
+  out += `<text x="${PAD}" y="${H-3}" font-size="10" fill="var(--faint)">${lo.toLocaleString()}</text>
+    <text x="${W-PAD}" y="${H-3}" font-size="10" fill="var(--faint)" text-anchor="end">${hi.toLocaleString()}</text>
+    <text x="${W/2}" y="${H-3}" font-size="10" fill="var(--faint)" text-anchor="middle">${(span/1000).toFixed(1)} kb</text>
+    </svg>`;
+  return out;
+}
+
+function seqBlock(seq){
+  let out = "";
+  for (let i = 0; i < seq.length; i += 60){
+    const line = seq.slice(i, i + 60).replace(/(.{10})/g, "$1 ").trim();
+    out += String(i + 1).padStart(4, " ") + "  " + line + "\n";
+  }
+  return out;
+}
+
 /* ---------- detail ---------- */
 function openDrawer(r){
   sel = r.b;
@@ -373,6 +447,9 @@ function openDrawer(r){
     ${row(["Locus tag", esc(r.b)])}
     ${row(["UniProt", esc(r.acc)])}
     ${row(["Length", r.len + " aa"])}
+    ${r.loc ? row(["Genome", `${r.loc[0].toLocaleString()}\u2013${r.loc[1].toLocaleString()} (${r.loc[2]})
+        <span style="color:var(--faint)">\u00b7 ${(r.loc[1]-r.loc[0]+1).toLocaleString()} bp</span>`])
+            : row(["Genome", `<span style="color:var(--faint)">no current RefSeq locus</span>`])}
     ${row(["Evidence", `${esc(r.lv)} — ${esc(r.lvl)}`])}
     ${row(["Verdict", `<span class="sw" style="background:${VCOLOR[r.v]};display:inline-block;margin-right:6px"></span>${esc(r.v)}`])}
     ${row(["Protein level", esc(r.pe || "—")])}
@@ -405,10 +482,15 @@ function openDrawer(r){
       AFDB50 cluster representative. It is not evidence that the gene is an orphan.</p></div>`;
   }
 
-  if (r.op) h += `<div class="sect"><h3>Genomic neighbours</h3>
-    <p><b>${esc(r.op.l)}</b> — ${esc(r.op.lf || "—")}</p>
-    <p><b>${esc(r.op.r)}</b> — ${esc(r.op.rf || "—")}</p>
+  const nb = neighbourhood(r);
+  if (nb) h += `<div class="sect"><h3>Neighbourhood</h3>${nb}
+    <p style="color:var(--sub);font-size:12px;margin-top:4px">Forward strand above the line,
+    reverse below; colour is the knowledge verdict, grey is a non-coding or pseudogene locus.
+    Click a neighbour to open it.</p>
     <p class="note">Adjacency is not an operon call; it is a starting point for one.</p></div>`;
+
+  h += `<div class="sect"><h3>Protein sequence</h3>
+    <div id="seqwrap"><p style="color:var(--faint)">Loading…</p></div></div>`;
 
   h += `<div class="sect"><h3>Look it up</h3><div class="links">
     <a href="https://www.uniprot.org/uniprotkb/${encodeURIComponent(r.acc)}" target="_blank" rel="noopener">UniProt</a>
@@ -420,6 +502,27 @@ function openDrawer(r){
   $("dbody").innerHTML = h;
   $("drawer").classList.add("open");
   $("drawer").setAttribute("aria-hidden", "false");
+  $("dbody").querySelectorAll("path[data-b]").forEach(el => {
+    const g = DATA.find(x => x.b === el.dataset.b);
+    if (g && g.b !== r.b) el.addEventListener("click", () => openDrawer(g));
+  });
+  loadSeqs().then(S => {
+    const w = $("seqwrap"); if (!w) return;
+    const seq = S[r.acc];
+    w.innerHTML = seq
+      ? `<pre style="margin:0 0 8px;font-family:var(--mono);font-size:11.5px;line-height:1.55;
+           white-space:pre;overflow-x:auto;color:var(--ink)">${esc(seqBlock(seq))}</pre>
+         <button id="seqcopy">Copy FASTA</button>`
+      : `<p style="color:var(--faint)">No sequence for ${esc(r.acc)}.</p>`;
+    const btn = $("seqcopy");
+    if (btn) btn.addEventListener("click", () => {
+      navigator.clipboard.writeText(`>${r.acc}|${r.g} ${r.n}\n${seq.replace(/(.{60})/g, "$1\n")}\n`)
+        .then(() => toast(`Copied ${r.g} (${r.len} aa)`))
+        .catch(() => toast("The browser refused clipboard access"));
+    });
+  }).catch(() => {
+    const w = $("seqwrap"); if (w) w.innerHTML = `<p style="color:var(--faint)">Sequences unavailable.</p>`;
+  });
   paint();
 }
 

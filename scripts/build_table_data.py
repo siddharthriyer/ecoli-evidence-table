@@ -25,6 +25,26 @@ for r in rows("foldseek_hits.tsv"):                 # keep the best call per gen
     if rank.get(r["call"], 0) > rank.get(fold.get(r["gene"], {}).get("call"), 0):
         fold[r["gene"]] = r
 operon = rows("operon_context_hypotheses.tsv", "b")
+coords = rows("genome_coords.tsv", "b")
+
+
+def sequences(path="data/proteome.fasta"):
+    """UniProt FASTA -> {accession: sequence}."""
+    seqs, acc, buf = {}, None, []
+    for line in open(path):
+        if line.startswith(">"):
+            if acc:
+                seqs[acc] = "".join(buf)
+            acc = line.split("|")[1] if "|" in line else line[1:].split()[0]
+            buf = []
+        else:
+            buf.append(line.strip())
+    if acc:
+        seqs[acc] = "".join(buf)
+    return seqs
+
+
+seqs = sequences()
 
 PE = {"Evidence at protein level": "protein",
       "Evidence at transcript level": "transcript",
@@ -89,6 +109,9 @@ for L in ladder:
                      "gen": int(x["n_genera"] or 0),
                      "out": int(x["n_outside_entero"] or 0),
                      "e": x["best_e"], "ann": x["annotations"]}
+    if L["b"] in coords:
+        c = coords[L["b"]]
+        rec["loc"] = [int(c["start"]), int(c["end"]), c["strand"]]
     if L["b"] in operon:
         o = operon[L["b"]]
         rec["op"] = {"l": o["left_gene"], "lf": o["left_function"],
@@ -101,6 +124,27 @@ with open("docs/genes.json", "w") as fh:
     fh.write("[\n")
     fh.write(",\n".join(json.dumps(r, separators=(",", ":")) for r in out))
     fh.write("\n]\n")
+
+# every locus on the chromosome, in genome order, for the neighbourhood map:
+# protein-coding genes plus the tRNA, rRNA, ncRNA and pseudogene neighbours that
+# genes.json does not carry.
+loci = sorted(coords.values(), key=lambda c: int(c["start"]))
+KIND = {"protein_coding": "cds", "pseudogene": "pseudo", "tRNA": "tRNA",
+        "rRNA": "rRNA", "ncRNA": "ncRNA", "other": "other"}
+with open("docs/loci.json", "w") as fh:
+    json.dump([[c["b"], c["name"], int(c["start"]), int(c["end"]), c["strand"],
+                KIND.get(c["biotype"], "other")] for c in loci],
+              fh, separators=(",", ":"))
+
+with open("docs/seqs.json", "w") as fh:
+    json.dump({r["acc"]: seqs[r["acc"]] for r in out if r["acc"] in seqs},
+              fh, separators=(",", ":"))
+
+print(f"{len(loci)} loci -> docs/loci.json "
+      f"({os.path.getsize('docs/loci.json')/1e6:.2f} MB)")
+print(f"{sum(1 for r in out if r['acc'] in seqs)} sequences -> docs/seqs.json "
+      f"({os.path.getsize('docs/seqs.json')/1e6:.2f} MB)")
+print(f"  genes with coordinates: {sum(1 for r in out if 'loc' in r)} of {len(out)}")
 
 print(f"{len(out)} genes -> docs/genes.json "
       f"({os.path.getsize('docs/genes.json')/1e6:.2f} MB)")

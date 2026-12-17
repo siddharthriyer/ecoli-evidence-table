@@ -142,8 +142,19 @@ Every per-gene result from this project is merged into one browsable table:
 **<https://siddharthriyer.github.io/ecoli-evidence-table/>**
 
 All 4,403 genes, searchable and filterable by evidence tier, by what is actually known,
-and by whether a structural search was run; each gene opens a panel with its domains, GO
-evidence codes, family assignment, genomic neighbours and Foldseek/AFDB50 results.
+and by whether a structural search was run. Each gene opens a panel with its domains, GO
+evidence codes, family assignment, Foldseek/AFDB50 results, and:
+
+- **genome location** — start, end, strand and span on NC_000913.3
+- **a neighbourhood map** — the four loci either side drawn to scale, forward strand above
+  the axis and reverse below, coloured by knowledge verdict so a gene's context is visible
+  at a glance; tRNA, rRNA, ncRNA and pseudogene neighbours are drawn in grey rather than
+  skipped, and any protein-coding neighbour can be clicked to open it
+- **the protein sequence**, numbered in blocks, with a copy-as-FASTA button
+
+Coordinates cover 4,385 of the 4,403; the other 18 (IS-element copies and a few genes
+whose UniProt locus name has no current RefSeq equivalent) show "no current RefSeq locus"
+rather than a guess. Sequences load on the first gene opened, not at page load.
 Built from `docs/index.html` + `docs/genes.json` and served by GitHub Pages from
 `/docs`; regenerate the data with `python3 -I scripts/build_table_data.py`.
 
@@ -157,13 +168,18 @@ Built from `docs/index.html` + `docs/genes.json` and served by GitHub Pages from
 - `data/evidence_ladder.tsv` — every gene with its evidence level (1A–3B)
 - `data/afdb50_summary.tsv` — AFDB50/Swiss-Prot/CATH50 search of the 30 no-PDB-hit proteins,
   with per-gene family breadth and call
-- `afdb50/*.m8` — raw hits (gene, db, target, identity, coverage, E, taxon)
+- `afdb50/*.m8` — raw hits (gene, db, target, identity, coverage, E, taxon); not committed
+- `data/genome_coords.tsv` — start, end, strand and biotype for all 4,651 loci of
+  NC_000913.3, from the RefSeq annotation (GCF_000005845.2, ASM584v2), keyed by b-number
+- `data/proteome.fasta` — the 4,403 sequences of UniProt reference proteome UP000000625
 - `scripts/` — `build_list.py` (initial join), `rebuild.py` (stable-ID join, authoritative),
   `charac.py` (physicochemical profile), `neighbors.py` (operon context),
   `retier.py` (nine-database tiering), `foldseek_pipeline.sh` (PDB search),
   `afdb50_search.sh` + `afdb50_curate.py` (AFDB50 search), `evidence_ladder.py` (this table),
   `lit_crosscheck.py` (join against Tantoso et al. literature scores),
-  `make_sankey.py` (figures/evidence_sankey.svg)
+  `make_sankey.py` (figures/evidence_sankey.svg),
+  `build_coords.py` (RefSeq GFF → genome coordinates),
+  `build_table_data.py` (merges everything into docs/*.json for the table)
 
 Scripts expect `uniprot_ecoli_k12.tsv`, `ecoli.fasta`, `xref.tsv` and `ecocyc.gaf` in the
 same directory; the `curl` commands that produce them are in this README's git history
