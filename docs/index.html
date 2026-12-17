@@ -46,6 +46,26 @@ h1 i{font-style:italic}
 .dist span:last-child{border-radius:0 4px 4px 0}
 .distlab{display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub);margin-bottom:14px}
 
+/* ---- tier explainer ---- */
+details.tiers{margin:0 0 14px;font-size:13px}
+details.tiers summary{
+  cursor:pointer;color:var(--accent);font-size:13px;width:max-content;
+  padding:2px 0;list-style:revert;
+}
+details.tiers summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+details.tiers > div{
+  margin-top:9px;border:1px solid var(--line);border-radius:8px;
+  padding:12px 14px;background:var(--surf-2);max-width:840px;
+}
+.tgrp{font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--faint);
+  font-weight:650;margin:0 0 6px}
+.tgrp:not(:first-child){margin-top:13px;padding-top:11px;border-top:1px solid var(--line)}
+.trow{display:grid;grid-template-columns:38px 1fr 62px;gap:10px;padding:3px 0;align-items:baseline}
+.trow code{font-family:var(--mono);font-weight:650;font-size:12.5px;color:var(--ink)}
+.trow b{font-weight:600}
+.trow span{color:var(--sub)}
+.trow .n{text-align:right;color:var(--faint);font-variant-numeric:tabular-nums;font-size:12.5px}
+
 /* ---- controls ---- */
 .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
 input[type=search]{
@@ -127,6 +147,14 @@ button:hover,select:hover{background:var(--surf-3)}
 .sect p{margin:0 0 7px;font-size:13px}
 .dbs{display:flex;flex-wrap:wrap;gap:4px}
 .links{display:flex;flex-wrap:wrap;gap:8px;font-size:13px}
+.viewer{position:relative;width:100%;height:290px;border:1px solid var(--line);
+  border-radius:8px;overflow:hidden;background:var(--surf-2)}
+.viewer canvas{display:block}
+.vmsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:14px;color:var(--sub);font-size:12.5px}
+.plddt{display:flex;flex-wrap:wrap;gap:10px;margin-top:7px;font-size:11.5px;color:var(--sub)}
+.plddt span{display:inline-flex;align-items:center;gap:4px}
+.plddt i{width:9px;height:9px;border-radius:2px;display:inline-block}
 .note{font-size:12px;color:var(--sub);background:var(--surf-2);border-radius:6px;padding:8px 10px}
 .toast{
   position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(10px);
@@ -150,6 +178,11 @@ button:hover,select:hover{background:var(--surf-3)}
   evidence come from Gene Ontology (GO) experimental codes and from domain assignments across nine
   databases (Pfam, InterPro, PANTHER and six others). Clicking on any gene will bring up its sequence,
   links to UniProt, EcoCyc, AlphaFold and NCBI Gene, and a schematic of its neighbourhood in the genome.</p>
+
+  <details class="tiers">
+    <summary>What the tiers mean</summary>
+    <div id="tierbody"></div>
+  </details>
 
   <div class="dist" id="dist" role="img" aria-label="Distribution of the current selection by knowledge verdict"></div>
   <div class="distlab"><span id="distL">—</span><span id="distR"></span></div>
@@ -219,6 +252,22 @@ const FLAGS = {
   op:   ["Has neighbours",  r => !!r.op]
 };
 
+// definitions as scripts/evidence_ladder.py applies them
+const TIERS = [
+  ["Experimental evidence for this protein", [
+    ["1A", "Function + process", "the molecular activity and the biological role were both demonstrated"],
+    ["1B", "Molecular function", "what the protein does was demonstrated; its role in the cell was not"],
+    ["1C", "Process only", "a biological role was demonstrated, usually by knockout; the activity was not"],
+    ["1D", "High-throughput only", "evidence from screens alone \u2014 empty here, because every high-throughput annotation in the file is about localisation, which this tiering excludes"],
+  ]],
+  ["No experiment on this protein", [
+    ["2A", "Homology-inferred", "a characterised relative and a stated function, but nothing tested here"],
+    ["2B", "Domain or family only", "assigned to a family; no function attributed to it"],
+    ["3A", "No domain, no family", "a free-text note about the protein, nothing structural"],
+    ["3B", "Nothing at all", "no experiment, no family, and no domain in any of the nine databases"],
+  ]],
+];
+
 const COLS = [
   {k:"g",   t:"Gene",     cls:"g"},
   {k:"b",   t:"b-number", cls:"b hide-s"},
@@ -263,7 +312,7 @@ function loadSeqs(){
 
 function boot(){
   DATA.forEach(r => { r._s = [r.g, r.b, r.acc, r.n, r.fam, r.pf].join(" ").toLowerCase(); });
-  buildHead(); buildChips();
+  buildHead(); buildChips(); buildTiers();
   $("q").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); apply(); });
   $("sort").addEventListener("change", e => { state.sort = e.target.value; apply(); });
   $("dir").addEventListener("click", () => {
@@ -290,6 +339,16 @@ function buildHead(){
     $("sort").value = k; $("dir").textContent = state.dir > 0 ? "↑" : "↓";
     apply();
   }));
+}
+
+function buildTiers(){
+  const n = lv => DATA.filter(r => r.lv === lv).length;
+  $("tierbody").innerHTML = TIERS.map(([head, rows]) =>
+    `<p class="tgrp">${esc(head)}</p>` + rows.map(([lv, name, gloss]) =>
+      `<div class="trow"><code>${lv}</code>
+        <span><b>${esc(name)}</b> \u2014 ${esc(gloss)}</span>
+        <span class="n">${fmt(n(lv))}</span></div>`).join("")
+  ).join("");
 }
 
 function buildChips(){
@@ -441,6 +500,68 @@ function seqBlock(seq){
   return out;
 }
 
+/* ---------- predicted structure (AlphaFold DB, drawn with 3Dmol.js) ---------- */
+const PLDDT = [[90, "#0053d6", "Very high \u226590"], [70, "#65cbf3", "Confident 70\u201390"],
+               [50, "#ffdb13", "Low 50\u201370"], [0,  "#ff7d45", "Very low <50"]];
+const band = b => (PLDDT.find(x => b >= x[0]) || PLDDT[3])[1];
+const modelCache = new Map();
+let threeDmol = null, viewSeq = 0;
+
+function load3Dmol(){
+  if (threeDmol) return threeDmol;
+  threeDmol = new Promise((ok, no) => {
+    const t = document.createElement("script");
+    t.src = "https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.4.2/3Dmol-min.js";
+    t.onload = () => window.$3Dmol ? ok(window.$3Dmol) : no(new Error("3Dmol missing"));
+    t.onerror = () => no(new Error("blocked"));
+    document.head.appendChild(t);
+  });
+  return threeDmol;
+}
+
+function fetchModel(acc){
+  if (modelCache.has(acc)) return modelCache.get(acc);
+  const p = fetch(`https://alphafold.ebi.ac.uk/files/AF-${acc}-F1-model_v6.pdb`)
+    .then(r => { if (!r.ok) throw new Error(r.status === 404 ? "none" : "http " + r.status); return r.text(); });
+  modelCache.set(acc, p);
+  return p;
+}
+
+function meanPlddt(pdb){           // AlphaFold writes pLDDT into the B-factor column
+  let sum = 0, n = 0;
+  for (const line of pdb.split("\n"))
+    if (line.startsWith("ATOM") && line.slice(12, 16).trim() === "CA"){
+      sum += parseFloat(line.slice(60, 66)); n++;
+    }
+  return n ? sum / n : null;
+}
+
+function showStructure(r){
+  const mine = ++viewSeq;                       // ignore a fetch the user has clicked past
+  const box = $("viewer"); if (!box) return;
+  const msg = t => { const m = $("vmsg"); if (m) m.innerHTML = t; };
+  const link = `<a href="https://alphafold.ebi.ac.uk/entry/${encodeURIComponent(r.acc)}"
+      target="_blank" rel="noopener">Open ${esc(r.acc)} in AlphaFold DB</a>`;
+
+  Promise.all([load3Dmol(), fetchModel(r.acc)]).then(([$3, pdb]) => {
+    if (mine !== viewSeq) return;
+    const v = $3.createViewer(box, {backgroundColor: "white"});
+    v.addModel(pdb, "pdb");
+    v.setStyle({}, {cartoon: {colorfunc: a => band(a.b)}});
+    v.zoomTo(); v.render();
+    const m = $("vmsg"); if (m) m.remove();
+    const mp = meanPlddt(pdb);
+    const note = $("plddtnote");
+    if (note && mp != null)
+      note.innerHTML = `Mean pLDDT <b>${mp.toFixed(1)}</b> \u00b7 AlphaFold DB model v6 \u00b7 ` + link;
+  }).catch(e => {
+    if (mine !== viewSeq) return;
+    msg(e.message === "none"
+      ? `No AlphaFold model for ${esc(r.acc)}.`
+      : `The 3D view could not load here (${esc(e.message)}).<br>${link}`);
+  });
+}
+
 /* ---------- detail ---------- */
 function openDrawer(r){
   sel = r.b;
@@ -491,6 +612,13 @@ function openDrawer(r){
     <p style="color:var(--sub);font-size:12px;margin-top:4px">A grey colour indicates a
     non-coding or pseudogene locus. Clicking a neighbouring gene will open its entry.</p></div>`;
 
+  h += `<div class="sect"><h3>Predicted structure</h3>
+    <div class="viewer" id="viewer"><div class="vmsg" id="vmsg">Loading the AlphaFold model\u2026</div></div>
+    <div class="plddt">${PLDDT.map(([, c, lab]) =>
+      `<span><i style="background:${c}"></i>${lab}</span>`).join("")}</div>
+    <p id="plddtnote" style="font-size:12px;color:var(--sub);margin:7px 0 0">Colour is per-residue
+    confidence (pLDDT), as AlphaFold reports it.</p></div>`;
+
   h += `<div class="sect"><h3>Protein sequence</h3>
     <div id="seqwrap"><p style="color:var(--faint)">Loading…</p></div></div>`;
 
@@ -508,6 +636,7 @@ function openDrawer(r){
     const g = DATA.find(x => x.b === el.dataset.b);
     if (g && g.b !== r.b) el.addEventListener("click", () => openDrawer(g));
   });
+  showStructure(r);
   loadSeqs().then(S => {
     const w = $("seqwrap"); if (!w) return;
     const seq = S[r.acc];

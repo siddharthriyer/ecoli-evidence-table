@@ -150,7 +150,13 @@ evidence codes, family assignment, Foldseek/AFDB50 results, and:
   the axis and reverse below, coloured by knowledge verdict so a gene's context is visible
   at a glance; tRNA, rRNA, ncRNA and pseudogene neighbours are drawn in grey rather than
   skipped, and any protein-coding neighbour can be clicked to open it
+- **the predicted structure** — the AlphaFold DB model fetched live and drawn with 3Dmol.js,
+  coloured by per-residue confidence (pLDDT); the mean pLDDT shown is computed from the
+  model's own B-factor column, not stored
 - **the protein sequence**, numbered in blocks, with a copy-as-FASTA button
+
+A "What the tiers mean" panel above the table defines all eight evidence levels, with counts
+taken from the loaded data.
 
 Coordinates cover 4,385 of the 4,403; the other 18 (IS-element copies and a few genes
 whose UniProt locus name has no current RefSeq equivalent) show "no current RefSeq locus"
