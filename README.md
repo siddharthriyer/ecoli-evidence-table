@@ -139,13 +139,13 @@ and the cheapest source of testable hypotheses. See `data/operon_context_hypothe
 
 Every per-gene result from this project is merged into one browsable table:
 
-**<https://claude.ai/artifact/Nz1MSfwuNou9AzNFN22PoV>**
+**<https://siddharthriyer.github.io/ecoli-evidence-table/>**
 
 All 4,403 genes, searchable and filterable by evidence tier, by what is actually known,
 and by whether a structural search was run; each gene opens a panel with its domains, GO
 evidence codes, family assignment, genomic neighbours and Foldseek/AFDB50 results.
-Built from `site/index.html` + `site/genes.json`; regenerate the data with
-`python3 -I scripts/build_table_data.py`.
+Built from `docs/index.html` + `docs/genes.json` and served by GitHub Pages from
+`/docs`; regenerate the data with `python3 -I scripts/build_table_data.py`.
 
 ## Files
 

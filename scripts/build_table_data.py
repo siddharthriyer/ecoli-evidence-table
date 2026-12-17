@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Merge every per-gene result into one JSON array for the web table.
 
-Writes site/genes.json: one record per line so the file stays diffable.
+Writes docs/genes.json: one record per line so the file stays diffable.
 Run from the project root:  python3 -I scripts/build_table_data.py
 """
 import csv, json, os, re
@@ -96,13 +96,13 @@ for L in ladder:
 
     out.append(rec)
 
-os.makedirs("site", exist_ok=True)
-with open("site/genes.json", "w") as fh:
+os.makedirs("docs", exist_ok=True)
+with open("docs/genes.json", "w") as fh:
     fh.write("[\n")
     fh.write(",\n".join(json.dumps(r, separators=(",", ":")) for r in out))
     fh.write("\n]\n")
 
-print(f"{len(out)} genes -> site/genes.json "
-      f"({os.path.getsize('site/genes.json')/1e6:.2f} MB)")
+print(f"{len(out)} genes -> docs/genes.json "
+      f"({os.path.getsize('docs/genes.json')/1e6:.2f} MB)")
 for k in ("fs", "af", "op", "pl"):
     print(f"  with {k}: {sum(1 for r in out if k in r)}")
