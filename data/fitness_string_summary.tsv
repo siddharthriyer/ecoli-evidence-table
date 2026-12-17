@@ -1,0 +1,14 @@
+gene	b	fold_prediction	string_top_partners	rbtnseq_strongest_phenotype	fitness	t	verdict
+yeeL	b4497	glycosyltransferase family 9 (LPS heptosyltransferase)	not in STRING build	LB soft agar motility (inner cut)	-2.8	-7.1	CONVERGENT_STRONG
+ykgH	b0310	Wzz-like polysaccharide co-polymerase	yedD, rclC, rclB, yfdF	LB soft agar motility (outer cut)	-3.2	-6.0	CONVERGENT_STRONG
+yieE	b3712	4'-phosphopantetheinyl transferase	chrR, entF, fabI, fabD, fabF, fabB	putrescine as N source	-1.0	-6.6	CONVERGENT_STRONG
+yidF	b3674	radical SAM anSME (sulfatase maturase)	ydeM, aslB, yidG, aslA	LB soft agar motility (inner cut)	-0.5	-2.3	STRING_STRONG_fitness_weak
+yciW	b1287	Sestrin2-like / oxidoreductase	cysJ, cysN, cysD, cysI, cysP, cysA	glycine as N source	-1.0	-3.4	STRING_STRONG_fitness_modest
+yhiI	b3487	RND/HlyD-family efflux periplasmic adaptor	rbbA, yhhJ, ybhS, macB, ybhF, ybhR	cisplatin; fusidic acid; tetracycline	-0.5	-2.2	STRING_STRONG_fitness_weak
+yegI	b2070	protein kinase fold (BRAF-like)	yegK, yegJ, yegL	cisplatin 0.1 mg/ml	-0.5	-2.0	STRING_STRONG_fitness_weak
+frwC	b3949	PTS EIIC transporter	frwB, frwD, fruK, fryB, frvA, frwA	spectinomycin	-0.5	-3.1	STRING_STRONG_fitness_offtarget
+yggC	b2928	P-loop / PanK-family kinase	yggD, yggF, yggP, cmtA, tap	1-ethyl-3-methylimidazolium chloride	-0.5	-2.1	fold_only
+yjdC	b4135	TetR-family transcriptional regulator	STRING mis-annotates b4135 as tRNA-Phe	motility; POSITIVE on mannitol/acetate	-0.8	-2.7	fold_only_derepression_hint
+yhcE	b4569	chaperone-usher pilus subunit	not in STRING build	aluminum chloride	-0.4	-1.5	fold_only
+ymfI	b1143	GhoS-like TA endoribonuclease	ymfJ, ymfE, cohE, lit, xisE (all e14 prophage)	cytidine as N source (low coverage, |t|<2.5)	-1.3	-2.3	unreliable_low_coverage
+ymjC	b4525	Rossmann NAD(P)-binding oxidoreductase	not in STRING build	NO FITNESS DATA	NA	NA	no_data

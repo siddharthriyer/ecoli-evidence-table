@@ -1,0 +1,11 @@
+# Foldseek target databases — 4.2 GB, re-downloadable with `foldseek databases`
+foldseek_db/
+# Foldseek scratch
+tmp/
+queryDB*
+# Raw per-gene Foldseek output (75 MB); the curated summary is data/afdb50_summary.tsv
+afdb50/raw/
+afdb50/*.m8
+# AlphaFold models, re-downloadable from alphafold.ebi.ac.uk (see scripts/)
+af_models/
+.DS_Store

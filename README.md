@@ -1,0 +1,307 @@
+# E. coli genes lacking experimental evidence of function
+
+Reproduces and updates the "y-ome" analysis (Ghatak et al. 2019, NAR) against current
+annotation releases, then starts a computational characterization of the unknown set.
+
+## Headline numbers
+
+| Set | Count | % of 4,403 |
+|---|---|---|
+| Protein-coding genes (UniProt UP000000625, K-12 MG1655) | 4,403 | 100% |
+| **No experimental evidence of function** | **1,292** | **29.3%** |
+| — function inferred from homology only | 382 | 8.7% |
+| — domain/family hit, no function assigned | 797 | 18.1% |
+| — no domain, no family | 8 | 0.2% |
+| — nothing at all ("total unknown") | 105 | 2.4% |
+
+Tiers below the headline were **rebuilt** on the union of Pfam, InterPro, SUPFAM, Gene3D,
+PROSITE, PANTHER, CDD, SMART and NCBIfam. An earlier Pfam-only version over-counted the
+domain-free set by ~30% (154 -> 113). The 1,292 headline is GO-evidence-based and did not
+change. See `PRIOR_WORK.md` for how that error was caught.
+
+For comparison: Ghatak 2019 reported 34.6% (1,600/4,623); EcoCyc 2024 (Moore et al.,
+gkae857) reports 15.5% (738) after adding a "Partially characterized" tier that absorbed
+about half the original y-ome.
+
+## Full evidence ladder
+
+![Evidence ladder for the E. coli K-12 proteome](figures/evidence_sankey.svg)
+
+*Rebuild with `python3 -I scripts/make_sankey.py`; counts are read from
+`data/evidence_ladder.tsv`, so the figure cannot drift from the data. Each end node
+carries a worked example; those facts are checked against Pfam/InterPro (domain IDs and
+descriptions), UniProt (length, signal peptide) and the EcoCyc GAF (evidence codes), not
+written from memory.*
+
+`yaaX` shows what a tier-2B assignment is worth. It is annotated as carrying Pfam PF10697
+at residues 25–80, directly after a signal peptide at 1–23. That domain is itself described
+by Pfam as uncharacterised — 100–150 aa, Enterobacterales only, usually signal-peptide-bearing
+— and was renamed from DUF2502 to "YpeC-like", after another uncharacterised *E. coli*
+protein. The hit gives a size range, a lineage and a location. It gives no activity.
+484 genes sit on assignments of this kind.
+
+
+Every protein-coding gene placed in exactly one bucket. Built by `scripts/evidence_ladder.py`;
+per-gene assignments in `data/evidence_ladder.tsv`.
+
+| | level | n | % | med aa | <100 aa | TM | catalytic |
+|---|---|---|---|---|---|---|---|
+| **1A** | Function + process, direct experiment | 2,175 | 49.4% | 315 | 5% | 20% | 56% |
+| **1B** | Molecular function, direct experiment | 490 | 11.1% | 269 | 7% | 10% | 49% |
+| **1C** | Process only, direct experiment | 448 | 10.2% | 229 | 20% | 27% | 13% |
+| **1D** | High-throughput evidence only | 0 | 0.0% | — | — | — | — |
+| | *subtotal: any experimental evidence* | *3,113* | *70.7%* | | | | |
+| **2A** | Homology-inferred function | 380 | 8.6% | 277 | 13% | 32% | 11% |
+| **2B** | Domain/family hit only | 797 | 18.1% | 188 | 24% | 27% | 1% |
+| **3A** | No domain, no family | 8 | 0.2% | 47 | 100% | 0% | 0% |
+| **3B** | Nothing at all | 105 | 2.4% | 47 | 70% | 10% | 0% |
+| | *subtotal: no experimental evidence* | *1,290* | *29.3%* | | | | |
+| | **TOTAL** | **4,403** | **100%** | | | | |
+
+Two different headline numbers fall out, and both are defensible:
+
+- **29.3% (1,290)** lack experimental evidence of function — the y-ome reproduction, levels 2A–3B.
+- **39.5% (1,738)** lack an experimentally established *molecular function* — everything
+  except 1A and 1B. Level 1C counts as "characterized" because a biological role was
+  demonstrated, but what those 448 proteins actually do biochemically is unproven.
+
+**Level 1C splits in two**, and the figure shows the split. The evidence route into 1C is
+overwhelmingly *delete it and watch*: IMP (mutant phenotype) 214, IEP (expression pattern) 61,
+IDA 44, IGI (genetic interaction) 28. That establishes the process, not the chemistry — which is
+why 1C is 27% transmembrane and only 13% catalytic, the inverse of the tiers above it. Of the 448:
+
+- **342 carry a descriptive protein name** (`xapB`, xanthosine permease — deleting it blocks
+  xanthosine uptake, but transport by the protein was never assayed). The activity is usually
+  inferred from a characterised homolog, which is a real inference carrying a non-experimental
+  code, not a demonstration.
+- **106 do not** (`yjaA` — a knockout phenotype, and a protein still called
+  "Uncharacterized protein YjaA"). Something was shown to happen; nobody knows what the protein is.
+
+The split uses the same vague-name test applied to tier 2B (DUF/UPF/uncharacterised/hypothetical),
+so the two are consistent.
+
+The catalytic column is the clearest signal in the table: 56% → 49% → 13% → 12% → 1% → 0%
+down the ladder. Enzymes are concentrated almost entirely in the directly-characterized tiers,
+because enzymes have assays.
+
+Level **1D is empty, by construction**: the GAF uses high-throughput codes 259 times and all
+259 are aspect C (cellular component), which the F/P filter excludes. The HTP/HDA/HEP/HGI/HMP
+codes in the evidence set were therefore inert — no gene in this proteome is "characterized"
+on screen data alone.
+
+The structural dark set sits almost entirely at the bottom: 51 of the 54 are level 3B,
+3 are level 3A.
+
+## Method
+
+- **Universe:** UniProt reference proteome `UP000000625` (K-12 MG1655), 4,403 entries.
+- **Evidence:** GO annotations from `current.geneontology.org/annotations/ecocyc.gaf`.
+  A gene counts as experimentally characterized if it has >=1 GO annotation in aspect
+  **F** (molecular function) or **P** (biological process) with an experimental evidence
+  code: `EXP, IDA, IMP, IGI, IEP, IPI, HTP, HDA, HEP, HGI, HMP`.
+- **Join:** on EcoCyc stable object IDs via UniProt's BioCyc cross-reference, with gene
+  symbol as fallback. Symbol-only matching missed 49 genes, because the GAF stores
+  protein aliases (`PBP1Balpha`) rather than gene symbols (`mrcB`) for many entries.
+
+### Why not UniProt "Protein existence"
+
+UniProt PE1 ("Evidence at protein level") means the protein was *detected*, usually by
+mass spec, not that its function is known. 481 of the 1,292 unknowns (36%) are PE1:
+expressed, detected, confirmed real — and still functionally untested. PE tiers are the
+wrong instrument for this question.
+
+## Computational findings so far
+
+**Unknowns are smaller, more membrane-bound, almost never enzymes.**
+
+| | n | median len | <100aa | transmembrane | catalytic activity |
+|---|---|---|---|---|---|
+| Experimentally characterized | 3,111 | 298 aa | 7.6% | 19.8% | 48.7% |
+| No experimental evidence | 1,292 | 201 aa | 24.8% | 26.7% | 4.0% |
+| "Dark matter" (no domain/family, all DBs) | 113 | 47 aa | 71.7% | 8.8% | 0.0% |
+
+The 4.0% vs 48.7% catalytic gap is the clearest signal: the characterized proteome is
+roughly half enzymes, and the unknown fraction is essentially enzyme-free. Whatever these
+genes do, it is mostly not classical catalysis — consistent with regulation, transport,
+stress response, and protein–protein interaction.
+
+**The dark matter is largely the small proteome.** Of the 113 genes with no domain in any
+database and no family assignment, 59 are under 50 aa, most carrying late locus tags
+(b4700–b4850) — recently added short ORFs found by ribosome profiling. The shortest
+entries (8–18 aa) should be treated as provisional annotations, not confirmed proteins.
+That leaves **54 substantial dark proteins** (>=50 aa) — `data/dark_set_v2.tsv`.
+
+**Guilt by association.** 374 unknown genes sit between two experimentally characterized
+neighbours in the genome, with consecutive locus tags — candidate operon co-membership
+and the cheapest source of testable hypotheses. See `data/operon_context_hypotheses.tsv`.
+
+## Interactive table
+
+Every per-gene result from this project is merged into one browsable table:
+
+**<https://claude.ai/artifact/Nz1MSfwuNou9AzNFN22PoV>**
+
+All 4,403 genes, searchable and filterable by evidence tier, by what is actually known,
+and by whether a structural search was run; each gene opens a panel with its domains, GO
+evidence codes, family assignment, genomic neighbours and Foldseek/AFDB50 results.
+Built from `site/index.html` + `site/genes.json`; regenerate the data with
+`python3 -I scripts/build_table_data.py`.
+
+## Files
+
+- `data/ecoli_genes_annotated.tsv` — all 4,403 genes with evidence counts, tier, and
+  `domain_dbs` (which databases hit); `tier_pfam_only` preserves the superseded tiering
+- `data/dark_set_v2.tsv` — the corrected 54-protein dark set
+- `data/ecoli_no_experimental_evidence.tsv` — the 1,292-gene list
+- `data/operon_context_hypotheses.tsv` — 374 unknowns flanked by characterized genes
+- `data/evidence_ladder.tsv` — every gene with its evidence level (1A–3B)
+- `data/afdb50_summary.tsv` — AFDB50/Swiss-Prot/CATH50 search of the 30 no-PDB-hit proteins,
+  with per-gene family breadth and call
+- `afdb50/*.m8` — raw hits (gene, db, target, identity, coverage, E, taxon)
+- `scripts/` — `build_list.py` (initial join), `rebuild.py` (stable-ID join, authoritative),
+  `charac.py` (physicochemical profile), `neighbors.py` (operon context),
+  `retier.py` (nine-database tiering), `foldseek_pipeline.sh` (PDB search),
+  `afdb50_search.sh` + `afdb50_curate.py` (AFDB50 search), `evidence_ladder.py` (this table),
+  `lit_crosscheck.py` (join against Tantoso et al. literature scores),
+  `make_sankey.py` (figures/evidence_sankey.svg)
+
+Scripts expect `uniprot_ecoli_k12.tsv`, `ecoli.fasta`, `xref.tsv` and `ecocyc.gaf` in the
+same directory; the `curl` commands that produce them are in this README's git history
+or can be re-derived from the field lists at the top of each script.
+
+## How wrong is the headline? (join audit)
+
+Two genes were found mislabelled because EcoCyc's symbol differs from UniProt's — `cheA`
+(filed as `CheA(L)`) and `dnaX` (`DnaX-tau`), neither carrying a BioCyc cross-reference, so
+neither the stable-ID nor the exact-symbol join reached them. A normalised-symbol fallback
+now catches both. Headline moved 1,292 -> **1,290** (29.3%, unchanged at 1 d.p.).
+
+**That class of error is now closed.** Audited from the other direction: of **3,118 EcoCyc
+objects carrying experimental F/P evidence, 3,117 reach a gene** by one of the three joins.
+The single orphan is `MONOMER0-4539` ("IF2-beta'"), an alternative translational form of
+IF-2; `infB` is already level 1A. No further genes are mis-tiered by name mismatches.
+
+**A different error is much larger and is not fixable here.** The tiering asks "does GO hold
+an experimental annotation in aspect F or P?", which is a proxy for "has this been
+experimentally characterized". The proxy fails wherever GO curation lags the literature, and
+it fails in one direction only — genes are pushed *into* the unknown set, never out.
+
+Confirmed examples sitting in the 1,290 right now:
+
+| gene | status in the literature |
+|---|---|
+| `flu` (Antigen 43) | crystal structure, autoaggregation and biofilm assays, ~50,000 copies/cell measured |
+| `bglF` | β-glucoside PTS transporter; the *bgl* operon is a classic model of cryptic gene activation |
+| `eptA` | phosphoethanolamine transferase; lipid A modification and polymyxin resistance |
+| `lsrA` | autoinducer-2 import ATP-binding protein, *lsr* operon |
+| `bcsB`/`bcsC`/`bcsG` | cellulose synthase machinery |
+
+**399 of the 1,290** carry a confident, non-hedged UniProt protein name — named outright
+rather than "putative"/"probable"/"uncharacterized". That is the pool of curation-lag
+candidates. Not all are errors; many are named purely from family membership and have
+genuinely never been studied in *E. coli*. But it bounds the problem:
+
+> **The true uncharacterized fraction is between ~20% and 29.3%.**
+> 29.3% is an upper bound, because this error only ever pushes genes the wrong way.
+
+This also reconciles the remaining gap with EcoCyc 2024's 15.5%: EcoCyc's curators work from
+their own richer internal evidence rather than the GO annotation file, so cases like `flu`
+and `bglF` are resolved there and not here. The three published numbers (34.6%, 29.3%, 15.5%)
+are measuring progressively more generous definitions of "characterized", not disagreeing
+about the biology.
+
+## Cross-check against literature coverage (Tantoso et al. 2023)
+
+[Tantoso et al., *Biol Direct* 18:7](https://doi.org/10.1186/s13062-023-00362-0) mapped PubMed
+onto the K-12 genome and scored every gene by "full publication equivalents" (FPE). They found
+**at least 145 genes (137 protein-coding) with no dedicated article**. That number is larger
+than our 47, and the two are measuring different things — so they are worth joining.
+Reproduce with `scripts/lit_crosscheck.py` against their Supplementary File 1.
+
+**Their literature score falls monotonically down our evidence ladder**, which neither method
+was built to produce — they mined text, we mined annotation, and neither used the other's data:
+
+| our level | n | median FPE | absent from their file |
+|---|---|---|---|
+| 1A function + process (expt) | 2,175 | 21.4 | 0.0% |
+| 1B molecular function (expt) | 490 | 7.3 | 0.0% |
+| 1C process only (expt) | 448 | 2.7 | 0.2% |
+| 2A homology-inferred | 380 | 2.8 | 7.6% |
+| 2B domain/family only | 797 | 0.7 | 9.3% |
+| 3A no domain, no family | 8 | 2.1 | 12.5% |
+| 3B nothing at all | 105 | 0.2 | **20.0%** |
+
+"Absent" means the gene got no automated literature mapping at all — the pool their 176
+manual checks were drawn from. **127 of our 4,403 genes are absent, and 125 of them (98%) sit
+in our no-experimental-evidence set.** Two independent methods, same genes.
+
+**Why 137 and 47 differ, and why both are right.** They are different kinds of ignorance:
+
+- **137 = nobody has looked.** No dedicated paper. Many of these have a perfectly good domain
+  assignment — they are simply unstudied.
+- **47 = nobody has found anything.** No annotation of any kind, in any of nine databases,
+  after filtering for size and ORF reality. Most *have* been looked at.
+
+Only **10 of our 47** are also absent from their literature file (`arpB`, `b0309`, `renD`,
+`yafU`, `ybbV`, `yddJ`, `ygeF`, `ygeN`, `ygeP`, `yjgW`). The other 37 carry real literature —
+`mokB` FPE 3.0, `ymfR` 2.1, `yffP` 1.9 — mentions in genome-wide studies, never a dedicated
+one. **Literature coverage and functional annotation are only partly coupled: a gene can be
+written about repeatedly and still have no known function.**
+
+*Caveat: gene sets differ (our 4,403 UniProt protein-coding vs their 4,273), so "absent" is a
+close proxy for their zero-FPE set, not an exact reproduction of it.*
+
+## Caveats
+
+- GO experimental codes are a proxy. A gene can be well studied yet lack a curated
+  experimental GO term, and `IPI` (physical interaction) is weaker evidence of function
+  than `IDA`/`IMP`.
+- The 29.3% figure depends on the universe. Pseudogenes and phantom genes are excluded
+  here by UniProt's own curation; Ghatak counted 220 of them separately.
+- Micro-ORF annotations below ~30 aa are unstable between releases.
+
+## Next steps
+
+1. ~~Foldseek vs PDB~~ — done, see `FOLDSEEK.md`. Yield on the corrected 54-protein set:
+   **2 confident calls** (`ykgH`, `yhcE`), 31 with no hit at all.
+2. ~~Search AFDB50 for the 31 no-hit proteins~~ — done, **negative**. No functional
+   assignment survived curation for any of the 30 searchable proteins (`xtpA` has no
+   AlphaFold model). See the AFDB50 section of `FOLDSEEK.md`.
+3. **Stop searching structure databases.** AFDB50 is the most complete resource available and
+   it came back empty; the reason is biological, not technical (see below).
+4. `yfjW` (b2642) is now the best target in the set — a conserved, confidently folded,
+   polytopic inner-membrane protein family spanning 14 genera with no assigned function
+   anywhere and no prior experimental work.
+5. **E6, operon-polarity control** — still outstanding, still the main threat to `ykgH`.
+6. Score the operon-context hypotheses by actual operon calls rather than locus-tag
+   adjacency.
+
+## What the dark matter turned out to be
+
+The AFDB50 search answered the project's original question, just not in the direction it was
+pointed. Of the 30 proteins searched, 13 have homologues confined to Enterobacteriaceae and
+13 have none outside their own 50%-identity cluster. Sorted by locus tag they fall into tight
+blocks corresponding to the cryptic prophages **CP4-6, CPZ-55, CP4-57, CP4-44, DLP12 and
+KpLE2**.
+
+So *E. coli*'s remaining structural dark matter is largely **horizontally acquired phage
+cargo**: narrowly distributed mobile-element genes that are unannotated because they have few
+homologues, not because structural databases are incomplete. More structural search cannot
+help them.
+
+That is a real answer to "what's left in the y-ome?", and it is a deflationary one. The
+enzymes were found because enzymes have assays; what remained was never a reservoir of
+undiscovered core metabolism.
+
+**Status of this claim: suggestive, not tested.** It rests on locus-tag clustering across 30
+proteins, eyeballed. Prophage-region enrichment has *not* been tested against genome
+background, and no p-value supports it. The decisive experiment is cheap and has not been run:
+define the nine cryptic prophage intervals of K-12, then test enrichment for the 113 and for
+the full 1,290. Compare [*Priestia megaterium*](https://pmc.ncbi.nlm.nih.gov/articles/PMC13224479/),
+where prophage CDSs were 39.8% unknown-function against 23.5% elsewhere — that is the shape of
+the number this would produce, measured properly, in a different organism.
+
+Note also that "prophage cargo" does not mean functionless. [Wang et al. 2010](https://www.che.psu.edu/faculty/wood/group/publications/pdf/delta_9prophage_nat_comm2010.pdf)
+deleted all nine cryptic prophages (166 kbp) from K-12 and found they contribute to quinolone
+and beta-lactam resistance and to osmotic, oxidative and acid stress tolerance. Conditional
+stress functions are exactly what standard lab conditions miss.

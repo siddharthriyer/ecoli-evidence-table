@@ -1,0 +1,375 @@
+unknown_gene	b	length	tier	left_gene	left_function	right_gene	right_function
+yaaX	b0005	98	2_domain_only	thrC	Threonine synthase (TS) (EC 4.2.3.1)	yaaA	DNA-binding and peroxide stress resistance protein YaaA (UPF0246 protein YaaA)
+yaaJ	b0007	476	2_domain_only	yaaA	DNA-binding and peroxide stress resistance protein YaaA (UPF0246 protein YaaA)	talB	Transaldolase B (EC 2.2.1.2)
+insB1	b0021	167	1_homology_inferred	nhaR	Transcriptional activator protein NhaR (Na(+)/H(+) antiporter regulatory protein)	insA1	Insertion element IS1 1 protein InsA (IS1a)
+caiA	b0039	380	1_homology_inferred	caiB	L-carnitine CoA-transferase (EC 2.8.3.21) (Crotonobetainyl-CoA:carnitine CoA-transferase)	caiT	L-carnitine/gamma-butyrobetaine antiporter
+apaG	b0050	125	2_domain_only	apaH	Bis(5'-nucleosyl)-tetraphosphatase [symmetrical] (EC 3.6.1.41) (Ap4A hydrolase) (Diadenosine 5',5'''-P1,P4-tetraphosphate pyrophosphohydrolase) (Diadenosine tetraphosphatase)	rsmA	Ribosomal RNA small subunit methyltransferase A (EC 2.1.1.182) (16S rRNA (adenine(1518)-N(6)/adenine(1519)-N(6))-dimethyltransferase) (16S rRNA dimethyladenosine transferase) (16S rRNA dimethylase) (High level kasugamycin resistance protein KsgA) (Kasugamycin dimethyltransferase) (S-adenosylmethionine-6-N', N'-adenosyl(rRNA) dimethyltransferase)
+leuL	b0075	28	1_homology_inferred	leuA	2-isopropylmalate synthase (EC 2.3.3.13) (Alpha-IPM synthase) (Alpha-isopropylmalate synthase)	leuO	HTH-type transcriptional regulator LeuO
+fruL	b0079	28	4_total_unknown	ilvH	Acetolactate synthase isozyme 3 small subunit (EC 2.2.1.6) (ALS-III) (Acetohydroxy-acid synthase III small subunit) (AHAS-III)	cra	Catabolite repressor/activator (Fructose repressor)
+ampE	b0111	284	1_homology_inferred	ampD	1,6-anhydro-N-acetylmuramyl-L-alanine amidase AmpD (EC 3.5.1.28) (N-acetylmuramoyl-L-alanine amidase)	aroP	Aromatic amino acid transport protein AroP (Aromatic amino acid:H(+) symporter AroP) (General aromatic amino acid permease) (General aromatic transport system)
+yacH	b0117	617	2_domain_only	lpdA	Dihydrolipoyl dehydrogenase (EC 1.8.1.4) (Dihydrolipoamide dehydrogenase) (E3 component of pyruvate and 2-oxoglutarate dehydrogenases complexes) (Glycine cleavage system L protein)	acnB	Aconitate hydratase B (ACN) (Aconitase) (EC 4.2.1.3) ((2R,3S)-2-methylisocitrate dehydratase) ((2S,3R)-3-hydroxybutane-1,2,3-tricarboxylate dehydratase) (2-methyl-cis-aconitate hydratase) (EC 4.2.1.99) (Iron-responsive protein-like) (IRP-like) (RNA-binding protein)
+yacC	b0122	115	2_domain_only	speE	Polyamine aminopropyltransferase (Cadaverine aminopropyltransferase) (EC 2.5.1.-) (Putrescine aminopropyltransferase) (PAPT) (Spermidine aminopropyltransferase) (EC 2.5.1.79) (Spermidine synthase) (SPDS) (SPDSY) (EC 2.5.1.16) (Spermine synthase) (EC 2.5.1.22) (Thermospermine synthase)	cueO	Multicopper oxidase CueO (MCO) (EC 1.16.3.4) (Blue copper oxidase CueO) (Copper efflux oxidase) (Cu efflux oxidase) (Cuprous oxidase)
+yadL	b0137	201	1_homology_inferred	yadK	Uncharacterized fimbrial-like protein YadK	yadM	Uncharacterized fimbrial-like protein YadM
+yadS	b0157	207	2_domain_only	erpA	Iron-sulfur cluster insertion protein ErpA	btuF	Vitamin B12-binding protein
+yaeH	b0163	128	2_domain_only	cdaR	Carbohydrate diacid regulator (Sugar diacid regulator)	yaeI	Phosphodiesterase YaeI (EC 3.1.4.-)
+yaeR	b0187	129	2_domain_only	ldcC	Constitutive lysine decarboxylase (LDCC) (EC 4.1.1.18)	tilS	tRNA(Ile)-lysidine synthase (EC 6.3.4.19) (tRNA(Ile)-2-lysyl-cytidine synthase) (tRNA(Ile)-lysidine synthetase)
+yaeQ	b0190	181	2_domain_only	rof	Protein rof	arfB	Peptidyl-tRNA hydrolase ArfB (PTH) (EC 3.1.1.29) (Alternative ribosome-rescue factor B)
+yaeF	b0193	274	2_domain_only	nlpE	Lipoprotein NlpE (Copper homeostasis protein CutF)	proS	Proline--tRNA ligase (EC 6.1.1.15) (Global RNA synthesis factor) (Prolyl-tRNA synthetase) (ProRS)
+yafS	b0213	240	2_domain_only	gloB	Hydroxyacylglutathione hydrolase GloB (EC 3.1.2.6) (Glyoxalase II) (Glx II)	rnhA	Ribonuclease HI (RNase HI) (EC 3.1.26.4) (Ribonuclease H) (RNase H)
+yafL	b0227	249	2_domain_only	dinJ	Antitoxin DinJ	rayT	REP-associated tyrosine transposase
+yafW	b0246	105	1_homology_inferred	ykfI	Toxin YkfI	ykfG	UPF0758 protein YkfG
+insN1	b0255	134	1_homology_inferred	perR	HTH-type transcriptional regulator PerR (Peroxide resistance protein PerR)	insI1	Transposase InsI for insertion sequence element IS30A
+ecpA	b0293	195	1_homology_inferred	ecpB	Probable fimbrial chaperone EcpB	ecpR	HTH-type transcriptional regulator EcpR
+ykgL	b0295	75	4_total_unknown	ecpR	HTH-type transcriptional regulator EcpR	ykgM	Large ribosomal subunit protein bL31B (50S ribosomal protein L31 type B)
+eaeH	b0297	295	2_domain_only	ykgM	Large ribosomal subunit protein bL31B (50S ribosomal protein L31 type B)	insE1	Transposase InsE for insertion sequence IS3A
+ykgA	b0300	239	2_domain_only	insF1	Transposase InsF for insertion sequence IS3A	rclC	Inner membrane protein RclC (Reactive chlorine resistance protein C)
+yahC	b0317	165	2_domain_only	yahB	Uncharacterized HTH-type transcriptional regulator YahB	yahD	Putative ankyrin repeat protein YahD
+cynR	b0338	299	1_homology_inferred	codA	Cytosine deaminase (CD) (CDA) (CDase) (EC 3.5.4.1) (Cytosine aminohydrolase) (Isoguanine deaminase) (EC 3.5.4.-)	cynT	Carbonic anhydrase 1 (EC 4.2.1.1) (Carbonate dehydratase 1)
+mhpR	b0346	277	1_homology_inferred	lacI	Lactose operon repressor	mhpA	3-(3-hydroxy-phenyl)propionate/3-hydroxycinnamic acid hydroxylase (3-HCI hydroxylase) (3-HPP hydroxylase) (EC 1.14.13.127)
+yaiL	b0354	179	2_domain_only	mhpT	3-(3-hydroxy-phenyl)propionate transporter (3HPP transporter) (3-(3-hydroxy-phenyl)propionate:H(+) symporter) (3HPP:H(+) symporter)	frmB	S-formylglutathione hydrolase FrmB (FGH) (EC 3.1.2.12)
+yaiS	b0364	185	2_domain_only	yaiP	Uncharacterized glycosyltransferase YaiP (EC 2.4.-.-)	tauA	Taurine-binding periplasmic protein (Sulfate starvation-induced protein 1) (SSI1)
+psiF	b0384	106	2_domain_only	phoA	Alkaline phosphatase (APase) (EC 3.1.3.1)	dgcC	Probable diguanylate cyclase DgcC (DGC) (EC 2.7.7.65)
+ykiA	b0392	93	2_domain_only	ppnP	Pyrimidine/purine nucleoside phosphorylase (EC 2.4.2.1) (EC 2.4.2.2) (Adenosine phosphorylase) (Cytidine phosphorylase) (Guanosine phosphorylase) (Inosine phosphorylase) (Thymidine phosphorylase) (Uridine phosphorylase) (Xanthosine phosphorylase)	rdgC	Recombination-associated protein RdgC
+araJ	b0396	394	1_homology_inferred	mak	Fructokinase (EC 2.7.1.4) (D-fructose kinase) (Manno(fructo)kinase)	sbcC	Nuclease SbcCD subunit C
+proY	b0402	457	1_homology_inferred	brnQ	Branched-chain amino acid permease BrnQ (BCAA permease) (Branched-chain amino acid transport system 2 carrier protein) (LIV-II)	malZ	Maltodextrin glucosidase (EC 3.2.1.20) (Alpha-glucosidase)
+yajD	b0410	115	2_domain_only	secF	Protein translocase subunit SecF (Sec translocon accessory complex subunit SecF)	tsx	Nucleoside-specific channel-forming protein Tsx
+yajI	b0412	179	2_domain_only	tsx	Nucleoside-specific channel-forming protein Tsx	nrdR	Transcriptional repressor NrdR
+yajR	b0427	454	2_domain_only	yajQ	Nucleotide-binding protein YajQ	cyoE	Protoheme IX farnesyltransferase (EC 2.5.1.141) (Heme B farnesyltransferase) (Heme O synthase)
+yajG	b0434	192	2_domain_only	ampG	Anhydromuropeptide permease (AmpG permease) (Muropeptide:H(+) symporter)	bolA	DNA-binding transcriptional regulator BolA
+ybaV	b0442	123	2_domain_only	ppiD	Periplasmic chaperone PpiD (Periplasmic folding chaperone)	fadM	Long-chain acyl-CoA thioesterase FadM (EC 3.1.2.-) (Acyl-CoA thioester hydrolase) (Thioesterase 3) (Thioesterase III)
+ybaE	b0445	566	2_domain_only	queC	7-cyano-7-deazaguanine synthase (EC 6.3.4.20) (7-cyano-7-carbaguanine synthase) (PreQ(0) synthase) (Queuosine biosynthesis protein QueC)	cof	HMP-PP phosphatase (EC 3.6.1.-)
+ybaA	b0456	117	2_domain_only	atl	DNA base-flipping protein (Alkyltransferase-like protein ATL)	pdeB	Probable cyclic di-GMP phosphodiesterase PdeB (EC 3.1.4.52)
+ybaN	b0468	125	2_domain_only	priC	Replication restart protein PriC (Primosomal replication protein n'')	apt	Adenine phosphoribosyltransferase (APRT) (EC 2.4.2.7)
+dnaX	b0470	643	1_homology_inferred	apt	Adenine phosphoribosyltransferase (APRT) (EC 2.4.2.7)	ybaB	Nucleoid-associated protein YbaB
+ybaL	b0478	558	2_domain_only	gsk	Guanosine-inosine kinase (EC 2.7.1.73)	fsr	Fosmidomycin resistance protein
+ybbJ	b0488	152	1_homology_inferred	cueR	HTH-type transcriptional regulator CueR (Copper efflux regulator) (Copper export regulator)	qmcA	Protein QmcA (Quality control-related membrane complex)
+ybbV	b0510	92	4_total_unknown	glxR	2-hydroxy-3-oxopropionate reductase (EC 1.1.1.60) (Tartronate semialdehyde reductase) (TSAR)	ybbW	Putative allantoin permease (Allantoin transport protein) (Allantoin transporter)
+ybbY	b0513	433	2_domain_only	allB	Allantoinase (EC 3.5.2.5) (Allantoin-utilizing enzyme)	glxK	Glycerate 3-kinase (EC 2.7.1.31) (D-Glycerate-3-kinase) (Glycerate kinase 2) (GK2)
+ybcI	b0527	173	2_domain_only	cysS	Cysteine--tRNA ligase (EC 6.1.1.16) (Cysteinyl-tRNA synthetase) (CysRS)	ybcJ	Putative RNA-binding protein YbcJ
+rzpD	b0556	153	1_homology_inferred	rrrD	Lysozyme RrrD (EC 3.2.1.17) (Endolysin) (Lysis protein) (Muramidase)	borD	Prophage lipoprotein Bor homolog (Lipoprotein Bor homolog from lambdoid prophage DLP12)
+ybcH	b0567	296	2_domain_only	envY	Porin thermoregulatory protein EnvY	nfrA	Bacteriophage adsorption protein A (Bacteriophage N4 adsorption protein A)
+insL2	b0582	370	1_homology_inferred	ybdK	Putative glutamate--cysteine ligase 2 (EC 6.3.2.2) (Gamma-glutamylcysteine synthetase 2) (GCS 2) (Gamma-GCS 2)	entD	Enterobactin synthase component D (4'-phosphopantetheinyl transferase EntD) (EC 2.7.8.-) (Enterochelin synthase D)
+ybdR	b0608	412	2_domain_only	uspG	Universal stress protein UP12 (Universal stress protein G)	rnk	Regulator of nucleoside diphosphate kinase
+citT	b0612	487	1_homology_inferred	rna	Ribonuclease I (RNase I) (EC 4.6.1.21) (Enterobacter ribonuclease)	citG	2-(5''-triphosphoribosyl)-3'-dephosphocoenzyme-A synthase (2-(5''-triphosphoribosyl)-3'-dephospho-CoA synthase) (EC 2.4.2.52)
+ybeF	b0629	317	2_domain_only	lipA	Lipoyl synthase (EC 2.8.1.8) (Lip-syn) (LS) (Lipoate synthase) (Lipoic acid synthase) (Sulfur insertion protein LipA)	lipB	Octanoyltransferase (EC 2.3.1.181) (Lipoate-protein ligase B) (Lipoyl/octanoyl transferase) (Octanoyl-[acyl-carrier-protein]-protein N-octanoyltransferase)
+cobC	b0638	203	1_homology_inferred	rsfS	Ribosomal silencing factor RsfS (Large ribosomal subunit assembly factor RsfS)	nadD	Nicotinate-nucleotide adenylyltransferase (EC 2.7.7.18) (Deamido-NAD(+) diphosphorylase) (Deamido-NAD(+) pyrophosphorylase) (Nicotinate mononucleotide adenylyltransferase) (NaMN adenylyltransferase)
+ybeL	b0643	160	2_domain_only	leuS	Leucine--tRNA ligase (EC 6.1.1.4) (Leucyl-tRNA synthetase) (LeuRS)	ybeQ	Sel1-repeat-containing protein YbeQ
+insH3	b0656	326	1_homology_inferred	gltI	Glutamate/aspartate import solute-binding protein	lnt	Apolipoprotein N-acyltransferase (ALP N-acyltransferase) (EC 2.3.1.269) (Copper homeostasis protein CutE)
+corC	b0658	292	1_homology_inferred	lnt	Apolipoprotein N-acyltransferase (ALP N-acyltransferase) (EC 2.3.1.269) (Copper homeostasis protein CutE)	ybeY	Endoribonuclease YbeY (EC 3.1.-.-)
+chiQ	b0682	108	2_domain_only	chiP	Chitoporin (ChiP-III)	fur	Ferric uptake regulation protein (Ferric uptake regulator)
+ybgQ	b0718	815	1_homology_inferred	ybgP	Uncharacterized fimbrial chaperone YbgP	ybgD	Uncharacterized fimbrial-like protein YbgD
+ybgE	b0735	97	2_domain_only	cydB	Cytochrome bd-I ubiquinol oxidase subunit 2 (EC 7.1.1.7) (Cytochrome bd-I oxidase subunit II) (Cytochrome d ubiquinol oxidase subunit II)	ybgC	Acyl-CoA thioester hydrolase YbgC (Acyl-CoA thioesterase) (EC 3.1.2.-)
+ybgS	b0753	126	2_domain_only	zitB	Zinc transporter ZitB	aroG	Phospho-2-dehydro-3-deoxyheptonate aldolase, Phe-sensitive (EC 2.5.1.54) (3-deoxy-D-arabino-heptulosonate 7-phosphate synthase) (DAHP synthase) (Phospho-2-keto-3-deoxyheptonate aldolase)
+modF	b0760	490	1_homology_inferred	galE	UDP-glucose 4-epimerase (EC 5.1.3.2) (Galactowaldenase) (UDP-galactose 4-epimerase)	modE	DNA-binding transcriptional dual regulator ModE
+ybiI	b0803	88	2_domain_only	ybiJ	Uncharacterized protein YbiJ	ybiX	PKHD-type hydroxylase YbiX (EC 1.14.11.-)
+ybiR	b0818	372	2_domain_only	mntR	Transcriptional regulator MntR (Manganese transport regulator)	ybiS	Probable L,D-transpeptidase YbiS (EC 2.-.-.-)
+ybiU	b0821	421	2_domain_only	ybiT	Probable ATP-binding protein YbiT	ybiV	Sugar phosphatase YbiV (EC 3.1.3.23)
+dgcI	b0834	442	1_homology_inferred	pdeI	Probable cyclic di-GMP synthase PdeI (EC 2.7.7.65) (c-di-GMP synthetase) (c-di-GMP-specific phosphodiesterase)	rimO	Ribosomal protein uS12 methylthiotransferase RimO (uS12 MTTase) (uS12 methylthiotransferase) (EC 2.8.4.4) (Ribosomal protein uS12 (aspartate(89)-C(3))-methylthiotransferase) (Ribosome maturation factor RimO)
+ybjH	b0843	94	4_total_unknown	mdfA	Multidrug transporter MdfA (Chloramphenicol resistance pump Cmr)	ybjI	5-amino-6-(5-phospho-D-ribitylamino)uracil phosphatase YbjI (EC 3.1.3.104)
+ybjJ	b0845	402	2_domain_only	ybjI	5-amino-6-(5-phospho-D-ribitylamino)uracil phosphatase YbjI (EC 3.1.3.104)	rcdA	HTH-type transcriptional regulator RcdA (Regulator of csgD)
+ybjO	b0858	162	2_domain_only	potI	Putrescine transport system permease protein PotI	rlmC	23S rRNA (uracil(747)-C(5))-methyltransferase RlmC (EC 2.1.1.189) (23S rRNA(m5U747)-methyltransferase)
+ybjP	b0865	171	2_domain_only	artP	Arginine transport ATP-binding protein ArtP (EC 7.4.2.1)	ybjQ	UPF0145 protein YbjQ
+ybjD	b0876	552	2_domain_only	aqpZ	Aquaporin Z (Bacterial nodulin-like intrinsic protein) (Water channel AqpZ)	ybjX	Uncharacterized protein YbjX
+ycaP	b0906	230	2_domain_only	ycaO	Ribosomal protein S12 methylthiotransferase accessory factor YcaO	serC	Phosphoserine aminotransferase (EC 2.6.1.52) (Phosphohydroxythreonine aminotransferase) (PSAT)
+ycaI	b0913	754	2_domain_only	ihfB	Integration host factor subunit beta (IHF-beta)	msbA	ATP-dependent lipid A-core flippase (EC 7.5.2.6) (Lipid A export ATP-binding/permease protein MsbA) (Lipid flippase)
+ycaR	b0917	60	1_homology_inferred	ycaQ	Interstrand DNA cross-link repair glycosylase (ICL repair glycosylase) (EC 3.2.2.-) (Alkylpurine DNA glycosylase)	kdsB	3-deoxy-manno-octulosonate cytidylyltransferase (EC 2.7.7.38) (CMP-2-keto-3-deoxyoctulosonic acid synthase) (CKS) (CMP-KDO synthase)
+ycbJ	b0919	297	2_domain_only	kdsB	3-deoxy-manno-octulosonate cytidylyltransferase (EC 2.7.7.38) (CMP-2-keto-3-deoxyoctulosonic acid synthase) (CKS) (CMP-KDO synthase)	elyC	Envelope biogenesis factor ElyC (Elevated frequency of lysis)
+elfD	b0939	233	1_homology_inferred	elfA	Fimbrial subunit ElfA	elfC	Probable outer membrane usher protein ElfC
+ycbF	b0944	236	1_homology_inferred	ycbV	Uncharacterized fimbrial-like protein YcbV	pyrD	Dihydroorotate dehydrogenase (quinone) (EC 1.3.5.2) (DHOdehase) (DHOD) (DHODase) (Dihydroorotate oxidase)
+ycbZ	b0955	586	2_domain_only	fabA	3-hydroxydecanoyl-[acyl-carrier-protein] dehydratase (EC 4.2.1.59) (3-hydroxyacyl-[acyl-carrier-protein] dehydratase FabA) (Beta-hydroxydecanoyl thioester dehydrase) (Trans-2-decenoyl-[acyl-carrier-protein] isomerase) (EC 5.3.3.14)	matP	Macrodomain Ter protein
+yccT	b0964	220	2_domain_only	mgsA	Methylglyoxal synthase (MGS) (EC 4.2.3.3)	yccU	Uncharacterized protein YccU
+hyaF	b0977	285	1_homology_inferred	hyaE	Hydrogenase-1 operon protein HyaE	appC	Cytochrome bd-II ubiquinol oxidase subunit 1 (EC 7.1.1.3) (Cytochrome bd-II oxidase subunit I)
+cspH	b0989	70	2_domain_only	insB4	Insertion element IS1 4 protein InsB (IS1d)	cspG	Cold shock-like protein CspG (CPS-G)
+yccE	b1001	418	4_total_unknown	cbpA	Curved DNA-binding protein	agp	Glucose-1-phosphatase (G1Pase) (EC 3.1.3.10)
+yccJ	b1003	75	2_domain_only	agp	Glucose-1-phosphatase (G1Pase) (EC 3.1.3.10)	wrbA	NAD(P)H dehydrogenase (quinone) (EC 1.6.5.2) (Flavoprotein WrbA) (NAD(P)H:quinone oxidoreductase) (NQO)
+ycdZ	b1036	163	2_domain_only	ycdY	Chaperone protein YcdY	csgG	Curli production assembly/transport component CsgG
+csgC	b1043	110	1_homology_inferred	csgA	Major curlin subunit	ymdA	Uncharacterized protein YmdA
+msyB	b1051	124	1_homology_inferred	yceK	Uncharacterized protein YceK	mdtG	Multidrug resistance protein MdtG
+yceB	b1063	186	2_domain_only	pyrC	Dihydroorotase (DHOase) (EC 3.5.2.3)	grxB	Glutaredoxin 2 (Grx2)
+flgL	b1083	317	2_domain_only	flgK	Flagellar hook-associated protein 1 (HAP1)	rne	Ribonuclease E (RNase E) (EC 3.1.26.12)
+yceQ	b1085	106	4_total_unknown	rne	Ribonuclease E (RNase E) (EC 3.1.26.12)	rluC	Ribosomal large subunit pseudouridine synthase C (EC 5.4.99.24) (23S rRNA pseudouridine(955/2504/2580) synthase) (rRNA pseudouridylate synthase C) (rRNA-uridine isomerase C)
+ycfT	b1115	357	2_domain_only	mfd	Transcription-repair-coupling factor (TRCF) (EC 3.6.4.-)	lolC	Lipoprotein-releasing system transmembrane protein LolC
+ycfZ	b1121	262	2_domain_only	cobB	NAD-dependent protein deacylase (EC 2.3.1.286) (Lysine delactylase) (Delactylase) (EC 2.3.1.-) (Regulatory protein SIR2 homolog)	ymfA	Inner membrane protein YmfA
+stfE	b1157	178	2_domain_only	tfaE	Prophage tail fiber assembly protein homolog TfaE (Tail fiber assembly protein homolog from lambdoid prophage e14)	pinE	Serine recombinase PinE (EC 3.1.22.-) (EC 6.5.1.-) (DNA-invertase PinE) (DNA-invertase from lambdoid prophage e14) (Site-specific recombinase PinE)
+ycgX	b1161	134	2_domain_only	iraM	Anti-adapter protein IraM (Enhancing lycopene biosynthesis protein 1)	bluR	HTH-type transcriptional repressor BluR
+ycgJ	b1177	122	2_domain_only	minC	Septum site-determining protein MinC	pliG	Inhibitor of g-type lysozyme
+ycgL	b1179	108	2_domain_only	pliG	Inhibitor of g-type lysozyme	ycgM	Oxaloacetate tautomerase YcgM (EC 5.3.2.2)
+ycgN	b1181	153	2_domain_only	ycgM	Oxaloacetate tautomerase YcgM (EC 5.3.2.2)	hlyE	Hemolysin E, chromosomal (Cytotoxin ClyA) (Hemolysis-inducing protein) (Latent pore-forming 34 kDa hemolysin) (Silent hemolysin SheA)
+chaB	b1217	76	1_homology_inferred	chaA	Sodium-potassium/proton antiporter ChaA (Na(+)/H(+) exchanger)	chaC	Glutathione-specific gamma-glutamylcyclotransferase (Gamma-GCG) (EC 4.3.2.7) (Cation transport regulatory protein ChaC)
+ychO	b1220	464	2_domain_only	ychN	Protein YchN	narL	Nitrate/nitrite response regulator protein NarL
+rssA	b1234	301	2_domain_only	ychJ	UPF0225 protein YchJ	rssB	Regulator of RpoS
+ychE	b1242	215	2_domain_only	adhE	Bifunctional aldehyde-alcohol dehydrogenase AdhE (Alcohol dehydrogenase E) [Includes: Acetaldehyde dehydrogenase [acetylating] (ACDH) (EC 1.2.1.10); Alcohol dehydrogenase (ADH) (EC 1.1.1.1)]	oppA	Periplasmic oligopeptide-binding protein OppA (Polyamine-induced protein) (PI protein)
+yciI	b1251	98	2_domain_only	kch	Voltage-gated potassium channel Kch	tonB	Protein TonB
+yciC	b1255	247	2_domain_only	yciB	Inner membrane-spanning protein YciB	ompW	Outer membrane protein W
+yciE	b1257	168	2_domain_only	ompW	Outer membrane protein W	yciF	Protein YciF
+trpL	b1265	14	1_homology_inferred	trpE	Anthranilate synthase component 1 (AS) (ASI) (EC 4.1.3.27)	rnm	5'-3' exoribonuclease Rnm (EC 3.1.13.-) (3',5'-nucleotide bisphosphate phosphatase) (EC 3.1.3.97) (RNase AM)
+yciQ	b1268	631	2_domain_only	yciO	Threonylcarbamoyl-AMP synthase YciO (EC 2.7.7.87) (L-threonylcarbamoyladenylate synthase)	rluB	Ribosomal large subunit pseudouridine synthase B (EC 5.4.99.22) (23S rRNA pseudouridine(2605) synthase) (rRNA pseudouridylate synthase B) (rRNA-uridine isomerase B)
+yciK	b1271	252	2_domain_only	btuR	Corrinoid adenosyltransferase (EC 2.5.1.17) (Cob(II)alamin adenosyltransferase) (Cob(II)yrinic acid a,c-diamide adenosyltransferase) (Cobinamide/cobalamin adenosyltransferase)	sohB	Probable protease SohB (EC 3.4.21.-)
+yciN	b1273	83	2_domain_only	sohB	Probable protease SohB (EC 3.4.21.-)	topA	DNA topoisomerase 1 (EC 5.6.2.1) (DNA topoisomerase I) (Omega-protein) (Relaxing enzyme) (Swivelase) (Untwisting enzyme)
+yciW	b1287	375	4_total_unknown	rnb	Exoribonuclease 2 (EC 3.1.13.1) (Exoribonuclease II) (RNase II) (Ribonuclease II)	fabI	Enoyl-[acyl-carrier-protein] reductase [NADH] FabI (ENR) (EC 1.3.1.9) (NADH-dependent enoyl-ACP reductase)
+ycjD	b1289	117	2_domain_only	fabI	Enoyl-[acyl-carrier-protein] reductase [NADH] FabI (ENR) (EC 1.3.1.9) (NADH-dependent enoyl-ACP reductase)	sapF	Putrescine export system ATP-binding protein SapF
+abgR	b1339	302	1_homology_inferred	abgA	p-aminobenzoyl-glutamate hydrolase subunit A (EC 3.5.1.-) (PABA-GLU hydrolase) (PGH)	smrA	Probable DNA endonuclease SmrA (EC 3.1.-.-)
+intR	b1345	411	1_homology_inferred	ttcA	tRNA-cytidine(32) 2-sulfurtransferase (EC 2.8.1.-) (Two-thiocytidine biosynthesis protein A) (tRNA 2-thiocytidine biosynthesis protein TtcA)	xisR	Rac prophage excisionase XisR (Excisionase for rac prophage)
+racC	b1351	91	4_total_unknown	recE	Exodeoxyribonuclease 8 (EC 3.1.11.-) (Exodeoxyribonuclease VIII) (EXO VIII)	kilR	Killing protein KilR (FtsZ inhibitor protein KilR) (Toxic protein KilR)
+ydaS	b1357	98	1_homology_inferred	racR	DNA-binding transcriptional repressor RacR (Prophage repressor RacR) (Rac prophage repressor)	ydaT	Transcriptional regulator YdaT
+rzpR	b1362	99	2_domain_only	ydaW	Protein YdaW	trkG	Trk system potassium uptake protein TrkG
+ynaK	b1365	87	2_domain_only	trkG	Trk system potassium uptake protein TrkG	ydaY	Protein YdaY
+ydbL	b1383	108	1_homology_inferred	ynbE	Outer membrane lipoprotein YnbE (Probable phospholipid transport lipoprotein YnbE)	feaR	Transcriptional activator FeaR
+ynbA	b1408	201	2_domain_only	ydbD	Uncharacterized protein YdbD	ynbB	Putative phosphatidate cytidylyltransferase YnbB (EC 2.7.7.41) (CDP-diacylglycerol synthase) (CDP-DAG synthase) (CDP-DG synthase) (CDS)
+ydcF	b1414	266	1_homology_inferred	hrpA	ATP-dependent RNA helicase HrpA (EC 3.6.4.13)	aldA	Lactaldehyde dehydrogenase (EC 1.2.1.22) (Aldehyde dehydrogenase A) (Glycolaldehyde dehydrogenase) (EC 1.2.1.21)
+ydcJ	b1423	447	1_homology_inferred	ydcI	HTH-type transcriptional regulator YdcI	mdoD	Glucans biosynthesis protein D
+ydcH	b1426	74	2_domain_only	mdoD	Glucans biosynthesis protein D	rimL	Ribosomal-protein-serine acetyltransferase (EC 2.3.1.-) (Acetylating enzyme for N-terminus of ribosomal protein L7/L12)
+ydcK	b1428	326	2_domain_only	rimL	Ribosomal-protein-serine acetyltransferase (EC 2.3.1.-) (Acetylating enzyme for N-terminus of ribosomal protein L7/L12)	tehA	Tellurite resistance protein TehA
+yncJ	b1436	76	2_domain_only	rlhA	23S rRNA 5-hydroxycytidine C2501 synthase (Large subunit ribosomal RNA hydroxylation A)	hicB	Antitoxin HicB
+ydcR	b1439	468	2_domain_only	hicB	Antitoxin HicB	ydcS	Bifunctional polyhydroxybutyrate synthase / ABC transporter periplasmic binding protein (Poly-3-hydroxybutyrate synthase) (PHB synthase) (EC 2.3.1.-) (cPHB synthase)
+pqqU	b1451	700	1_homology_inferred	mcbR	HTH-type transcriptional regulator McbR	yncE	Uncharacterized protein YncE
+ansP	b1453	499	2_domain_only	yncE	Uncharacterized protein YncE	yncG	Uncharacterized GST-like protein YncG
+yddH	b1462	189	2_domain_only	pptA	Tautomerase PptA (EC 5.3.2.-)	nhoA	Arylamine N-acetyltransferase (EC 2.3.1.5) (Arylhydroxamate N,O-acetyltransferase) (N-hydroxyarylamine O-acetyltransferase) (EC 2.3.1.118)
+ydeN	b1498	560	2_domain_only	ydeM	Anaerobic sulfatase-maturating enzyme homolog YdeM (AnSME homolog)	ydeO	HTH-type transcriptional regulator YdeO
+lsrA	b1513	511	1_homology_inferred	lsrR	Transcriptional regulator LsrR (lsr regulator)	lsrC	Autoinducer 2 import system permease protein LsrC (AI-2 import system permease protein LsrC)
+yneG	b1523	119	2_domain_only	dgcF	Probable diguanylate cyclase DgcF (DGC) (EC 2.7.7.65)	glsA2	Glutaminase 2 (EC 3.5.1.2)
+marB	b1532	72	2_domain_only	marA	Multiple antibiotic resistance protein MarA	eamA	Probable amino-acid metabolite efflux pump
+ydeJ	b1537	172	1_homology_inferred	ydeI	Uncharacterized protein YdeI	dcp	Dipeptidyl carboxypeptidase (EC 3.4.15.5) (Peptidyl-dipeptidase Dcp)
+ynfN	b1551	51	2_domain_only	gnsB	Protein GnsB	cspI	Cold shock-like protein CspI (CPS-I)
+essQ	b1556	71	2_domain_only	ydfR	Uncharacterized protein YdfR	cspB	Cold shock-like protein CspB (CSP-B)
+ydfV	b1565	101	4_total_unknown	relB	Antitoxin RelB	flxA	Protein FlxA
+ydgD	b1598	273	2_domain_only	asr	Acid shock protein	mdtI	Spermidine export protein MdtI
+ydgC	b1607	111	2_domain_only	folM	Dihydromonapterin reductase (H(2)-MPt reductase) (EC 1.5.1.50) (Dihydrofolate reductase) (DHFR) (EC 1.5.1.3)	rstA	Transcriptional regulatory protein RstA
+ydgK	b1626	146	2_domain_only	cnu	OriC-binding nucleoid-associated protein (H-NS/StpA-binding protein 2) (Transcription modulator YdgT)	rsxA	Ion-translocating oxidoreductase complex subunit A (EC 7.-.-.-) (Rsx electron transport complex subunit A)
+slyB	b1641	155	2_domain_only	anmK	Anhydro-N-acetylmuramic acid kinase (EC 2.7.1.170) (AnhMurNAc kinase)	slyA	Transcriptional regulator SlyA
+ydhF	b1647	298	1_homology_inferred	sodC	Superoxide dismutase [Cu-Zn] (EC 1.15.1.1) (Bacteriocuprein)	ydhL	Uncharacterized protein YdhL
+punR	b1659	310	1_homology_inferred	purR	HTH-type transcriptional repressor PurR (Pur regulon repressor) (Purine nucleotide synthesis repressor)	punC	Purine nucleoside transporter (Adenosine efflux transporter)
+ydhY	b1674	208	2_domain_only	ydhV	Probable aldehyde ferredoxin oxidoreductase YdhV (EC 1.2.7.-)	fumD	Fumarase D (EC 4.2.1.2)
+ydiH	b1685	62	2_domain_only	sufA	Iron-sulfur cluster assembly protein SufA	menI	1,4-dihydroxy-2-naphthoyl-CoA hydrolase (DHNA-CoA hydrolase) (EC 3.1.2.28) (DHNA-CoA thioesterase)
+ydiF	b1694	531	1_homology_inferred	aroD	3-dehydroquinate dehydratase (3-dehydroquinase) (EC 4.2.1.10) (Type I DHQase) (Type I dehydroquinase) (DHQ1)	ydiO	Probable acyl-CoA dehydrogenase YdiO (EC 1.3.-.-)
+ydiP	b1696	303	2_domain_only	ydiO	Probable acyl-CoA dehydrogenase YdiO (EC 1.3.-.-)	ydiQ	Putative electron transfer flavoprotein subunit YdiQ
+nlpC	b1708	154	2_domain_only	ydiV	Putative anti-FlhC(2)FlhD(4) factor YdiV (c-di-GMP regulator CdgR)	btuD	Vitamin B12 import ATP-binding protein BtuD (EC 7.6.2.8) (Vitamin B12-transporting ATPase)
+ydjO	b1730	267	4_total_unknown	tcyP	L-cystine transporter TcyP (S-sulfocysteine transporter)	cedA	Cell division activator CedA
+astA	b1747	344	1_homology_inferred	astD	N-succinylglutamate 5-semialdehyde dehydrogenase (EC 1.2.1.71) (Succinylglutamic semialdehyde dehydrogenase) (SGSD)	astC	Succinylornithine transaminase (SOAT) (EC 2.6.1.81) (Carbon starvation protein C) (Succinylornithine aminotransferase)
+ynjF	b1758	206	2_domain_only	ynjE	Thiosulfate sulfurtransferase YnjE (EC 2.8.1.1)	nudG	CTP pyrophosphohydrolase (EC 3.6.1.65)
+ynjH	b1760	90	2_domain_only	nudG	CTP pyrophosphohydrolase (EC 3.6.1.65)	gdhA	NADP-specific glutamate dehydrogenase (NADP-GDH) (EC 1.4.1.4)
+ynjI	b1762	346	2_domain_only	gdhA	NADP-specific glutamate dehydrogenase (NADP-GDH) (EC 1.4.1.4)	topB	DNA topoisomerase 3 (EC 5.6.2.1) (DNA topoisomerase III)
+ydjE	b1769	452	2_domain_only	pncA	Nicotinamidase (EC 3.5.1.19) (Nicotinamide deamidase) (NAMase) (Pyrazinamidase) (PZAase) (EC 3.5.1.-)	ydjF	Uncharacterized HTH-type transcriptional regulator YdjF
+yeaH	b1784	427	1_homology_inferred	yeaG	Serine/threonine kinase YeaG (Ser/Thr kinase YeaG) (EC 2.7.11.1) (Protein kinase YeaG) (Stress kinase YeaG)	cdgI	Probable diguanylate cyclase CdgI (DGC) (EC 2.7.7.65)
+yeaV	b1801	481	1_homology_inferred	dmlA	D-malate dehydrogenase [decarboxylating] (EC 1.1.1.83) (D-malate degradation protein A) (D-malate oxidase)	yeaW	Carnitine monooxygenase oxygenase subunit (EC 1.14.13.239) (Carnitine monooxygenase alpha subunit)
+yeaX	b1803	321	1_homology_inferred	yeaW	Carnitine monooxygenase oxygenase subunit (EC 1.14.13.239) (Carnitine monooxygenase alpha subunit)	rnd	Ribonuclease D (RNase D) (EC 3.1.13.5)
+yeaY	b1806	193	2_domain_only	fadD	Long-chain-fatty-acid--CoA ligase (EC 6.2.1.3) (Long-chain acyl-CoA synthetase) (Acyl-CoA synthetase)	tsaB	tRNA threonylcarbamoyladenosine biosynthesis protein TsaB (t(6)A37 threonylcarbamoyladenosine biosynthesis protein TsaB)
+yoaH	b1811	59	2_domain_only	yoaC	Uncharacterized protein YoaC	pabB	Aminodeoxychorismate synthase component 1 (ADC synthase) (ADCS) (EC 2.6.1.85) (4-amino-4-deoxychorismate synthase component 1)
+mgpA	b1816	518	1_homology_inferred	pdeD	Probable cyclic di-GMP phosphodiesterase PdeD (EC 3.1.4.52)	manX	PTS system mannose-specific EIIAB component (EC 2.7.1.191) (EIIAB-Man) (EIII-Man) [Includes: Mannose-specific phosphotransferase enzyme IIA component (PTS system mannose-specific EIIA component); Mannose-specific phosphotransferase enzyme IIB component (PTS system mannose-specific EIIB component)]
+yobD	b1820	152	2_domain_only	manZ	PTS system mannose-specific EIID component (EII-M-Man) (EIID-Man) (Mannose permease IID component)	mntP	Manganese exporter MntP (Manganese efflux protein MntP)
+yebO	b1825	95	2_domain_only	yobF	Protein YobF	mgrB	PhoP/PhoQ regulator MgrB
+yebQ	b1828	457	2_domain_only	kdgR	HTH-type transcriptional regulator KdgR	htpX	Protease HtpX (EC 3.4.24.-) (Heat shock protein HtpX)
+yebW	b1837	63	2_domain_only	yebV	Uncharacterized protein YebV	pphA	Serine/threonine-protein phosphatase 1 (EC 3.1.3.16)
+yobB	b1843	218	2_domain_only	holE	DNA polymerase III subunit theta (EC 2.7.7.7)	exoX	Exodeoxyribonuclease 10 (EC 3.1.11.-) (Exodeoxyribonuclease X) (Exo X) (Exonuclease X)
+znuC	b1858	251	1_homology_inferred	znuA	High-affinity zinc uptake system protein ZnuA	znuB	High-affinity zinc uptake system membrane protein ZnuB
+yebB	b1862	200	2_domain_only	ruvA	Holliday junction branch migration complex subunit RuvA	ruvC	Crossover junction endodeoxyribonuclease RuvC (EC 3.1.21.10) (Holliday junction endonuclease RuvC) (Holliday junction nuclease RuvC) (Holliday junction resolvase RuvC)
+yecT	b1877	162	2_domain_only	argS	Arginine--tRNA ligase (EC 6.1.1.19) (Arginyl-tRNA synthetase) (ArgRS)	flhE	Flagellar protein FlhE
+flhB	b1880	382	1_homology_inferred	flhA	Flagellar biosynthesis protein FlhA	cheZ	Protein phosphatase CheZ (EC 3.1.3.-) (Chemotaxis protein CheZ)
+cheA	b1888	654	1_homology_inferred	cheW	Chemotaxis protein CheW	motB	Motility protein B (Chemotaxis protein MotB)
+yecF	b1915	74	2_domain_only	uvrY	Response regulator UvrY	sdiA	Regulatory protein SdiA (Quorum-sensing transcriptional activator)
+yedD	b1928	137	2_domain_only	amyA	Cytoplasmic alpha-amylase (EC 3.2.1.1) (1,4-alpha-D-glucan glucanohydrolase)	yedE	Probable transporter YedE
+fliH	b1940	228	1_homology_inferred	fliG	Flagellar motor switch protein FliG	fliI	Flagellum-specific ATP synthase (EC 7.1.2.2)
+dsrB	b1952	62	2_domain_only	rcsA	Transcriptional regulatory protein RcsA (Colanic acid capsular biosynthesis activation protein A)	yodD	Uncharacterized protein YodD
+yedJ	b1962	231	2_domain_only	dcm	DNA-cytosine methyltransferase (EC 2.1.1.37) (Type II methyltransferase M.EcoKDcm) (M.EcoKDcm)	drpB	Cell division protein DrpB (Division ring protein B)
+yodB	b1974	176	2_domain_only	zinT	Metal-binding protein ZinT (Cadmium-induced protein ZinT)	mtfA	Mlc titration factor A (Mlc-binding protein) (Probable zinc metallopeptidase MtfA) (EC 3.4.11.-)
+yeeA	b2008	352	2_domain_only	tmaR	Pole-localizer protein TmaR (PTS system regulator TmaR) (Targeting of sugar metabolism-associated regulator)	sbmC	DNA gyrase inhibitor
+hisL	b2018	16	1_homology_inferred	yefM	Antitoxin YefM	hisG	ATP phosphoribosyltransferase (ATP-PRT) (ATP-PRTase) (EC 2.4.2.17)
+wzzB	b2027	326	1_homology_inferred	hisI	Histidine biosynthesis bifunctional protein HisIE [Includes: Phosphoribosyl-AMP cyclohydrolase (PRA-CH) (EC 3.5.4.19); Phosphoribosyl-ATP pyrophosphatase (PRA-PH) (EC 3.6.1.31)]	ugd	UDP-glucose 6-dehydrogenase (UDP-Glc dehydrogenase) (UDP-GlcDH) (UDPGDH) (EC 1.1.1.22)
+wbbH	b2035	388	3_no_domain_no_family	wbbI	Beta-1,6-galactofuranosyltransferase WbbI (EC 2.4.1.-) (D-Galf:alpha-D-Glc beta-1,6-galactofuranosyltransferase) (GalF transferase)	glf	UDP-galactopyranose mutase (UGM) (EC 5.4.99.9) (UDP-GALP mutase) (Uridine 5-diphosphate galactopyranose mutase)
+wcaM	b2043	464	2_domain_only	galF	UTP--glucose-1-phosphate uridylyltransferase (EC 2.7.7.9) (Alpha-D-glucosyl-1-phosphate uridylyltransferase) (UDP-glucose pyrophosphorylase) (UDPGP) (Uridine diphosphoglucose pyrophosphorylase)	wcaL	Putative colanic acid biosynthesis glycosyltransferase WcaL (EC 2.4.-.-)
+wcaD	b2056	405	2_domain_only	wcaE	Putative colanic acid biosynthesis glycosyl transferase WcaE	wcaC	Putative colanic acid biosynthesis glycosyl transferase WcaC
+yegH	b2063	527	2_domain_only	wza	Putative polysaccharide export protein Wza	asmA	Protein AsmA
+yegL	b2073	219	2_domain_only	pphC	Serine/threonine-protein phosphatase 3 (EC 3.1.3.16) (PP2C-like Ser/Thr phosphatase) (Protein phosphatase C)	mdtA	Multidrug resistance protein MdtA (Multidrug transporter MdtA)
+mdtD	b2077	471	2_domain_only	mdtC	Multidrug resistance protein MdtC (Multidrug transporter MdtC)	baeS	Signal transduction histidine-protein kinase BaeS (EC 2.7.13.3)
+gatC	b2092	451	1_homology_inferred	gatD	Galactitol 1-phosphate 5-dehydrogenase (EC 1.1.1.251)	gatB	PTS system galactitol-specific EIIB component (EIIB-Gat) (Galactitol-specific phosphotransferase enzyme IIB component) (EC 2.7.1.200)
+yehC	b2110	239	1_homology_inferred	yehB	Outer membrane usher protein YehB	yehD	Uncharacterized fimbrial-like protein YehD
+yehM	b2120	759	2_domain_only	yehL	Uncharacterized protein YehL	yehP	Uncharacterized protein YehP
+yeiS	b2145	79	2_domain_only	sanA	Peptidoglycan biosynthesis regulator SanA	preT	NAD-dependent dihydropyrimidine dehydrogenase subunit PreT (DPD) (EC 1.3.1.1) (Dihydrothymine dehydrogenase) (Dihydrouracil dehydrogenase)
+yeiB	b2152	385	1_homology_inferred	galS	HTH-type transcriptional regulator GalS (Mgl repressor and galactose ultrainduction factor)	folE	GTP cyclohydrolase 1 (EC 3.5.4.16) (GTP cyclohydrolase I) (GTP-CH-I)
+yeiH	b2158	349	2_domain_only	yeiE	HTH-type transcriptional regulator YeiE	nfo	Endonuclease 4 (EC 3.1.21.2) (Endodeoxyribonuclease IV) (Endonuclease IV)
+psuT	b2164	416	1_homology_inferred	yeiL	Regulatory protein YeiL	psuG	Pseudouridine-5'-phosphate glycosidase (PsiMP glycosidase) (EC 4.2.1.70)
+yeiQ	b2172	488	2_domain_only	efpL	Elongation factor protein EfpL	yeiR	Zinc chaperone YeiR (EC 3.6.5.-)
+yejL	b2187	75	2_domain_only	yejK	Nucleoid-associated protein YejK	pbgA	Inner membrane protein PbgA (EC 3.1.-.-)
+atoE	b2223	440	1_homology_inferred	atoA	Acetate CoA-transferase subunit beta (EC 2.8.3.8) (Acetoacetyl-CoA transferase subunit beta) (AA-CoA transferase subunit beta) (Acetyl-CoA:acetoacetate CoA-transferase subunit beta)	atoB	Acetyl-CoA acetyltransferase (EC 2.3.1.9) (Acetoacetyl-CoA thiolase)
+yfaD	b2244	299	1_homology_inferred	glpC	Anaerobic glycerol-3-phosphate dehydrogenase subunit C (G-3-P dehydrogenase)	rhmA	2-keto-3-deoxy-L-rhamnonate aldolase (KDR aldolase) (EC 4.1.2.53) (2-dehydro-3-deoxyrhamnonate aldolase) (2-keto-3-deoxy acid sugar aldolase)
+rhmT	b2246	429	2_domain_only	rhmA	2-keto-3-deoxy-L-rhamnonate aldolase (KDR aldolase) (EC 4.1.2.53) (2-dehydro-3-deoxyrhamnonate aldolase) (2-keto-3-deoxy acid sugar aldolase)	rhmD	L-rhamnonate dehydratase (RhamD) (EC 4.2.1.90)
+ais	b2252	200	1_homology_inferred	nudI	Nucleoside triphosphatase NudI (EC 3.6.1.9) (Nucleotide diphosphatase NudI) (Pyrimidine deoxynucleoside triphosphate diphosphatase) (dCTP diphosphatase) (EC 3.6.1.12) (dTTP diphosphatase) (EC 3.6.1.-) (dUTP diphosphatase) (EC 3.6.1.23)	arnB	UDP-4-amino-4-deoxy-L-arabinose--oxoglutarate aminotransferase (EC 2.6.1.87) (Polymyxin resistance protein PmrH) (UDP-(beta-L-threo-pentapyranosyl-4''-ulose diphosphate) aminotransferase) (UDP-Ara4O aminotransferase) (UDP-4-amino-4-deoxy-L-arabinose aminotransferase)
+pmrD	b2259	88	1_homology_inferred	arnF	Probable 4-amino-4-deoxy-L-arabinose-phosphoundecaprenol flippase subunit ArnF (L-Ara4N-phosphoundecaprenol flippase subunit ArnF) (Undecaprenyl phosphate-aminoarabinose flippase subunit ArnF)	menE	2-succinylbenzoate--CoA ligase (EC 6.2.1.26) (o-succinylbenzoyl-CoA synthetase) (OSB-CoA synthetase)
+elaA	b2267	153	2_domain_only	elaB	Protein ElaB	rbn	Ribonuclease BN (RNase BN) (EC 3.1.-.-) (Ribonuclease Z homolog) (RNase Z homolog)
+yfbS	b2292	610	2_domain_only	yfbR	5'-deoxynucleotidase YfbR (EC 3.1.3.89) (5'-deoxyribonucleotidase) (Nucleoside 5'-monophosphate phosphohydrolase)	hxpA	Hexitol phosphatase A (Mannitol-1-phosphatase) (EC 3.1.3.22) (Sorbitol-6-phosphatase) (EC 3.1.3.50) (Sugar-phosphatase) (EC 3.1.3.23)
+yfcC	b2298	506	1_homology_inferred	pta	Phosphate acetyltransferase (EC 2.3.1.8) (Phosphotransacetylase)	yfcD	Uncharacterized Nudix hydrolase YfcD (EC 3.6.-.-)
+yfcH	b2304	297	2_domain_only	folX	Dihydroneopterin triphosphate 2'-epimerase (EC 5.1.99.7) (D-erythro-7,8-dihydroneopterin triphosphate epimerase)	rpnB	Recombination-promoting nuclease RpnB (EC 3.1.21.-)
+dedA	b2317	219	1_homology_inferred	accD	Acetyl-coenzyme A carboxylase carboxyl transferase subunit beta (ACCase subunit beta) (Acetyl-CoA carboxylase carboxyltransferase subunit beta) (EC 2.1.3.15)	truA	tRNA pseudouridine synthase A (EC 5.4.99.12) (tRNA pseudouridine(38-40) synthase) (tRNA pseudouridylate synthase I) (PSU-I) (tRNA-uridine isomerase I)
+yfcL	b2325	92	2_domain_only	mnmC	tRNA 5-methylaminomethyl-2-thiouridine biosynthesis bifunctional protein MnmC (tRNA mnm(5)s(2)U biosynthesis bifunctional protein) [Includes: tRNA (mnm(5)s(2)U34)-methyltransferase (EC 2.1.1.61); FAD-dependent cmnm(5)s(2)U34 oxidoreductase (EC 1.5.-.-)]	epmC	Elongation factor P lysine hydroxylase (EF-P lysine hydroxylase) (EC 1.14.13.-) (EF-P post-translational modification enzyme C)
+yfcO	b2332	273	1_homology_inferred	smrB	Ribosome rescue factor SmrB (EC 3.1.-.-)	yfcP	Uncharacterized fimbrial-like protein YfcP
+yfcZ	b2343	94	2_domain_only	fadI	3-ketoacyl-CoA thiolase FadI (EC 2.3.1.16) (ACSs) (Acetyl-CoA acyltransferase) (Acyl-CoA ligase) (Beta-ketothiolase) (Fatty acid oxidation complex subunit beta)	fadL	Long-chain fatty acid transport protein (Outer membrane FadL protein) (Outer membrane flp protein)
+yfdF	b2345	352	2_domain_only	fadL	Long-chain fatty acid transport protein (Outer membrane FadL protein) (Outer membrane flp protein)	mlaA	Intermembrane phospholipid transport system lipoprotein MlaA
+yfdC	b2347	310	2_domain_only	mlaA	Intermembrane phospholipid transport system lipoprotein MlaA	intS	Prophage integrase IntS (Putative prophage CPS-53 integrase)
+yfdL	b2355	172	2_domain_only	yfdK	Uncharacterized protein YfdK	yfdM	Putative methyltransferase YfdM (EC 2.1.1.-)
+yfdN	b2357	164	2_domain_only	yfdM	Putative methyltransferase YfdM (EC 2.1.1.-)	yfdO	Protein YfdO
+yfdP	b2359	120	2_domain_only	yfdO	Protein YfdO	yfdQ	Uncharacterized protein YfdQ
+yfdV	b2372	314	2_domain_only	yfdE	Acetyl-CoA:oxalate CoA-transferase (ACOCT) (EC 2.8.3.19) (Acetyl-coenzyme A transferase) (CoA:oxalate CoA-transferase)	oxc	Oxalyl-CoA decarboxylase (EC 4.1.1.8)
+yfdX	b2375	211	2_domain_only	frc	Formyl-CoA:oxalate CoA-transferase (FCOCT) (EC 2.8.3.16) (Formyl-coenzyme A transferase) (Formyl-CoA transferase)	ypdI	Probable lipoprotein YpdI
+yfdY	b2377	80	2_domain_only	ypdI	Probable lipoprotein YpdI	lpxP	Lipid A biosynthesis palmitoleoyltransferase (EC 2.3.1.242) (Kdo(2)-lipid IV(A) palmitoleoyltransferase)
+ypdC	b2382	285	2_domain_only	ypdB	Transcriptional regulatory protein YpdB	fryA	Multiphosphoryl transfer protein 1 (MTP 1) (Triphosphoryl transfer protein 1) (TTP 1) [Includes: Phosphoenolpyruvate-protein phosphotransferase (EC 2.7.3.9) (Phosphotransferase system enzyme I); Phosphocarrier protein HPr (Protein H); PTS system fructose-like EIIA component (EC 2.7.1.202) (Fructose-like phosphotransferase enzyme IIA component)]
+insL3	b2394	370	1_homology_inferred	nupC	Nucleoside permease NupC (Nucleoside-transport system protein NupC)	pdeA	Probable cyclic di-GMP phosphodiesterase PdeA (EC 3.1.4.52)
+yfeK	b2419	124	2_domain_only	pdxK	Pyridoxine/pyridoxal/pyridoxamine kinase (PN/PL/PM kinase) (EC 2.7.1.35) (B6-vitamer kinase) (Pyridoxal kinase 1) (PL kinase 1)	yfeS	Uncharacterized protein YfeS
+eutR	b2437	350	1_homology_inferred	hemF	Oxygen-dependent coproporphyrinogen-III oxidase (CPO) (Coprogen oxidase) (Coproporphyrinogenase) (EC 1.3.3.3)	eutK	Bacterial microcompartment shell protein EutK (Ethanolamine utilization protein EutK)
+eutH	b2452	408	1_homology_inferred	eutA	Ethanolamine ammonia-lyase reactivase EutA	eutG	Probable alcohol dehydrogenase EutG (EC 1.1.1.1) (Ethanolamine utilization protein EutG)
+eutJ	b2454	278	1_homology_inferred	eutG	Probable alcohol dehydrogenase EutG (EC 1.1.1.1) (Ethanolamine utilization protein EutG)	eutE	Acetaldehyde dehydrogenase (acetylating) EutE (EC 1.2.1.10) (Ethanolamine utilization protein EutE)
+eutT	b2459	267	1_homology_inferred	eutD	Phosphate acetyltransferase EutD (EC 2.3.1.8) (Ethanolamine utilization protein EutD)	eutQ	Acetate kinase EutQ (EC 2.7.2.1) (Ethanolamine utilization protein EutQ)
+eutP	b2461	159	1_homology_inferred	eutQ	Acetate kinase EutQ (EC 2.7.2.1) (Ethanolamine utilization protein EutQ)	eutS	Bacterial microcompartment shell protein EutS (Ethanolamine utilization protein EutS)
+talA	b2464	316	1_homology_inferred	maeB	NADP-dependent malic enzyme (NADP-ME) (EC 1.1.1.40)	tktB	Transketolase 2 (TK 2) (EC 2.2.1.1)
+ypfG	b2466	347	2_domain_only	tktB	Transketolase 2 (TK 2) (EC 2.2.1.1)	nudK	GDP-mannose pyrophosphatase (EC 3.6.1.-) (GDP-mannose hydrolase) (GDPMK)
+yffB	b2471	118	2_domain_only	acrD	Probable aminoglycoside efflux pump (Acriflavine resistance protein D)	dapE	Succinyl-diaminopimelate desuccinylase (SDAP desuccinylase) (EC 3.5.1.18) (N-succinyl-LL-2,6-diaminoheptanedioate amidohydrolase)
+ypfJ	b2475	287	2_domain_only	tmcA	tRNA(Met) cytidine acetyltransferase TmcA (EC 2.3.1.193) (Lysine 2-hydroxyisobutyryltransferase) (EC 2.3.1.-)	purC	Phosphoribosylaminoimidazole-succinocarboxamide synthase (EC 6.3.2.6) (SAICAR synthetase)
+hyfA	b2481	205	1_homology_inferred	bcp	Peroxiredoxin Bcp (EC 1.11.1.24) (Bacterioferritin comigratory protein) (Thioredoxin peroxidase) (Thioredoxin-dependent peroxiredoxin Bcp)	hyfB	Hydrogenase-4 component B (EC 1.-.-.-)
+perM	b2493	353	2_domain_only	focB	Formate channel FocB (Formate transporter FocB)	bepA	Beta-barrel assembly-enhancing protease (EC 3.4.-.-)
+yfgD	b2495	119	2_domain_only	bepA	Beta-barrel assembly-enhancing protease (EC 3.4.-.-)	hda	DnaA regulatory inactivator Hda (DnaA paralog) (Dp) (Protein IdaB)
+yfgH	b2505	172	2_domain_only	yfgG	Protein YfgG	yfgI	Uncharacterized protein YfgI
+sseB	b2522	258	1_homology_inferred	sseA	3-mercaptopyruvate sulfurtransferase (MST) (EC 2.8.1.2) (Rhodanese-like protein)	pepB	Peptidase B (EC 3.4.11.23) (Aminopeptidase B)
+yphA	b2543	140	2_domain_only	hcaD	3-phenylpropionate/cinnamic acid dioxygenase ferredoxin--NAD(+) reductase component (EC 1.18.1.3)	yphB	Probable aldose epimerase YphB
+yfhH	b2561	282	2_domain_only	pgpC	Phosphatidylglycerophosphatase C (EC 3.1.3.27) (Phosphatidylglycerolphosphate phosphatase C) (PGP phosphatase C)	yfhL	Ferredoxin YfhL (EcFd)
+yfiE	b2577	293	2_domain_only	srmB	ATP-dependent RNA helicase SrmB (EC 3.6.4.13)	eamB	Cysteine/O-acetylserine efflux protein
+yfiM	b2586	107	2_domain_only	pssA	CDP-diacylglycerol--serine O-phosphatidyltransferase PssA (EC 2.7.8.8) (Phosphatidylserine synthase)	kgtP	Alpha-ketoglutarate permease
+pheL	b2598	15	1_homology_inferred	raiA	Ribosome-associated inhibitor A (Protein Y) (pY) (Ribosome associated factor Y) (Spot Y)	pheA	Bifunctional chorismate mutase/prephenate dehydratase (Chorismate mutase-prephenate dehydratase) (P-protein) [Includes: Chorismate mutase (CM) (EC 5.4.99.5); Prephenate dehydratase (PDT) (EC 4.2.1.51)]
+yfiL	b2602	121	2_domain_only	aroF	Phospho-2-dehydro-3-deoxyheptonate aldolase, Tyr-sensitive (EC 2.5.1.54) (3-deoxy-D-arabino-heptulosonate 7-phosphate synthase) (DAHP synthase) (Phospho-2-keto-3-deoxyheptonate aldolase)	yfiR	Protein YfiR
+yfiB	b2605	160	2_domain_only	dgcN	Diguanylate cyclase DgcN (DGC) (EC 2.7.7.65)	rplS	Large ribosomal subunit protein bL19 (50S ribosomal protein L19)
+ratB	b2618	96	1_homology_inferred	bamE	Outer membrane protein assembly factor BamE	ratA	Ribosome association toxin RatA (Toxin RatA)
+yfjH	b2623	318	4_total_unknown	intA	Prophage integrase IntA (Prophage CP4-57 integrase SlpA)	alpA	DNA-binding transcriptional activator AlpA (Prophage CP4-57 regulatory protein AlpA)
+yfjM	b2629	87	2_domain_only	abpA	Anti-bacteriophage protein A	rnlA	mRNA endoribonuclease toxin LS (EC 3.1.-.-) (RNase LS) (Toxin LS)
+yfjZ	b2645	105	1_homology_inferred	yfjY	UPF0758 protein YfjY	ypjF	Toxin YpjF
+ygaY	b2681	394	2_domain_only	proX	Glycine betaine/proline betaine-binding periplasmic protein (GBBP)	ygaZ	Inner membrane protein YgaZ
+ascF	b2715	485	1_homology_inferred	ascG	HTH-type transcriptional regulator AscG (Cryptic asc operon repressor)	ascB	6-phospho-beta-glucosidase AscB (EC 3.2.1.86)
+hycA	b2725	153	1_homology_inferred	hycB	Formate hydrogenlyase subunit 2 (FHL subunit 2) (Hydrogenase-3 component B)	hypA	Hydrogenase maturation factor HypA
+ygbA	b2732	117	2_domain_only	fhlA	Formate hydrogenlyase transcriptional activator FhlA	mutS	DNA mismatch repair protein MutS
+ygbE	b2749	107	2_domain_only	ftsB	Cell division protein FtsB	cysC	Adenylyl-sulfate kinase (EC 2.7.1.25) (APS kinase) (ATP adenosine-5'-phosphosulfate 3'-phosphotransferase) (Adenosine-5'-phosphosulfate kinase)
+ygcN	b2766	423	1_homology_inferred	queD	6-carboxy-5,6,7,8-tetrahydropterin synthase (CPH4 synthase) (eCTPS) (EC 4.1.2.50) (Queuosine biosynthesis protein QueD)	ygcO	Ferredoxin-like protein YgcO
+ygcG	b2778	290	2_domain_only	queE	7-carboxy-7-deazaguanine synthase (CDG synthase) (EC 4.3.99.3) (Queuosine biosynthesis protein QueE)	eno	Enolase (EC 4.2.1.11) (2-phospho-D-glycerate hydro-lyase) (2-phosphoglycerate dehydratase)
+gudX	b2788	446	1_homology_inferred	gudD	Glucarate dehydratase (GDH) (GlucD) (EC 4.2.1.40) (D-glucarate dehydratase)	gudP	Probable galactarate/D-glucarate transporter GudP
+ygdD	b2807	131	1_homology_inferred	rlmM	Ribosomal RNA large subunit methyltransferase M (EC 2.1.1.186) (23S rRNA (cytidine2498-2'-O)-methyltransferase) (23S rRNA 2'-O-ribose methyltransferase RlmM)	gcvA	Glycine cleavage system transcriptional activator (Gcv operon activator)
+ygdI	b2809	75	2_domain_only	gcvA	Glycine cleavage system transcriptional activator (Gcv operon activator)	csdA	Cysteine desulfurase CsdA (EC 2.8.1.7) (Cysteine sulfinate desulfinase) (CSD) (EC 3.13.1.-) (Selenocysteine lyase) (EC 4.4.1.16)
+xdhC	b2868	159	1_homology_inferred	xdhB	Putative xanthine dehydrogenase FAD-binding subunit XdhB (EC 1.17.1.4)	uacR	Putative uric acid sigma-54-dependent transcriptional regulator UacR (Uric acid regulator)
+ygeW	b2870	396	1_homology_inferred	uacR	Putative uric acid sigma-54-dependent transcriptional regulator UacR (Uric acid regulator)	ygeX	Diaminopropionate ammonia-lyase (DAPAL) (EC 4.3.1.15) (2,3-diaminopropionate ammonia-lyase) (Alpha,beta-diaminopropionate ammonia-lyase) (Diaminopropionatase)
+ygeY	b2872	403	2_domain_only	ygeX	Diaminopropionate ammonia-lyase (DAPAL) (EC 4.3.1.15) (2,3-diaminopropionate ammonia-lyase) (Alpha,beta-diaminopropionate ammonia-lyase) (Diaminopropionatase)	hyuA	D-phenylhydantoinase (EC 3.5.2.-) (Hydantoin-utilizing enzyme HyuA)
+ygfM	b2880	259	2_domain_only	ssnA	Putative aminohydrolase SsnA (EC 3.-.-.-)	xdhD	Probable hypoxanthine oxidase XdhD (EC 1.-.-.-)
+gcvH	b2904	129	1_homology_inferred	gcvP	Glycine dehydrogenase (decarboxylating) (EC 1.4.4.2) (Glycine cleavage system P-protein) (Glycine decarboxylase) (Glycine dehydrogenase (aminomethyl-transferring))	gcvT	Aminomethyltransferase (EC 2.1.2.10) (Glycine cleavage system T protein)
+ygfB	b2909	192	2_domain_only	pepP	Xaa-Pro aminopeptidase (EC 3.4.11.9) (Aminoacylproline aminopeptidase) (Aminopeptidase P II) (APP-II) (X-Pro aminopeptidase)	zapA	Cell division protein ZapA (Z ring-associated protein ZapA)
+yqfE	b2915	76	2_domain_only	rpiA	Ribose-5-phosphate isomerase A (EC 5.3.1.6) (Phosphoriboisomerase A) (PRI)	argP	HTH-type transcriptional regulator ArgP (Inhibitor of chromosome initiation) (OriC replication inhibitor)
+yggC	b2928	237	4_total_unknown	epd	D-erythrose-4-phosphate dehydrogenase (E4PDH) (EC 1.2.1.72)	fumE	Fumarase E (EC 4.2.1.2)
+sprT	b2944	165	1_homology_inferred	galP	Galactose-proton symporter (Galactose transporter)	endA	Endonuclease-1 (EC 3.1.21.1) (Endonuclease I) (Endo I)
+yggU	b2953	96	2_domain_only	yggT	Uncharacterized protein YggT	rdgB	dITP/XTP pyrophosphatase (EC 3.6.1.66) (Deoxyribonucleoside triphosphate pyrophosphohydrolase) (Inosine triphosphate pyrophosphatase) (ITPase) (Non-canonical purine NTP pyrophosphatase) (Non-standard purine NTP pyrophosphatase) (Nucleoside-triphosphate diphosphatase) (Nucleoside-triphosphate pyrophosphatase) (NTPase)
+yggM	b2956	335	2_domain_only	hemW	Heme chaperone HemW	ansB	L-asparaginase 2 (EC 3.5.1.1) (L-asparaginase II) (L-ASNase II) (L-asparagine amidohydrolase II) (Colaspase)
+mutY	b2961	350	1_homology_inferred	trmB	tRNA (guanine-N(7)-)-methyltransferase (EC 2.1.1.33) (tRNA (guanine(46)-N(7))-methyltransferase) (tRNA(m7G46)-methyltransferase)	yggX	Probable Fe(2+)-trafficking protein
+glcG	b2977	134	2_domain_only	glcB	Malate synthase G (MSG) (EC 2.3.3.9)	glcD	Glycolate oxidase subunit GlcD (EC 1.1.99.14) (Glycolate dehydrogenase subunit GlcD)
+ygiZ	b3027	110	2_domain_only	qseC	Sensor protein QseC (EC 2.7.13.3)	mdaB	NADPH:quinone oxidoreductase MdaB (EC 1.6.5.10) (Modulator of drug activity B)
+yqiB	b3033	140	2_domain_only	cpdA	3',5'-cyclic adenosine monophosphate phosphodiesterase CpdA (3',5'-cyclic AMP phosphodiesterase) (cAMP phosphodiesterase) (EC 3.1.4.53)	nudF	ADP-ribose pyrophosphatase (EC 3.6.1.13) (ADP-ribose diphosphatase) (ADP-ribose phosphohydrolase) (ASPPase) (Adenosine diphosphoribose pyrophosphatase) (ADPR-PPase)
+ygiC	b3038	386	1_homology_inferred	ygiB	UPF0441 protein YgiB	ygiD	4,5-DOPA dioxygenase extradiol (EC 1.13.11.29)
+yqiK	b3051	553	1_homology_inferred	yqiJ	Inner membrane protein YqiJ	hldE	Bifunctional protein HldE [Includes: D-beta-D-heptose 7-phosphate kinase (EC 2.7.1.167) (D-beta-D-heptose 7-phosphotransferase) (D-glycero-beta-D-manno-heptose-7-phosphate kinase); D-beta-D-heptose 1-phosphate adenylyltransferase (EC 2.7.7.70) (D-glycero-beta-D-manno-heptose 1-phosphate adenylyltransferase)]
+ygiM	b3055	206	2_domain_only	ygiF	Inorganic triphosphatase (PPPase) (EC 3.6.1.25) (ORFXE)	cca	Multifunctional CCA protein [Includes: CCA-adding enzyme (EC 2.7.7.72) (CCA tRNA nucleotidyltransferase) (tRNA CCA-pyrophosphorylase) (tRNA adenylyl-/cytidylyl-transferase) (tRNA nucleotidyltransferase) (tRNA-NT); 2'-nucleotidase (EC 3.1.3.-); 2',3'-cyclic phosphodiesterase (EC 3.1.4.-); Phosphatase (EC 3.1.3.-)]
+ygjV	b3090	183	2_domain_only	sstT	Serine/threonine transporter SstT (Na(+)/serine-threonine symporter)	uxaA	Altronate dehydratase (EC 4.2.1.7) (D-altronate hydro-lyase)
+yqjC	b3097	122	2_domain_only	mzrA	Modulator protein MzrA	yqjD	Uncharacterized protein YqjD
+yhaB	b3120	179	2_domain_only	tdcR	Threonine dehydratase operon activator protein	yhaC	Uncharacterized protein YhaC (ORF B') (ORFX)
+yraI	b3143	231	1_homology_inferred	yraH	Uncharacterized fimbrial-like protein YraH	yraJ	Outer membrane usher protein YraJ
+yraN	b3148	131	2_domain_only	lpoA	Penicillin-binding protein activator LpoA (PBP activator LpoA) (Lipoprotein activator of PBP from the outer membrane A)	diaA	DnaA initiator-associating protein DiaA
+yhbP	b3154	147	2_domain_only	yhbO	Protein/nucleic acid deglycase 2 (EC 3.1.2.-) (EC 3.5.1.-) (EC 3.5.1.124) (Maillard deglycase)	yhbQ	Nuclease YhbQ (EC 3.1.-.-)
+yhbW	b3160	335	2_domain_only	ubiV	Ubiquinone biosynthesis hydroxylase UbiV (EC 1.97.1.15) (2-(all-trans-polyprenyl)phenol 6-hydroxylase subunit UbiV)	mtr	Tryptophan-specific transport protein (Tryptophan permease)
+yhbX	b3173	541	1_homology_inferred	argG	Argininosuccinate synthase (EC 6.3.4.5) (Citrulline--aspartate ligase)	secG	Protein-export membrane protein SecG (P12) (Preprotein translocase band 1 subunit)
+yhbE	b3184	321	2_domain_only	obgE	GTPase ObgE/CgtA (EC 3.6.5.-) (GTP-binding protein Obg) (Large ribosomal subunit assembly factor ObgE)	rpmA	Large ribosomal subunit protein bL27 (50S ribosomal protein L27)
+rplU	b3186	103	1_homology_inferred	rpmA	Large ribosomal subunit protein bL27 (50S ribosomal protein L27)	ispB	Octaprenyl diphosphate synthase (EC 2.5.1.90) (All-trans-octaprenyl-diphosphate synthase) (Octaprenyl pyrophosphate synthase) (OPP synthase)
+sfsB	b3188	92	1_homology_inferred	ispB	Octaprenyl diphosphate synthase (EC 2.5.1.90) (All-trans-octaprenyl-diphosphate synthase) (Octaprenyl pyrophosphate synthase) (OPP synthase)	murA	UDP-N-acetylglucosamine 1-carboxyvinyltransferase (EC 2.5.1.7) (Enoylpyruvate transferase) (UDP-N-acetylglucosamine enolpyruvyl transferase) (EPT)
+yrbG	b3196	325	2_domain_only	mlaF	Intermembrane phospholipid transport system ATP-binding protein MlaF (EC 7.6.2.-)	kdsD	Arabinose 5-phosphate isomerase KdsD (API) (L-API) (EC 5.3.1.13)
+kdsC	b3198	188	1_homology_inferred	kdsD	Arabinose 5-phosphate isomerase KdsD (API) (L-API) (EC 5.3.1.13)	lptC	Lipopolysaccharide export system protein LptC
+yrbL	b3207	210	2_domain_only	ptsO	Phosphocarrier protein NPr (Nitrogen-related HPr)	mtgA	Biosynthetic peptidoglycan transglycosylase (EC 2.4.99.28) (Glycan polymerase) (Monofunctional biosynthetic peptidoglycan transglycosylase) (Monofunctional glycosyltransferase) (Monofunctional GTase) (Peptidoglycan glycosyltransferase MtgA) (PGT)
+yhcG	b3220	375	1_homology_inferred	yhcF	Uncharacterized protein YhcF	nanQ	N-acetylneuraminate anomerase NanQ (N-acetylneuraminate openase)
+yhcO	b3239	90	2_domain_only	yhcN	Uncharacterized protein YhcN	aaeB	p-hydroxybenzoic acid efflux pump subunit AaeB (pHBA efflux pump protein B)
+aaeX	b3242	67	2_domain_only	aaeA	p-hydroxybenzoic acid efflux pump subunit AaeA (pHBA efflux pump protein A)	aaeR	HTH-type transcriptional activator AaeR (Quorum sensing regulator A)
+yhdT	b3257	80	2_domain_only	accC	Biotin carboxylase (EC 6.3.4.14) (Acetyl-coenzyme A carboxylase biotin carboxylase subunit A)	panF	Sodium/pantothenate symporter (Pantothenate permease)
+yhdU	b3263	59	2_domain_only	yhdJ	DNA adenine methyltransferase YhdJ (EC 2.1.1.72) (Type II methyltransferase M.EcoKII) (M.EcoKII)	envR	Probable acrEF/envCD operon repressor
+yrdB	b3280	85	2_domain_only	yrdA	Protein YrdA	aroE	Shikimate dehydrogenase (NADP(+)) (SD) (SDH) (EC 1.1.1.25)
+yhdN	b3293	122	2_domain_only	zntR	HTH-type transcriptional regulator ZntR (Zn(II)-responsive regulator of zntA)	rplQ	Large ribosomal subunit protein bL17 (50S ribosomal protein L17)
+rpsS	b3316	92	1_homology_inferred	rplV	Large ribosomal subunit protein uL22 (50S ribosomal protein L22)	rplB	Large ribosomal subunit protein uL2 (50S ribosomal protein L2)
+yheO	b3346	240	2_domain_only	tusD	Sulfurtransferase TusD (EC 2.8.1.-) (tRNA 2-thiouridine synthesizing protein D)	fkpA	FKBP-type peptidyl-prolyl cis-trans isomerase FkpA (PPIase) (EC 5.2.1.8) (Rotamase)
+slyX	b3348	72	2_domain_only	fkpA	FKBP-type peptidyl-prolyl cis-trans isomerase FkpA (PPIase) (EC 5.2.1.8) (Rotamase)	slyD	FKBP-type peptidyl-prolyl cis-trans isomerase SlyD (PPIase) (EC 5.2.1.8) (Histidine-rich protein) (Metallochaperone SlyD) (Rotamase) (Sensitivity to lysis protein D) (WHP)
+yhfK	b3358	700	2_domain_only	crp	DNA-binding transcriptional dual regulator CRP (Catabolite activator protein) (CAP) (Catabolite gene activator) (cAMP receptor protein) (CRP) (cAMP regulatory protein) (cAMP-activated global transcriptional regulator CRP)	argD	Acetylornithine/succinyldiaminopimelate aminotransferase (ACOAT) (DapATase) (Succinyldiaminopimelate transferase) (EC 2.6.1.11) (EC 2.6.1.17)
+yhfL	b3369	55	2_domain_only	cysG	Siroheme synthase [Includes: Uroporphyrinogen-III C-methyltransferase (Urogen III methylase) (EC 2.1.1.107) (SUMT) (Uroporphyrinogen III methylase) (UROM); Precorrin-2 dehydrogenase (EC 1.3.1.76); Sirohydrochlorin ferrochelatase (EC 4.99.1.4)]	frlA	Probable fructoselysine/psicoselysine transporter FrlA
+yhgE	b3402	574	2_domain_only	hslO	33 kDa chaperonin (Heat shock protein 33) (HSP33)	pckA	Phosphoenolpyruvate carboxykinase (ATP) (PCK) (PEP carboxykinase) (PEPCK) (EC 4.1.1.49)
+glpR	b3423	252	1_homology_inferred	rtcR	Transcriptional regulatory protein RtcR	glpG	Rhomboid protease GlpG (EC 3.4.21.105) (Intramembrane serine protease)
+yzgL	b3427	93	4_total_unknown	glpD	Aerobic glycerol-3-phosphate dehydrogenase (EC 1.1.5.3)	glgP	Glycogen phosphorylase (EC 2.4.1.1)
+yhhX	b3440	345	2_domain_only	yhhW	Quercetin 2,3-dioxygenase (Quercetinase) (EC 1.13.11.24) (Pirin-like protein YhhW)	aaaT	L-amino acid N-acetyltransferase AaaT (L-methionine N-acetyltransferase) (EC 2.3.1.-) (L-phenylalanine N-acetyltransferase) (EC 2.3.1.53)
+yhiI	b3487	355	4_total_unknown	rbbA	Ribosome-associated ATPase (Ribosomal bound ATPase)	yhiJ	Uncharacterized protein YhiJ
+yhiD	b3508	215	1_homology_inferred	dctR	HTH-type transcriptional regulator DctR	hdeB	Acid stress chaperone HdeB (10K-L protein)
+yhjC	b3521	299	2_domain_only	yhjB	Putative HTH-type transcriptional regulator YhjB	yhjD	Inner membrane protein YhjD
+bcsC	b3530	1157	1_homology_inferred	pdeK	Probable cyclic di-GMP phosphodiesterase PdeK (EC 3.1.4.52)	bcsZ	Endoglucanase (EC 3.2.1.4) (Carboxymethylcellulase) (CMCase) (Cellulase) (Endo-1,4-beta-glucanase)
+bcsB	b3532	779	1_homology_inferred	bcsZ	Endoglucanase (EC 3.2.1.4) (Carboxymethylcellulase) (CMCase) (Cellulase) (Endo-1,4-beta-glucanase)	bcsA	Cellulose synthase catalytic subunit [UDP-forming] (EC 2.4.1.12)
+bcsQ	b3534	242	1_homology_inferred	bcsA	Cellulose synthase catalytic subunit [UDP-forming] (EC 2.4.1.12)	yhjR	Protein YhjR
+yhjY	b3548	232	2_domain_only	yhjX	Uncharacterized MFS-type transporter YhjX	tag	DNA-3-methyladenine glycosylase 1 (EC 3.2.2.20) (3-methyladenine-DNA glycosylase I, constitutive) (TAG I) (DNA-3-methyladenine glycosidase I) (DNA-3-methyladenine glycosylase I)
+yiaD	b3552	219	1_homology_inferred	bisC	Biotin sulfoxide reductase (BDS reductase) (BSO reductase) (EC 1.-.-.-) (L-methionine-(S)-sulfoxide reductase) (Met-S-SO reductase) (EC 1.8.4.13)	ghrB	Glyoxylate/hydroxypyruvate reductase B (EC 1.1.1.79) (EC 1.1.1.81) (2-ketoaldonate reductase) (2-ketogluconate reductase) (2KR) (EC 1.1.1.215)
+yiaG	b3555	96	2_domain_only	yiaF	Uncharacterized protein YiaF	cspA	Cold shock protein CspA (CSP-A) (7.4 kDa cold shock protein) (CS7.4)
+insJ	b3557	173	2_domain_only	cspA	Cold shock protein CspA (CSP-A) (7.4 kDa cold shock protein) (CS7.4)	insK	Putative transposase InsK for insertion sequence element IS150
+yiaB	b3563	113	2_domain_only	yiaA	Inner membrane protein YiaA	xylB	Xylulose kinase (XK) (Xylulokinase) (EC 2.7.1.17) (1-deoxy-D-xylulokinase) (EC 2.7.1.-)
+bax	b3570	274	2_domain_only	xylR	Xylose operon regulatory protein	malS	Periplasmic alpha-amylase (EC 3.2.1.1) (1,4-alpha-D-glucan glucanohydrolase)
+yibI	b3598	120	2_domain_only	yibH	Inner membrane protein YibH	mtlA	PTS system mannitol-specific EIICBA component (EIICBA-Mtl) (EII-Mtl) [Includes: Mannitol permease IIC component (PTS system mannitol-specific EIIC component); Mannitol-specific phosphotransferase enzyme IIB component (EC 2.7.1.197) (PTS system mannitol-specific EIIB component); Mannitol-specific phosphotransferase enzyme IIA component (PTS system mannitol-specific EIIA component)]
+yibL	b3602	120	2_domain_only	mtlR	Mannitol operon repressor (Mannitol repressor protein)	lldP	L-lactate permease
+yibN	b3611	143	2_domain_only	grxC	Glutaredoxin 3 (Grx3)	gpmI	2,3-bisphosphoglycerate-independent phosphoglycerate mutase (BPG-independent PGAM) (Phosphoglyceromutase) (iPGM) (EC 5.4.2.12)
+yibQ	b3614	319	2_domain_only	envC	Murein hydrolase activator EnvC (Septal ring factor)	yibD	Uncharacterized glycosyltransferase YibD (EC 2.4.-.-)
+htrL	b3618	285	2_domain_only	kbl	2-amino-3-ketobutyrate coenzyme A ligase (AKB ligase) (EC 2.3.1.29) (Glycine acetyltransferase)	hldD	ADP-L-glycero-D-manno-heptose-6-epimerase (EC 5.1.3.20) (ADP-L-glycero-beta-D-manno-heptose-6-epimerase) (ADP-glyceromanno-heptose 6-epimerase) (ADP-hep 6-epimerase) (AGME)
+yicR	b3638	222	2_domain_only	rpmB	Large ribosomal subunit protein bL28 (50S ribosomal protein L28)	coaBC	Coenzyme A biosynthesis bifunctional protein CoaBC (DNA/pantothenate metabolism flavoprotein) (Phosphopantothenoylcysteine synthetase/decarboxylase) (PPCS-PPCDC) [Includes: Phosphopantothenoylcysteine decarboxylase (PPC decarboxylase) (PPC-DC) (EC 4.1.1.36) (CoaC); Phosphopantothenate--cysteine ligase (EC 6.3.2.5) (CoaB) (Phosphopantothenoylcysteine synthetase) (PPC synthetase) (PPC-S)]
+yicG	b3646	205	2_domain_only	dinD	DNA damage-inducible protein D	ligB	DNA ligase B (EC 6.5.1.2) (Polydeoxyribonucleotide synthase [NAD(+)] B)
+yicH	b3655	569	2_domain_only	xanP	Xanthine permease XanP	yicI	Alpha-xylosidase (EC 3.2.1.177)
+yicN	b3663	150	2_domain_only	nepI	Purine ribonucleoside efflux pump NepI (Nucleoside efflux permease-inosine)	adeQ	Adenine permease AdeQ
+yidB	b3698	132	2_domain_only	yidA	Sugar phosphatase YidA (EC 3.1.3.23)	gyrB	DNA gyrase subunit B (EC 5.6.2.2) (Type IIA topoisomerase subunit GyrB)
+mdtL	b3710	391	1_homology_inferred	tnaB	Low affinity tryptophan permease	yidZ	HTH-type transcriptional regulator YidZ
+yieE	b3712	249	4_total_unknown	yidZ	HTH-type transcriptional regulator YidZ	chrR	Quinone reductase (EC 1.6.5.2) (Chromate reductase) (CHRR) (EC 1.6.-.-) (NAD(P)H dehydrogenase (quinone))
+cbrB	b3716	155	2_domain_only	yieH	6-phosphogluconate phosphatase (EC 3.1.3.-)	cbrC	UPF0167 protein CbrC (CreB-regulated gene C protein)
+atpI	b3739	126	1_homology_inferred	atpB	ATP synthase subunit a (ATP synthase F0 sector subunit a) (F-ATPase subunit 6)	rsmG	Ribosomal RNA small subunit methyltransferase G (EC 2.1.1.170) (16S rRNA 7-methylguanosine methyltransferase) (16S rRNA m7G methyltransferase) (Glucose-inhibited division protein B)
+yifB	b3765	506	2_domain_only	maoP	Macrodomain Ori protein	ilvL	ilv operon leader peptide (ilvGMEDA operon attenuator peptide)
+ilvY	b3773	297	1_homology_inferred	ilvA	L-threonine dehydratase biosynthetic IlvA (EC 4.3.1.19) (Threonine deaminase)	ilvC	Ketol-acid reductoisomerase (NADP(+)) (KARI) (EC 1.1.1.86) (Acetohydroxy-acid isomeroreductase) (AHIR) (Alpha-keto-beta-hydroxylacyl reductoisomerase) (Ketol-acid reductoisomerase type 2) (Ketol-acid reductoisomerase type II)
+yifN	b3777	149	2_domain_only	ppiC	Peptidyl-prolyl cis-trans isomerase C (PPIase C) (EC 5.2.1.8) (Par10) (Parvulin) (Rotamase C)	rep	ATP-dependent DNA helicase Rep (EC 5.6.2.4) (DNA 3'-5' helicase Rep)
+yzcX	b3808	161	4_total_unknown	cyaY	Iron-sulfur cluster assembly protein CyaY (Bacterial frataxin ortholog)	dapF	Diaminopimelate epimerase (DAP epimerase) (EC 5.1.1.7) (PLP-independent amino acid racemase)
+yigA	b3810	235	2_domain_only	dapF	Diaminopimelate epimerase (DAP epimerase) (EC 5.1.1.7) (PLP-independent amino acid racemase)	xerC	Tyrosine recombinase XerC
+bioP	b3827	299	1_homology_inferred	yigL	Phosphosugar phosphatase YigL (EC 3.1.3.23) (Pyridoxal phosphate/pyridoxine phosphate phosphatase YigL) (PLP/PNP phosphatase YigL) (EC 3.1.3.74)	metR	HTH-type transcriptional regulator MetR
+ysgA	b3830	271	2_domain_only	metE	5-methyltetrahydropteroyltriglutamate--homocysteine methyltransferase (EC 2.1.1.14) (Cobalamin-independent methionine synthase) (Methionine synthase, vitamin-B12 independent isozyme)	udp	Uridine phosphorylase (UPase) (UrdPase) (EC 2.4.2.3)
+yihD	b3858	89	2_domain_only	mobA	Molybdenum cofactor guanylyltransferase (MoCo guanylyltransferase) (EC 2.7.7.77) (GTP:molybdopterin guanylyltransferase) (Mo-MPT guanylyltransferase) (Molybdopterin guanylyltransferase) (Molybdopterin-guanine dinucleotide biosynthesis protein A) (Molybdopterin-guanine dinucleotide synthase) (MGD synthase) (Protein FA)	srkA	Stress response kinase A (EC 2.7.11.1) (Serine/threonine protein kinase YihE) (Serine/threonine-protein kinase SrkA)
+yihF	b3861	476	2_domain_only	dsbA	Thiol:disulfide interchange protein DsbA	yihG	1-acylglycerol-3-phosphate O-acyltransferase YihG (EC 2.3.1.51) (Lysophosphatidic acid acyltransferase) (LPAAT)
+yihP	b3877	461	1_homology_inferred	yihO	Putative sulfoquinovose importer	yihQ	Sulfoquinovosidase (SQase) (EC 3.2.1.199)
+yihY	b3886	290	2_domain_only	yihX	Alpha-D-glucose 1-phosphate phosphatase YihX (Alpha-D-glucose-1-P phosphatase) (EC 3.1.3.10) (Alpha-D-glucose-1-phosphatase) (Haloacid dehalogenase-like phosphatase 4) (HAD4)	dtd	D-aminoacyl-tRNA deacylase (DTD) (EC 3.1.1.96) (D-tyrosyl RNA deacylase) (D-tyrosyl-tRNA(Tyr) deacylase) (Gly-tRNA(Ala) deacylase) (Gly-tRNA(Gly) deacylase)
+yiiX	b3937	202	2_domain_only	rpmE	Large ribosomal subunit protein bL31 (50S ribosomal protein L31)	metJ	Met repressor (Met regulon regulatory protein MetJ)
+yijF	b3944	205	2_domain_only	yijE	Probable cystine transporter YijE	gldA	Glycerol dehydrogenase (GDH) (GLDH) (EC 1.1.1.6) ((R)-aminopropanol dehydrogenase) (EC 1.1.1.75) (1,2-propanediol dehydrogenase) (D-1-amino-2-propanol oxidoreductase)
+yijD	b3964	119	2_domain_only	fabR	HTH-type transcriptional repressor FabR	trmA	tRNA/tmRNA (uracil-C(5))-methyltransferase (EC 2.1.1.-) (EC 2.1.1.35) (tRNA (uracil(54)-C(5))-methyltransferase) (tRNA(m5U54)-methyltransferase) (RUMT) (tmRNA (uracil(341)-C(5))-methyltransferase)
+yjaG	b3999	196	2_domain_only	nfi	Endonuclease V (EndoV) (EC 3.1.21.7) (Deoxyinosine 3'endonuclease) (Deoxyribonuclease V) (DNase V)	hupA	DNA-binding protein HU-alpha (HU-2) (NS2)
+yjaH	b4001	231	2_domain_only	hupA	DNA-binding protein HU-alpha (HU-2) (NS2)	zraP	Signaling pathway modulator ZraP (Zinc resistance-associated protein) (Zra periplasmic repressor partner) (Zra system accessory protein ZraP)
+arpA	b4017	728	2_domain_only	aceK	Isocitrate dehydrogenase kinase/phosphatase (IDH kinase/phosphatase) (IDHK/P) (EC 2.7.11.5) (EC 3.1.3.-)	iclR	Transcriptional repressor IclR (Acetate operon repressor)
+yjbD	b4023	90	2_domain_only	rluF	Dual-specificity RNA pseudouridine synthase RluF (EC 5.4.99.-) (EC 5.4.99.21) (23S rRNA pseudouridine(2604) synthase) (Ribosomal large subunit pseudouridine synthase F) (rRNA pseudouridylate synthase F) (rRNA-uridine isomerase F) (tRNA(Tyr) pseudouridine(35) synthase)	lysC	Lysine-sensitive aspartokinase 3 (EC 2.7.2.4) (Aspartate kinase III) (AKIII) (Lysine-sensitive aspartokinase III)
+psiE	b4030	136	2_domain_only	yjbH	Uncharacterized lipoprotein YjbH	xylE	D-xylose-proton symporter (D-xylose transporter)
+dinF	b4044	459	2_domain_only	lexA	LexA repressor (EC 3.4.21.88)	yjbJ	UPF0337 protein YjbJ
+yjcH	b4068	104	2_domain_only	actP	Cation/acetate symporter ActP (Acetate permease) (Acetate transporter ActP)	acs	Acetyl-coenzyme A synthetase (AcCoA synthetase) (Acs) (EC 6.2.1.1) (Acetate--CoA ligase) (Acyl-activating enzyme)
+yjcO	b4078	229	2_domain_only	gltP	Glutamate/aspartate-proton symporter GltP (Glutamate-aspartate carrier protein) (Proton-glutamate-aspartate transport protein)	fdhF	Formate dehydrogenase H (EC 1.17.98.4) (Formate dehydrogenase-H subunit alpha) (FDH-H) (Formate-hydrogen-lyase-linked, selenocysteine-containing polypeptide)
+eptA	b4114	547	1_homology_inferred	basR	Transcriptional regulatory protein BasR	adiC	Arginine/agmatine antiporter
+yjdF	b4121	209	2_domain_only	melB	Melibiose permease (Melibiose carrier) (Melibiose transporter) (Melibiose/cation symporter) (Na+ (Li+)/melibiose symporter) (Thiomethylgalactoside permease II)	fumB	Fumarate hydratase class I, anaerobic (EC 4.2.1.2) (D-tartrate dehydratase) (EC 4.2.1.81) (Fumarase B)
+yjdC	b4135	191	4_total_unknown	cadC	Transcriptional activator CadC (Membrane-integrated pH sensor CadC)	dsbD	Thiol:disulfide interchange protein DsbD (EC 1.8.1.8) (C-type cytochrome biogenesis protein CycZ) (Inner membrane copper tolerance protein) (Protein-disulfide reductase) (Disulfide reductase)
+fxsA	b4140	158	1_homology_inferred	aspA	Aspartate ammonia-lyase (Aspartase) (EC 4.3.1.1)	yjeH	L-methionine/branched-chain amino acid exporter YjeH
+yjeJ	b4145	289	2_domain_only	yjeI	Uncharacterized protein YjeI	epmB	L-lysine 2,3-aminomutase (LAM) (EC 5.4.3.-) (EF-P post-translational modification enzyme B)
+yjeT	b4176	65	2_domain_only	hflC	Modulator of FtsH protease HflC	purA	Adenylosuccinate synthetase (AMPSase) (AdSS) (EC 6.3.4.4) (IMP--aspartate ligase)
+yjfI	b4181	133	2_domain_only	rlmB	23S rRNA (guanosine-2'-O-)-methyltransferase RlmB (EC 2.1.1.185) (23S rRNA (guanosine2251 2'-O)-methyltransferase) (23S rRNA Gm2251 2'-O-methyltransferase)	yjfJ	Uncharacterized protein YjfJ
+yjfY	b4199	91	2_domain_only	ulaF	L-ribulose-5-phosphate 4-epimerase UlaF (EC 5.1.3.4) (L-ascorbate utilization protein F) (Phosphoribulose isomerase)	rpsF	Small ribosomal subunit protein bS6 (30S ribosomal protein S6) [Cleaved into: Small ribosomal subunit protein bS6, fully modified isoform; Small ribosomal subunit protein bS6, non-modified isoform]
+ytfF	b4210	321	2_domain_only	ytfE	Iron-sulfur cluster repair protein YtfE (Regulator of cell morphogenesis and NO signaling) (RCMNS)	qorB	Quinone oxidoreductase 2 (EC 1.6.5.2)
+ytfH	b4212	126	2_domain_only	qorB	Quinone oxidoreductase 2 (EC 1.6.5.2)	cpdB	2',3'-cyclic-nucleotide 2'-phosphodiesterase/3'-nucleotidase (EC 3.1.3.6) (EC 3.1.4.16)
+paeA	b4218	447	1_homology_inferred	ytfK	Uncharacterized protein YtfK	msrA	Peptide methionine sulfoxide reductase MsrA (Protein-methionine-S-oxide reductase) (EC 1.8.4.11) (Peptide-methionine (S)-S-oxide reductase) (Peptide Met(O) reductase)
+ytfP	b4222	113	1_homology_inferred	tamB	Translocation and assembly module subunit TamB (Autotransporter assembly factor TamB) (Intermembrane phospholipid transporter TamB) (Phospholipid transport protein TamB)	chpS	Antitoxin ChpS
+yjfF	b4231	331	1_homology_inferred	ytfT	Galactofuranose transporter permease protein YtfT	fbp	Fructose-1,6-bisphosphatase class 1 (FBPase class 1) (EC 3.1.3.11) (D-fructose-1,6-bisphosphate 1-phosphohydrolase class 1)
+insA7	b4294	91	1_homology_inferred	fecI	Ferric citrate uptake sigma factor FecI	yjhU	Uncharacterized transcriptional regulator YjhU
+yjhF	b4296	449	2_domain_only	yjhU	Uncharacterized transcriptional regulator YjhU	yjhG	D-xylonate dehydratase YjhG (EC 4.2.1.82)
+yjhR	b4308	338	2_domain_only	yjhQ	Uncharacterized N-acetyltransferase YjhQ (EC 2.3.1.-)	nanS	Probable 9-O-acetyl-N-acetylneuraminic acid deacetylase (Neu5,9Ac2 deacetylase) (EC 3.1.1.-) (Probable 9-O-acetyl-N-acetylneuraminate esterase) (Probable sialyl esterase NanS)
+yjiC	b4325	276	2_domain_only	uxuR	Uxu operon transcriptional regulator	iraD	Anti-adapter protein IraD
+yjiN	b4336	426	2_domain_only	yjiM	Putative dehydratase subunit YjiM (EC 4.-.-.-)	mdtM	Multidrug resistance protein MdtM (Multidrug resistance transporter MdtM) (MDR transporter MdtM) (Multidrug transporter MdtM)
+lgoR	b4357	304	1_homology_inferred	lgoT	Probable L-galactonate transporter (Galactonate:H(+) symporter)	lgoD	L-galactonate-5-dehydrogenase (EC 1.1.1.414)
+yjjA	b4360	164	2_domain_only	mdoB	Phosphoglycerol transferase I (EC 2.7.8.20) (Phosphatidylglycerol--membrane-oligosaccharide glycerophosphotransferase)	dnaC	Replicative helicase loader DnaC (EC 3.6.4.-) (DNA replication protein DnaC)
+ytjB	b4387	214	2_domain_only	lplA	Lipoate-protein ligase A (EC 6.3.1.20) (Lipoate--protein ligase)	serB	Phosphoserine phosphatase (PSP) (PSPase) (EC 3.1.3.3) (O-phosphoserine phosphohydrolase)
+gpmB	b4395	215	2_domain_only	yjjX	Inosine/xanthosine triphosphatase (ITPase/XTPase) (EC 3.6.1.73) (Non-canonical purine NTP phosphatase) (Non-standard purine NTP phosphatase) (Nucleoside-triphosphate phosphatase) (NTPase)	rob	Right origin-binding protein
+creA	b4397	157	2_domain_only	rob	Right origin-binding protein	creB	Transcriptional regulatory protein CreB
+creD	b4400	450	2_domain_only	creC	Sensor protein CreC (EC 2.7.13.3)	arcA	Aerobic respiration control protein ArcA (Dye resistance protein)
+yjjY	b4402	46	4_total_unknown	arcA	Aerobic respiration control protein ArcA (Dye resistance protein)	lasT	Uncharacterized tRNA/rRNA methyltransferase LasT (EC 2.1.1.-)
+ygiQ	b4469	739	2_domain_only	glcE	Glycolate oxidase subunit GlcE (EC 1.1.99.14) (Glycolate dehydrogenase subunit GlcE)	yhaM	UPF0597 protein YhaM
+smf	b4473	374	1_homology_inferred	yhdP	Intermembrane phospholipid transporter YhdP (Phospholipid transport protein YhdP)	frlC	Fructoselysine 3-epimerase (EC 5.1.3.41)
+yigE	b4482	254	2_domain_only	wecF	TDP-N-acetylfucosamine:lipid II N-acetylfucosaminyltransferase (EC 2.4.1.325) (4-alpha-L-fucosyltransferase) (TDP-Fuc4NAc:lipid II Fuc4NAc transferase) (Fuc4NAc transferase)	tatD	3'-5' ssDNA/RNA exonuclease TatD (EC 3.1.11.-) (EC 3.1.13.-) (DNase TatD)

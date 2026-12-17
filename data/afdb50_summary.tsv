@@ -1,0 +1,31 @@
+gene	acc	len	plddt	tm	n_sig	n_genera	n_outside_entero	best_e	min_fident_sig	n_annotated	annotations	call
+arpB	P76205	157	46.8	False	0	0	0			0		singleton_lowconf
+cysX	P20343	130	56.3	False	0	0	0			0		singleton_lowconf
+gfcA	P75885	101	54.3	True	0	0	0			0		singleton_lowconf
+mbiA	P28697	161	27.7	False	0	0	0			0		singleton_lowconf
+mokB	P76096	55	63.9	False	1	1	0	3.1e-04	97.8	0		enterobacterial_only
+renD	P75718	61	83.3	False	5	1	0	2.5e-07	85.1	0		enterobacterial_only
+yabP	P39220	216	69.9	False	12	4	2	1.8e-29	30.7	4	Non-LEE-encoded type III effector; Pentapeptide repeat-containing protein; Putative type III effector protein; Type III 	narrow_family
+yahH	Q2EEQ3	106	54.8	False	4	1	0	1.4e-13	91.5	0		enterobacterial_only
+yahL	P77393	271	51.6	False	11	2	0	1.2e-25	93.3	0		enterobacterial_only
+yahM	P75692	81	61.3	False	0	0	0			0		singleton
+ybbV	P75711	92	61.2	False	0	0	0			0		singleton
+ybjH	P0AAY4	94	65.4	False	1	1	0	2.9e-13	100.0	0		enterobacterial_only
+yceQ	P62066	106	34.9	False	4	2	0	3.2e-14	99.0	0		enterobacterial_only
+ychS	P76023	91	51.4	False	0	0	0			0		singleton_lowconf
+yddJ	P76122	111	33.7	False	0	0	0			0		singleton_lowconf
+ydjO	P76210	267	49.6	False	5	1	0	3.3e-13	28.1	0		enterobacterial_only
+yffN	P76545	122	54.5	False	0	0	0			0		singleton_lowconf
+yffP	P76547	197	46.6	False	0	0	0			0		singleton_lowconf
+yffQ	P76548	125	80.1	False	2	2	0	3.5e-09	39.7	0		enterobacterial_only
+yffR	P76549	130	73.0	False	1	1	0	1.6e-19	100.0	1	CPZ-55 prophage	enterobacterial_only
+yfjH	P52123	318	84.1	False	35	22	17	5.6e-29	13.5	3	DNA-binding protein; Phage antitermination protein Q; Transcriptional regulator	CONSERVED_FAMILY_annotated
+yfjW	P52138	567	77.6	True	21	17	14	9.2e-42	12.3	5	ABC transporter permease; AsmA family protein; CP4-57 prophage putative inner membrane protein; ResB-like domain-contain	CONSERVED_FAMILY_annotated
+ygeF	Q46786	148	51.2	False	2	1	0	1.3e-09	89.4	1	YgeF protein	enterobacterial_only
+ygeI	Q46789	72	67.1	False	0	0	0			0		singleton
+ygeP	Q46796	99	78.3	False	11	2	0	2.4e-08	91.3	1	GH15-like domain-containing protein	enterobacterial_only
+yjbL	P32693	84	61.6	False	1	1	0	4.2e-08	92.3	1	YjbL	enterobacterial_only
+yjgW	Q9Z3A0	111	39.7	False	1	1	0	8.9e-14	100.0	0		enterobacterial_only
+ykgL	P56257	75	47.6	False	0	0	0			0		singleton_lowconf
+yqeK	P77136	141	39.1	False	0	0	0			0		singleton_lowconf
+ytfI	P39317	312	53.6	False	9	3	1	1.8e-44	88.3	1	Galectin domain-containing protein	narrow_family

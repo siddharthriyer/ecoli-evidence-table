@@ -1,0 +1,78 @@
+OK arpB     1491 hits
+OK cysX        2 hits
+OK gfcA        9 hits
+OK mbiA        2 hits
+OK mokB        4 hits
+OK renD       42 hits
+OK yabP     1675 hits
+OK yahH     1014 hits
+OK yahL       43 hits
+OK yahM        3 hits
+OK ybbV        8 hits
+OK ybjH        2 hits
+OK yceQ       19 hits
+OK ychS       23 hits
+OK yddJ        1 hits
+OK ydjO      211 hits
+OK yffN       45 hits
+OK yffP      118 hits
+FAIL-ERROR yffQ uCuHi4szogDwILWV6E3R0TrBoCr5upMzmV7vPg
+FAIL-ERROR yffR 0qg_pCriesek7Xn7iYVzPilpHX4W3rBlpWRK9A
+FAIL-ERROR yfjH 9p3Q8O7C8oIZMui8O4mvoVWA8iSgmmVSfG1Itw
+FAIL-SUBMIT yfjW
+OK ygeF      405 hits
+FAIL-SUBMIT ygeI
+FAIL-SUBMIT ygeP
+FAIL-SUBMIT yjbL
+FAIL-SUBMIT yjgW
+FAIL-SUBMIT ykgL
+FAIL-SUBMIT yqeK
+FAIL-SUBMIT ytfI
+DONE
+3rBlpWRK9A
+FAIL-ERROR yfjH 9p3Q8O7C8oIZMui8O4mvoVWA8iSgmmVSfG1Itw
+FAIL-SUBMIT yfjW
+awk: can't open file afdb50/raw/ygeF/alis_afdb50.m8
+ source line number 1
+awk: can't open file afdb50/raw/ygeF/alis_afdb_swissprot.m8
+ source line number 1
+OK ygeF       52 hits
+FAIL-SUBMIT ygeI
+FAIL-SUBMIT ygeP
+FAIL-SUBMIT yjbL
+FAIL-SUBMIT yjgW
+FAIL-SUBMIT ykgL
+FAIL-SUBMIT yqeK
+FAIL-SUBMIT ytfI
+DONE
+HAVE arpB
+HAVE cysX
+HAVE gfcA
+HAVE mbiA
+HAVE mokB
+HAVE renD
+HAVE yabP
+HAVE yahH
+OK yahL      593 hits
+HAVE yahM
+HAVE ybbV
+HAVE ybjH
+HAVE yceQ
+HAVE ychS
+HAVE yddJ
+OK ydjO      215 hits
+HAVE yffN
+OK yffP      118 hits
+OK yffQ      988 hits
+OK yffR      982 hits
+OK yfjH      591 hits
+OK yfjW     1236 hits
+HAVE ygeF
+OK ygeI        1 hits
+OK ygeP       32 hits
+OK yjbL        6 hits
+OK yjgW      731 hits
+OK ykgL        1 hits
+OK yqeK        7 hits
+OK ytfI     1376 hits
+DONE

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The E. coli K-12 evidence table</title>
+<meta name="claude:search" content="A searchable, sortable table of all 4,403 protein-coding genes in the Escherichia coli K-12 reference proteome, scored by how strong the evidence for each gene's function is. Filter by evidence tier, by what is actually known, or by structural-search results, and open any gene for its domains, GO evidence codes, family assignment and genomic neighbours. Resembles a genome browser gene list or a curated annotation database front-end.">
+<style>
+:root{
+  --surf:#ffffff; --surf-2:#f7f8fa; --surf-3:#eef1f5;
+  --ink:#191919; --sub:#5f6672; --faint:#8b929e; --line:#e2e6ec;
+  --accent:#1b64be; --focus:#338ced;
+  --mol:#0e3d7e; --rolA:#1757ac; --rolB:#2370cd; --inf:#338ced; --fam:#6aabf1; --none:#84b9f3;
+  --chip:#eef4fd; --warn:#8a5a00;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --grid:88px 94px minmax(180px,1fr) 58px 52px minmax(150px,210px) minmax(120px,170px);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --surf:#191919; --surf-2:#212121; --surf-3:#2b2b2b;
+    --ink:#ededed; --sub:#a6a6a6; --faint:#7d7d7d; --line:#333333;
+    --accent:#6aabf1; --focus:#84b9f3;
+    --mol:#cce3fd; --rolA:#9dc8f7; --rolB:#6aabf1; --inf:#338ced; --fam:#2370cd; --none:#1757ac;
+    --chip:#1e2b3d; --warn:#e0b25c;
+  }
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--surf); color:var(--ink);
+  font:14px/1.5 ui-sans-serif,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  display:flex; flex-direction:column;
+}
+a{color:var(--accent)}
+header{padding:18px 20px 0;max-width:1500px;width:100%;margin:0 auto}
+h1{font-size:19px;font-weight:650;margin:0 0 3px}
+h1 i{font-style:italic}
+.lede{color:var(--sub);font-size:13px;margin:0 0 14px;max-width:74ch}
+.lede b{color:var(--ink);font-weight:650}
+
+/* ---- distribution bar ---- */
+.dist{display:flex;height:16px;border-radius:4px;overflow:hidden;gap:2px;margin-bottom:7px}
+.dist span{transition:flex-grow .25s ease}
+.dist span:first-child{border-radius:4px 0 0 4px}
+.dist span:last-child{border-radius:0 4px 4px 0}
+.distlab{display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub);margin-bottom:14px}
+
+/* ---- controls ---- */
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+input[type=search]{
+  flex:1 1 280px;min-width:200px;padding:7px 11px;border:1px solid var(--line);
+  border-radius:7px;background:var(--surf-2);color:var(--ink);font-size:13.5px;font-family:inherit;
+}
+input[type=search]:focus,select:focus,button:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+select,button{
+  padding:7px 10px;border:1px solid var(--line);border-radius:7px;
+  background:var(--surf-2);color:var(--ink);font-size:13px;font-family:inherit;cursor:pointer;
+}
+button:hover,select:hover{background:var(--surf-3)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surf-2);color:var(--sub);
+  font-size:12.5px;cursor:pointer;user-select:none;white-space:nowrap;
+}
+.chip:hover{background:var(--surf-3)}
+.chip[aria-pressed=true]{background:var(--chip);border-color:var(--accent);color:var(--ink);font-weight:550}
+.sw{width:10px;height:10px;border-radius:2px;flex:none}
+.chip .ct{color:var(--faint);font-variant-numeric:tabular-nums}
+
+/* ---- table ---- */
+.wrap{flex:1;min-height:0;max-width:1500px;width:100%;margin:0 auto;padding:0 20px 20px;display:flex;flex-direction:column}
+.thead,.row{grid-template-columns:var(--grid)}
+.thead{
+  display:grid;gap:0;border-bottom:1px solid var(--line);
+  font-size:11.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--faint);
+  background:var(--surf);position:sticky;top:0;z-index:2;
+}
+.thead button{
+  all:unset;cursor:pointer;padding:8px 10px;font:inherit;color:inherit;
+  display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.thead button:hover{color:var(--ink)}
+.thead button[aria-sort]{color:var(--ink);font-weight:650}
+.thead button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.scroller{flex:1;min-height:0;overflow:auto;border-bottom:1px solid var(--line)}
+.rows{position:relative}
+.row{
+  position:absolute;left:0;right:0;height:38px;display:grid;align-items:center;
+  border-bottom:1px solid var(--line);cursor:pointer;
+}
+.row:hover{background:var(--surf-2)}
+.row[aria-selected=true]{background:var(--chip)}
+.row>*{padding:0 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g{font-family:var(--mono);font-weight:600;font-size:13px}
+.b{font-family:var(--mono);color:var(--sub);font-size:12.5px}
+.num{text-align:right;font-variant-numeric:tabular-nums;color:var(--sub);font-size:12.5px}
+.lv{font-family:var(--mono);font-size:12px;color:var(--sub)}
+.vd{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--sub)}
+.flags{display:flex;gap:4px}
+.tag{
+  font-size:10.5px;padding:1px 5px;border-radius:3px;background:var(--surf-3);
+  color:var(--sub);letter-spacing:.02em;
+}
+.empty{padding:40px 10px;color:var(--sub);text-align:center}
+.foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
+  padding-top:9px;font-size:12px;color:var(--faint)}
+.foot a{color:var(--sub)}
+
+/* ---- detail drawer ---- */
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--surf);
+  border-left:1px solid var(--line);box-shadow:-14px 0 36px rgba(0,0,0,.10);
+  transform:translateX(102%);transition:transform .2s ease;overflow:auto;z-index:10;
+  padding:18px 20px 32px;
+}
+.drawer.open{transform:none}
+.drawer h2{margin:0;font-size:17px;font-weight:650;font-family:var(--mono)}
+.drawer .pname{color:var(--sub);font-size:13px;margin:3px 0 14px}
+.x{position:absolute;top:12px;right:14px;border-radius:6px;padding:3px 9px;line-height:1.4}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:5px 12px;font-size:13px;margin:0 0 16px}
+.kv dt{color:var(--faint);font-size:12px}
+.kv dd{margin:0}
+.sect{border-top:1px solid var(--line);padding-top:12px;margin-bottom:16px}
+.sect h3{margin:0 0 7px;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--faint);font-weight:650}
+.sect p{margin:0 0 7px;font-size:13px}
+.dbs{display:flex;flex-wrap:wrap;gap:4px}
+.links{display:flex;flex-wrap:wrap;gap:8px;font-size:13px}
+.note{font-size:12px;color:var(--sub);background:var(--surf-2);border-radius:6px;padding:8px 10px}
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(10px);
+  background:var(--ink);color:var(--surf);padding:8px 15px;border-radius:7px;font-size:13px;
+  opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:20;
+}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media (max-width:860px){
+  :root{--grid:78px minmax(150px,1fr) 50px 54px 136px}
+  .hide-s{display:none!important}
+  header,.wrap{padding-left:13px;padding-right:13px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>What is known about every gene in <i>E. coli</i> K-12</h1>
+  <p class="lede">All <b>4,403</b> protein-coding genes of the reference proteome, ranked by how strong the
+  evidence for their function actually is. Evidence tiers come from GO experimental codes (aspects F and P)
+  and domain assignments across nine databases. Click any gene for the detail.</p>
+
+  <div class="dist" id="dist" role="img" aria-label="Distribution of the current selection by knowledge verdict"></div>
+  <div class="distlab"><span id="distL">—</span><span id="distR"></span></div>
+
+  <div class="controls">
+    <input type="search" id="q" placeholder="Search gene, b-number, accession, protein name, family, Pfam…"
+           aria-label="Search genes" autocomplete="off" spellcheck="false">
+    <select id="sort" aria-label="Sort by">
+      <option value="b">Sort: b-number</option>
+      <option value="g">Sort: gene name</option>
+      <option value="lv">Sort: evidence tier</option>
+      <option value="len">Sort: length</option>
+      <option value="ngo">Sort: GO terms</option>
+    </select>
+    <button id="dir" aria-label="Reverse sort direction" title="Reverse sort direction">↑</button>
+    <button id="copy">Copy as TSV</button>
+    <button id="reset">Reset</button>
+  </div>
+
+  <div class="chips" id="chips"></div>
+</header>
+
+<div class="wrap">
+  <div class="thead" id="thead"></div>
+  <div class="scroller" id="scroller" tabindex="0">
+    <div class="rows" id="rows"></div>
+    <div class="empty" id="empty" hidden>No genes match these filters.</div>
+  </div>
+  <div class="foot">
+    <span id="status">Loading…</span>
+    <span>Sources: UniProt reference proteome UP000000625 · EcoCyc GO annotations ·
+      InterPro/Pfam/SUPFAM/Gene3D/PROSITE/PANTHER/CDD/SMART/NCBIfam · AlphaFold DB · Foldseek (PDB, AFDB50)</span>
+  </div>
+</div>
+
+<aside class="drawer" id="drawer" aria-label="Gene detail" aria-hidden="true">
+  <button class="x" id="closeDrawer" aria-label="Close detail">✕</button>
+  <div id="dbody"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const VERDICTS = [
+  ["Molecular function known",    "var(--mol)"],
+  ["Role shown, protein named",   "var(--rolA)"],
+  ["Role shown, protein unnamed", "var(--rolB)"],
+  ["Inferred, never tested",      "var(--inf)"],
+  ["Family only, no function",    "var(--fam)"],
+  ["Nothing at all",              "var(--none)"]
+];
+const VCOLOR = Object.fromEntries(VERDICTS);
+const SHORT = {
+  "Molecular function known":"Function known",
+  "Role shown, protein named":"Role, named",
+  "Role shown, protein unnamed":"Role, unnamed",
+  "Inferred, never tested":"Inferred",
+  "Family only, no function":"Family only",
+  "Nothing at all":"Nothing"
+};
+const FLAGS = {
+  cat:  ["Enzyme",    r => r.cat],
+  tm:   ["Membrane",  r => r.tm],
+  dark: ["Dark set",  r => r.dark],
+  fs:   ["Structure hit", r => !!r.fs],
+  af:   ["AFDB50 searched", r => !!r.af],
+  op:   ["Has neighbours",  r => !!r.op]
+};
+
+const COLS = [
+  {k:"g",   t:"Gene",     cls:"g"},
+  {k:"b",   t:"b-number", cls:"b hide-s"},
+  {k:"n",   t:"Protein",  cls:""},
+  {k:"len", t:"aa",       cls:"num"},
+  {k:"lv",  t:"Tier",     cls:"lv"},
+  {k:"v",   t:"What is known", cls:"vd"},
+  {k:"_f",  t:"",         cls:"flags hide-s"}
+];
+const ROWH = 38;
+
+let DATA = [], view = [], sel = null;
+const state = {q:"", verdicts:new Set(), tiers:new Set(), flags:new Set(), sort:"b", dir:1};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = n => n.toLocaleString("en-US");
+
+/* ---------- load ---------- */
+fetch("genes.json")
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => { DATA = d; boot(); })
+  .catch(e => { $("status").textContent = "Could not load genes.json (" + e.message + ")."; });
+
+function boot(){
+  DATA.forEach(r => { r._s = [r.g, r.b, r.acc, r.n, r.fam, r.pf].join(" ").toLowerCase(); });
+  buildHead(); buildChips();
+  $("q").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); apply(); });
+  $("sort").addEventListener("change", e => { state.sort = e.target.value; apply(); });
+  $("dir").addEventListener("click", () => {
+    state.dir *= -1; $("dir").textContent = state.dir > 0 ? "↑" : "↓"; apply();
+  });
+  $("copy").addEventListener("click", copyTSV);
+  $("reset").addEventListener("click", reset);
+  $("closeDrawer").addEventListener("click", closeDrawer);
+  $("scroller").addEventListener("scroll", paint);
+  addEventListener("resize", paint);
+  addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+  apply();
+}
+
+function buildHead(){
+  $("thead").innerHTML = COLS.map(c =>
+    c.k === "_f" ? `<span class="${c.cls}"></span>`
+    : `<button data-k="${c.k}" class="${c.cls.includes("hide-s") ? "hide-s" : ""}">${c.t}</button>`
+  ).join("");
+  $("thead").querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => {
+    const k = btn.dataset.k;
+    if (k === "n" || k === "v") return;         // free-text columns don't sort usefully
+    if (state.sort === k) state.dir *= -1; else { state.sort = k; state.dir = 1; }
+    $("sort").value = k; $("dir").textContent = state.dir > 0 ? "↑" : "↓";
+    apply();
+  }));
+}
+
+function buildChips(){
+  const c = $("chips");
+  const mk = (label, swatch, group, value, count) => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.setAttribute("aria-pressed", "false");
+    b.innerHTML = (swatch ? `<span class="sw" style="background:${swatch}"></span>` : "")
+                + esc(label) + (count != null ? ` <span class="ct">${fmt(count)}</span>` : "");
+    b.addEventListener("click", () => {
+      const set = state[group];
+      set.has(value) ? set.delete(value) : set.add(value);
+      b.setAttribute("aria-pressed", set.has(value));
+      apply();
+    });
+    c.appendChild(b);
+    return b;
+  };
+  VERDICTS.forEach(([v, col]) =>
+    mk(SHORT[v], col, "verdicts", v, DATA.filter(r => r.v === v).length));
+  const sep = document.createElement("span");
+  sep.style.cssText = "width:1px;background:var(--line);align-self:stretch;margin:0 3px";
+  c.appendChild(sep);
+  Object.entries(FLAGS).forEach(([k, [label, fn]]) =>
+    mk(label, null, "flags", k, DATA.filter(fn).length));
+}
+
+/* ---------- filter / sort ---------- */
+function apply(){
+  const {q, verdicts, flags} = state;
+  view = DATA.filter(r => {
+    if (q && !r._s.includes(q)) return false;
+    if (verdicts.size && !verdicts.has(r.v)) return false;
+    for (const f of flags) if (!FLAGS[f][1](r)) return false;
+    return true;
+  });
+  const k = state.sort, d = state.dir;
+  view.sort((a, b) => {
+    let x = a[k], y = b[k];
+    if (typeof x === "number") return (x - y) * d;
+    x = String(x) || "\uffff"; y = String(y) || "\uffff";   // blanks sort last
+    return x.localeCompare(y, "en") * d;
+  });
+  drawDist(); paint();
+  $("status").textContent =
+    `${fmt(view.length)} of ${fmt(DATA.length)} genes shown` +
+    (view.length ? ` · ${fmt(view.filter(r => r.v === "Nothing at all").length)} with nothing at all` : "");
+}
+
+function drawDist(){
+  const counts = VERDICTS.map(([v]) => view.filter(r => r.v === v).length);
+  const total = counts.reduce((a, b) => a + b, 0) || 1;
+  $("dist").innerHTML = VERDICTS.map(([v, col], i) => counts[i]
+    ? `<span style="flex:${counts[i]} 0 0;background:${col}" title="${esc(SHORT[v])}: ${fmt(counts[i])} (${(100*counts[i]/total).toFixed(1)}%)"></span>`
+    : "").join("");
+  const known = counts[0] + counts[1] + counts[2] + counts[3];
+  $("distL").textContent = view.length
+    ? `${(100*known/total).toFixed(1)}% have a function assigned or confidently inferred`
+    : "nothing selected";
+  $("distR").textContent = view.length
+    ? `${(100*(counts[4]+counts[5])/total).toFixed(1)}% do not`
+    : "";
+}
+
+/* ---------- virtualised rows ---------- */
+function paint(){
+  const sc = $("scroller"), box = $("rows");
+  box.style.height = (view.length * ROWH) + "px";
+  $("empty").hidden = view.length > 0;
+  const first = Math.max(0, Math.floor(sc.scrollTop / ROWH) - 8);
+  const last = Math.min(view.length, first + Math.ceil(sc.clientHeight / ROWH) + 16);
+  let html = "";
+  for (let i = first; i < last; i++){
+    const r = view[i];
+    const tags = Object.entries(FLAGS)
+      .filter(([k, [, fn]]) => fn(r) && k !== "op" && k !== "af")
+      .map(([, [label]]) => `<span class="tag">${label}</span>`).join("");
+    html += `<div class="row" role="button" tabindex="-1" data-i="${i}"
+      aria-selected="${sel === r.b}" style="top:${i*ROWH}px">
+      <span class="g">${esc(r.g)}</span>
+      <span class="b hide-s">${esc(r.b || "—")}</span>
+      <span title="${esc(r.n)}">${esc(r.n)}</span>
+      <span class="num">${r.len}</span>
+      <span class="lv">${esc(r.lv)}</span>
+      <span class="vd"><span class="sw" style="background:${VCOLOR[r.v]}"></span>${esc(SHORT[r.v])}</span>
+      <span class="flags hide-s">${tags}</span>
+    </div>`;
+  }
+  box.innerHTML = html;
+  box.querySelectorAll(".row").forEach(el =>
+    el.addEventListener("click", () => openDrawer(view[+el.dataset.i])));
+}
+
+/* ---------- detail ---------- */
+function openDrawer(r){
+  sel = r.b;
+  const row = o => o ? `<dt>${o[0]}</dt><dd>${o[1]}</dd>` : "";
+  let h = `<h2>${esc(r.g)}</h2><div class="pname">${esc(r.n || "—")}</div>`;
+
+  h += `<dl class="kv">
+    ${row(["Locus tag", esc(r.b)])}
+    ${row(["UniProt", esc(r.acc)])}
+    ${row(["Length", r.len + " aa"])}
+    ${row(["Evidence", `${esc(r.lv)} — ${esc(r.lvl)}`])}
+    ${row(["Verdict", `<span class="sw" style="background:${VCOLOR[r.v]};display:inline-block;margin-right:6px"></span>${esc(r.v)}`])}
+    ${row(["Protein level", esc(r.pe || "—")])}
+    ${r.ec ? row(["GO exp. codes", `<span style="font-family:var(--mono);font-size:12.5px">${esc(r.ec)}</span>`]) : ""}
+    ${row(["GO terms", r.ngo])}
+    ${r.pl != null ? row(["Mean pLDDT", r.pl]) : ""}
+  </dl>`;
+
+  if (r.fam) h += `<div class="sect"><h3>Family assignment</h3><p>${esc(r.fam)}</p></div>`;
+
+  h += `<div class="sect"><h3>Domain databases (${r.db.length} of 9)</h3>`;
+  h += r.db.length
+    ? `<div class="dbs">${r.db.map(d => `<span class="tag">${esc(d)}</span>`).join("")}</div>`
+      + (r.pf ? `<p style="margin-top:8px;font-family:var(--mono);font-size:12.5px">${esc(r.pf)}</p>` : "")
+    : `<p style="color:var(--sub)">No domain assignment in any of the nine databases.</p>`;
+  h += `</div>`;
+
+  if (r.fs) h += `<div class="sect"><h3>Structure search — PDB (Foldseek)</h3>
+    <p><b>${esc(r.fs.call)}</b> · ${esc(r.fs.pdb)} · E = ${esc(r.fs.e)} · TM-score ${esc(r.fs.tm)}</p>
+    <p style="color:var(--sub)">${esc(r.fs.desc)}</p></div>`;
+
+  if (r.af){
+    const a = r.af;
+    h += `<div class="sect"><h3>Structure search — AFDB50</h3>
+      <p><b>${esc(a.call.replace(/_/g, " "))}</b></p>
+      <p style="color:var(--sub)">${fmt(a.nsig)} significant hits across ${fmt(a.gen)} genera,
+      ${fmt(a.out)} outside the Enterobacteriaceae${a.e ? `; best E = ${esc(a.e)}` : ""}.</p>
+      ${a.ann ? `<p style="color:var(--sub)"><span style="color:var(--faint)">Annotations carried by the hits, not an assignment to this gene:</span> ${esc(a.ann)}</p>` : ""}
+      <p class="note">A low hit count can mean the query's own close orthologues collapsed into its
+      AFDB50 cluster representative. It is not evidence that the gene is an orphan.</p></div>`;
+  }
+
+  if (r.op) h += `<div class="sect"><h3>Genomic neighbours</h3>
+    <p><b>${esc(r.op.l)}</b> — ${esc(r.op.lf || "—")}</p>
+    <p><b>${esc(r.op.r)}</b> — ${esc(r.op.rf || "—")}</p>
+    <p class="note">Adjacency is not an operon call; it is a starting point for one.</p></div>`;
+
+  h += `<div class="sect"><h3>Look it up</h3><div class="links">
+    <a href="https://www.uniprot.org/uniprotkb/${encodeURIComponent(r.acc)}" target="_blank" rel="noopener">UniProt</a>
+    <a href="https://ecocyc.org/gene?orgid=ECOLI&id=${encodeURIComponent(r.b)}" target="_blank" rel="noopener">EcoCyc</a>
+    <a href="https://alphafold.ebi.ac.uk/entry/${encodeURIComponent(r.acc)}" target="_blank" rel="noopener">AlphaFold</a>
+    <a href="https://www.ncbi.nlm.nih.gov/gene/?term=${encodeURIComponent(r.b + " AND Escherichia coli K-12")}" target="_blank" rel="noopener">NCBI Gene</a>
+  </div></div>`;
+
+  $("dbody").innerHTML = h;
+  $("drawer").classList.add("open");
+  $("drawer").setAttribute("aria-hidden", "false");
+  paint();
+}
+
+function closeDrawer(){
+  sel = null;
+  $("drawer").classList.remove("open");
+  $("drawer").setAttribute("aria-hidden", "true");
+  paint();
+}
+
+/* ---------- utilities ---------- */
+function copyTSV(){
+  const head = ["b_number","gene","uniprot","protein","length","tier","tier_label",
+                "verdict","protein_level","go_exp_codes","n_go","catalytic","transmembrane",
+                "pfam","n_domain_db","family"].join("\t");
+  const body = view.map(r => [r.b, r.g, r.acc, r.n, r.len, r.lv, r.lvl, r.v, r.pe,
+    r.ec, r.ngo, r.cat, r.tm, r.pf, r.db.length, r.fam]
+    .map(x => String(x ?? "").replace(/[\t\n\r]/g, " ")).join("\t")).join("\n");
+  navigator.clipboard.writeText(head + "\n" + body)
+    .then(() => toast(`Copied ${fmt(view.length)} rows to the clipboard`))
+    .catch(() => toast("The browser refused clipboard access"));
+}
+
+function toast(msg){
+  const t = $("toast");
+  t.textContent = msg; t.classList.add("on");
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("on"), 2300);
+}
+
+function reset(){
+  state.q = ""; state.verdicts.clear(); state.flags.clear();
+  state.sort = "b"; state.dir = 1;
+  $("q").value = ""; $("sort").value = "b"; $("dir").textContent = "↑";
+  $("chips").querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", "false"));
+  $("scroller").scrollTop = 0;
+  closeDrawer(); apply();
+}
+</script>
+</body>
+</html>

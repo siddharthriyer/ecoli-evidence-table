@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 996" width="1560" height="996" font-family="ui-sans-serif,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="1560" height="996" fill="#ffffff"/>
+<text x="18" y="34" font-size="21" font-weight="650" fill="#191919">What is known about each of the 4,403 <tspan font-style="italic">E. coli</tspan> K-12 protein-coding genes</text>
+<path d="M34.0,58.0 C177.0,58.0 177.0,58.0 320.0,58.0 L320.0,603.1 C177.0,603.1 177.0,612.3 34.0,612.3 Z" fill="#0e3d7e" fill-opacity="0.38"/>
+<path d="M34.0,612.3 C177.0,612.3 177.0,616.1 320.0,616.1 L320.0,842.0 C177.0,842.0 177.0,842.0 34.0,842.0 Z" fill="#84b9f3" fill-opacity="0.38"/>
+<path d="M336.0,58.0 C479.0,58.0 479.0,58.0 622.0,58.0 L622.0,413.2 C479.0,413.2 479.0,438.9 336.0,438.9 Z" fill="#0e3d7e" fill-opacity="0.38"/>
+<path d="M336.0,438.9 C479.0,438.9 479.0,426.2 622.0,426.2 L622.0,506.2 C479.0,506.2 479.0,524.7 336.0,524.7 Z" fill="#0e3d7e" fill-opacity="0.38"/>
+<path d="M336.0,524.7 C479.0,524.7 479.0,519.2 622.0,519.2 L622.0,592.3 C479.0,592.3 479.0,603.1 336.0,603.1 Z" fill="#1757ac" fill-opacity="0.38"/>
+<path d="M336.0,616.1 C479.0,616.1 479.0,605.3 622.0,605.3 L622.0,667.4 C479.0,667.4 479.0,682.7 336.0,682.7 Z" fill="#338ced" fill-opacity="0.38"/>
+<path d="M336.0,682.7 C479.0,682.7 479.0,680.4 622.0,680.4 L622.0,810.5 C479.0,810.5 479.0,822.2 336.0,822.2 Z" fill="#6aabf1" fill-opacity="0.38"/>
+<path d="M336.0,822.2 C479.0,822.2 479.0,823.5 622.0,823.5 L622.0,842.0 C479.0,842.0 479.0,842.0 336.0,842.0 Z" fill="#84b9f3" fill-opacity="0.38"/>
+<path d="M638.0,58.0 C781.0,58.0 781.0,58.0 924.0,58.0 L924.0,413.2 C781.0,413.2 781.0,413.2 638.0,413.2 Z" fill="#0e3d7e" fill-opacity="0.38"/>
+<path d="M638.0,426.2 C781.0,426.2 781.0,413.2 924.0,413.2 L924.0,493.2 C781.0,493.2 781.0,506.2 638.0,506.2 Z" fill="#0e3d7e" fill-opacity="0.38"/>
+<path d="M638.0,519.2 C781.0,519.2 781.0,506.2 924.0,506.2 L924.0,562.0 C781.0,562.0 781.0,575.0 638.0,575.0 Z" fill="#1757ac" fill-opacity="0.38"/>
+<path d="M638.0,575.0 C781.0,575.0 781.0,575.0 924.0,575.0 L924.0,592.3 C781.0,592.3 781.0,592.3 638.0,592.3 Z" fill="#2370cd" fill-opacity="0.38"/>
+<path d="M638.0,605.3 C781.0,605.3 781.0,605.3 924.0,605.3 L924.0,667.4 C781.0,667.4 781.0,667.4 638.0,667.4 Z" fill="#338ced" fill-opacity="0.38"/>
+<path d="M638.0,680.4 C781.0,680.4 781.0,667.4 924.0,667.4 L924.0,718.5 C781.0,718.5 781.0,731.5 638.0,731.5 Z" fill="#338ced" fill-opacity="0.38"/>
+<path d="M638.0,731.5 C781.0,731.5 781.0,731.5 924.0,731.5 L924.0,810.5 C781.0,810.5 781.0,810.5 638.0,810.5 Z" fill="#6aabf1" fill-opacity="0.38"/>
+<path d="M638.0,823.5 C781.0,823.5 781.0,823.5 924.0,823.5 L924.0,842.0 C781.0,842.0 781.0,842.0 638.0,842.0 Z" fill="#84b9f3" fill-opacity="0.38"/>
+<path d="M945.0,275.6 C970.5,275.6 970.5,69.0 996.0,69.0" fill="none" stroke="#c9d2de" stroke-width="1.5"/>
+<rect x="1010" y="61" width="11" height="11" rx="2" fill="#0e3d7e"/>
+<text x="1040" y="74.0" font-size="16" font-weight="650" fill="#191919">Molecular function known<tspan fill="#666666" font-weight="400" font-size="14.5">   2,665 · 60.5%</tspan></text>
+<text x="1040" y="97.0" font-size="13.5" fill="#666666" xml:space="preserve"><tspan font-style="italic">e.g. </tspan><tspan font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-weight="650" fill="#191919">lacZ</tspan> — β-galactosidase, EC 3.2.1.23. The hydrolysis was assayed</text>
+<text x="1040" y="113.5" font-size="13.5" fill="#666666">directly (IDA). Five Pfam domains; a hit in eight of the nine databases.</text>
+<path d="M945.0,534.1 C970.5,534.1 970.5,168.5 996.0,168.5" fill="none" stroke="#c9d2de" stroke-width="1.5"/>
+<rect x="1010" y="160.5" width="11" height="11" rx="2" fill="#1757ac"/>
+<text x="1040" y="173.5" font-size="16" font-weight="650" fill="#191919">Role shown, protein named<tspan fill="#666666" font-weight="400" font-size="14.5">   342 · 7.8%</tspan></text>
+<text x="1040" y="196.5" font-size="13.5" fill="#666666" xml:space="preserve"><tspan font-style="italic">e.g. </tspan><tspan font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-weight="650" fill="#191919">xapB</tspan> — Xanthosine permease. Knock the gene out and cells stop</text>
+<text x="1040" y="213.0" font-size="13.5" fill="#666666">metabolising xanthosine (IMP), so the gene is needed for that. The</text>
+<text x="1040" y="229.5" font-size="13.5" fill="#666666">experiment does not show the protein carries xanthosine across the</text>
+<text x="1040" y="246.0" font-size="13.5" fill="#666666">membrane; that reading comes from homologues (IBA/ISS/IEA) and from</text>
+<text x="1040" y="262.5" font-size="13.5" fill="#666666">PF03825, the nucleoside:H⁺ symporter family.</text>
+<path d="M945.0,583.7 C970.5,583.7 970.5,317.5 996.0,317.5" fill="none" stroke="#c9d2de" stroke-width="1.5"/>
+<rect x="1010" y="309.5" width="11" height="11" rx="2" fill="#2370cd"/>
+<text x="1040" y="322.5" font-size="16" font-weight="650" fill="#191919">Role shown, protein unnamed<tspan fill="#666666" font-weight="400" font-size="14.5">   106 · 2.4%</tspan></text>
+<text x="1040" y="345.5" font-size="13.5" fill="#666666" xml:space="preserve"><tspan font-style="italic">e.g. </tspan><tspan font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-weight="650" fill="#191919">yjaA</tspan> — Knock it out and biofilm formation changes, and the cells</text>
+<text x="1040" y="362.0" font-size="13.5" fill="#666666">handle peroxide and acid differently — three IMP terms. The gene is needed</text>
+<text x="1040" y="378.5" font-size="13.5" fill="#666666">under those stresses. Nothing in that points at a molecular activity, and</text>
+<text x="1040" y="395.0" font-size="13.5" fill="#666666">there is no Pfam domain to suggest one: a hit in two of the nine</text>
+<text x="1040" y="411.5" font-size="13.5" fill="#666666">databases.</text>
+<path d="M945.0,661.9 C970.5,661.9 970.5,466.5 996.0,466.5" fill="none" stroke="#c9d2de" stroke-width="1.5"/>
+<rect x="1010" y="458.5" width="11" height="11" rx="2" fill="#338ced"/>
+<text x="1040" y="471.5" font-size="16" font-weight="650" fill="#191919">Inferred, never tested<tspan fill="#666666" font-weight="400" font-size="14.5">   693 · 15.7%</tspan></text>
+<text x="1040" y="494.5" font-size="13.5" fill="#666666" xml:space="preserve"><tspan font-style="italic">e.g. </tspan><tspan font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-weight="650" fill="#191919">caiA</tspan> — Crotonobetainyl-CoA reductase, EC 1.3.8.13. Three Pfam domains</text>
+<text x="1040" y="511.0" font-size="13.5" fill="#666666">make up a complete acyl-CoA dehydrogenase, a fold that moves hydrogens</text>
+<text x="1040" y="527.5" font-size="13.5" fill="#666666">across the bond next to a CoA thioester — that fixes the reaction. Its</text>
+<text x="1040" y="544.0" font-size="13.5" fill="#666666">neighbours caiB, caiD and caiT are characterised carnitine-pathway</text>
+<text x="1040" y="560.5" font-size="13.5" fill="#666666">proteins — that fixes the substrate. Neither step was tested on CaiA</text>
+<text x="1040" y="577.0" font-size="13.5" fill="#666666">itself.</text>
+<path d="M945.0,771.0 C970.5,771.0 970.5,632.0 996.0,632.0" fill="none" stroke="#c9d2de" stroke-width="1.5"/>
+<rect x="1010" y="624.0" width="11" height="11" rx="2" fill="#6aabf1"/>
+<text x="1040" y="637.0" font-size="16" font-weight="650" fill="#191919">Family only, no function<tspan fill="#666666" font-weight="400" font-size="14.5">   484 · 11.0%</tspan></text>
+<text x="1040" y="660.0" font-size="13.5" fill="#666666" xml:space="preserve"><tspan font-style="italic">e.g. </tspan><tspan font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-weight="650" fill="#191919">yaaX</tspan> — 98 aa. Annotated as carrying the Pfam domain PF10697 at</text>
+<text x="1040" y="676.5" font-size="13.5" fill="#666666">residues 25–80, directly after a signal peptide at 1–23. That domain is</text>
+<text x="1040" y="693.0" font-size="13.5" fill="#666666">itself described as uncharacterised: 100–150 aa, Enterobacterales only,</text>
+<text x="1040" y="709.5" font-size="13.5" fill="#666666">usually signal-peptide-bearing. Pfam renamed it from DUF2502 to</text>
+<text x="1040" y="726.0" font-size="13.5" fill="#666666">“YpeC-like”, after another uncharacterised E. coli protein.</text>
+<path d="M945.0,832.8 C970.5,832.8 970.5,781.0 996.0,781.0" fill="none" stroke="#c9d2de" stroke-width="1.5"/>
+<rect x="1010" y="773.0" width="11" height="11" rx="2" fill="#84b9f3"/>
+<text x="1040" y="786.0" font-size="16" font-weight="650" fill="#191919">Nothing at all<tspan fill="#666666" font-weight="400" font-size="14.5">   113 · 2.6%</tspan></text>
+<text x="1040" y="809.0" font-size="13.5" fill="#666666" xml:space="preserve"><tspan font-style="italic">e.g. </tspan><tspan font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-weight="650" fill="#191919">yfjW</tspan> — 567 aa, predicted membrane protein, pLDDT 77.6. No hit in any</text>
+<text x="1040" y="825.5" font-size="13.5" fill="#666666">of the nine domain databases.</text>
+<rect x="18.0" y="58.0" width="16" height="784.0" rx="3" fill="#9c9c9c"/>
+<text x="45.0" y="441.0" font-size="16" font-weight="560" fill="#191919" dominant-baseline="middle" stroke="#ffffff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">All protein-coding genes</text>
+<text x="45.0" y="461.0" font-size="14.5" fill="#666666" dominant-baseline="middle" stroke="#ffffff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">4,403 · 100.0%</text>
+<rect x="320.0" y="58.0" width="16" height="545.1" rx="3" fill="#0e3d7e"/>
+<text x="347.0" y="321.6" font-size="16" font-weight="560" fill="#191919" dominant-baseline="middle" stroke="#ffffff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">Experimental evidence</text>
+<text x="347.0" y="341.6" font-size="14.5" fill="#666666" dominant-baseline="middle" stroke="#ffffff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">3,113 · 70.7%</text>
+<rect x="320.0" y="616.1" width="16" height="225.9" rx="3" fill="#84b9f3"/>
+<text x="347.0" y="720.1" font-size="16" font-weight="560" fill="#191919" dominant-baseline="middle" stroke="#ffffff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">No experimental evidence</text>
+<text x="347.0" y="740.1" font-size="14.5" fill="#666666" dominant-baseline="middle" stroke="#ffffff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">1,290 · 29.3%</text>
+<rect x="622.0" y="58.0" width="16" height="355.2" rx="3" fill="#0e3d7e"/>
+<text x="649.0" y="226.6" font-size="16" font-weight="560" fill="#191919" dominant-baseline="middle" stroke="#ffffff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">1A  function + process</text>
+<text x="649.0" y="246.6" font-size="14.5" fill="#666666" dominant-baseline="middle" stroke="#ffffff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">2,175 · 49.4%</text>
+<rect x="622.0" y="426.2" width="16" height="80.0" rx="3" fill="#0e3d7e"/>
+<text x="649.0" y="457.2" font-size="16" font-weight="560" fill="#191919" dominant-baseline="middle" stroke="#ffffff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">1B  molecular function</text>
+<text x="649.0" y="477.2" font-size="14.5" fill="#666666" dominant-baseline="middle" stroke="#ffffff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">490 · 11.1%</text>
+<rect x="622.0" y="519.2" width="16" height="73.2" rx="3" fill="#1757ac"/>
+<text x="649.0" y="546.8" font-size="16" font-weight="560" fill="#191919" dominant-baseline="middle" stroke="#ffffff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">1C  process only</text>
+<text x="649.0" y="566.8" font-size="14.5" fill="#666666" dominant-baseline="middle" stroke="#ffffff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">448 · 10.2%</text>
+<rect x="622.0" y="605.3" width="16" height="62.1" rx="3" fill="#338ced"/>
+<text x="649.0" y="627.4" font-size="16" font-weight="560" fill="#191919" dominant-baseline="middle" stroke="#ffffff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">2A  homology-inferred</text>
+<text x="649.0" y="647.4" font-size="14.5" fill="#666666" dominant-baseline="middle" stroke="#ffffff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">380 · 8.6%</text>
+<rect x="622.0" y="680.4" width="16" height="130.1" rx="3" fill="#6aabf1"/>
+<text x="649.0" y="736.5" font-size="16" font-weight="560" fill="#191919" dominant-baseline="middle" stroke="#ffffff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">2B  domain / family only</text>
+<text x="649.0" y="756.5" font-size="14.5" fill="#666666" dominant-baseline="middle" stroke="#ffffff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">797 · 18.1%</text>
+<rect x="622.0" y="823.5" width="16" height="18.5" rx="3" fill="#84b9f3"/>
+<text x="649.0" y="832.8" font-size="16" font-weight="560" fill="#191919" dominant-baseline="middle" stroke="#ffffff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">3A+3B  no domain/family<tspan fill="#666666" font-weight="400">  113 · 2.6%</tspan></text>
+<rect x="924.0" y="58.0" width="16" height="435.2" rx="3" fill="#0e3d7e"/>
+<rect x="924.0" y="506.2" width="16" height="55.8" rx="3" fill="#1757ac"/>
+<rect x="924.0" y="575.0" width="16" height="17.3" rx="3" fill="#2370cd"/>
+<rect x="924.0" y="605.3" width="16" height="113.2" rx="3" fill="#338ced"/>
+<rect x="924.0" y="731.5" width="16" height="79.0" rx="3" fill="#6aabf1"/>
+<rect x="924.0" y="823.5" width="16" height="18.5" rx="3" fill="#84b9f3"/>
+<text x="18" y="874" font-size="13" fill="#666666" xml:space="preserve"><tspan font-weight="650">Experimental:</tspan><tspan font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-weight="650" fill="#191919">  IDA</tspan> activity assayed<tspan font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-weight="650" fill="#191919">  IMP</tspan> mutant phenotype<tspan font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-weight="650" fill="#191919">  IGI</tspan> mutations interact<tspan font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-weight="650" fill="#191919">  IEP</tspan> expression pattern</text>
+<text x="18" y="893" font-size="13" fill="#666666" xml:space="preserve"><tspan font-weight="650">Inferred:</tspan><tspan font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-weight="650" fill="#191919">  ISS</tspan> sequence similarity<tspan font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-weight="650" fill="#191919">  IBA</tspan> shared ancestry<tspan font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-weight="650" fill="#191919">  IEA</tspan> pipeline, uncurated</text>
+<text x="18" y="930" font-size="16" fill="#191919"><tspan font-weight="650">86.4%</tspan> of genes carry a functional assignment of some kind; <tspan font-weight="650">13.6%</tspan> carry none.</text>
+<text x="18" y="954" font-size="16" fill="#191919">After removing micro-ORFs of unconfirmed reality, <tspan font-weight="650">47 genes (1.1%)</tspan> are both certainly real and wholly uninterpreted.</text>
+<text x="18" y="980" font-size="13.5" fill="#666666">Note: 29.3% without experimental evidence is an upper bound — GO curation lag pushes characterised genes into that column, never out of it.</text>
+</svg>

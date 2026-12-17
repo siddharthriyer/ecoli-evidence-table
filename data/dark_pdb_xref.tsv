@@ -1,0 +1,91 @@
+Entry	Gene Names (primary)	PDB	Subcellular location [CC]	Signal peptide
+P32672	frwC		SUBCELLULAR LOCATION: Cell inner membrane {ECO:0000255|PROSITE-ProRule:PRU00427, ECO:0000269|PubMed:15919996}; Multi-pass membrane protein {ECO:0000255|PROSITE-ProRule:PRU00427, ECO:0000269|PubMed:15919996}.	
+P0ACU7	yjdC			
+P0ADM8	yieE			
+P0DP69	phnE1		SUBCELLULAR LOCATION: Cell inner membrane {ECO:0000255}; Multi-pass membrane protein {ECO:0000255}.	
+P0DPC7	rseD			
+P0DXX6	xtpA			
+P11291	yzcX			
+P27843	yigG		SUBCELLULAR LOCATION: Cell inner membrane {ECO:0000269|PubMed:11867724}; Multi-pass membrane protein {ECO:0000269|PubMed:11867724}.	
+P28697	mbiA			
+P37626	yhiI			SIGNAL 1..19; /evidence="ECO:0000255"
+P37748	wbbH		SUBCELLULAR LOCATION: Cell inner membrane {ECO:0000269|PubMed:15919996}; Multi-pass membrane protein {ECO:0000255}.	
+P75885	gfcA		SUBCELLULAR LOCATION: Cell inner membrane; Single-pass membrane protein. Note=When the protein is overexpressed.	SIGNAL 1..21; /evidence="ECO:0000255"
+P75971	ymfH		SUBCELLULAR LOCATION: Cell inner membrane {ECO:0000305}; Multi-pass membrane protein {ECO:0000305}.	
+P76138	yneL			
+P76393	yegI			
+P77354	yafU		SUBCELLULAR LOCATION: Cell inner membrane {ECO:0000269|PubMed:15919996}; Multi-pass membrane protein. Note=When overexpressed using vectors that provide a promoter and ribosome binding site (PubMed:15919996). {ECO:0000269|PubMed:15919996}.	
+Q46797	ygeQ		SUBCELLULAR LOCATION: Cell inner membrane {ECO:0000255|PROSITE-ProRule:PRU00303, ECO:0000305}; Lipid-anchor {ECO:0000255|PROSITE-ProRule:PRU00303}.	SIGNAL 1..16; /evidence="ECO:0000255|PROSITE-ProRule:PRU00303"
+P0AAY4	ybjH			SIGNAL 1..22; /evidence="ECO:0000255"
+P0DPP7	yqiD		SUBCELLULAR LOCATION: Cell inner membrane {ECO:0000305}; Single-pass membrane protein {ECO:0000255}.	
+P11664	yggC			
+P15033	racC			
+P20343	cysX			
+P21418	ydfC			
+P28915	ybfC			SIGNAL 1..19; /evidence="ECO:0000255"
+P31443	yidF			
+P31991	ydcD	8WJ5;		
+P32106	yibG			SIGNAL 1..19; /evidence="ECO:0000255"
+P32693	yjbL			
+P36661	yccE			
+P37635	yhiS			
+P39220	yabP			
+P39221	yabQ			
+P39283	yjeN			
+P39317	ytfI			
+P45421	yhcE			
+P45505	yfaH			
+P45551	yhfY			
+P46856	yrhA			
+P52123	yfjH			
+P52138	yfjW		SUBCELLULAR LOCATION: Cell membrane {ECO:0000305}; Multi-pass membrane protein {ECO:0000305}.	
+P56257	ykgL			
+P58036	yjbS			
+P58037	yrhD			
+P62066	yceQ			
+P64435	ybcW			SIGNAL 1..28; /evidence="ECO:0000255"
+P71297	yagN			
+P75675	ykfJ			
+P75680	insO1			
+P75688				
+P75692	yahM			
+P75711	ybbV			
+P75718	renD			
+P75737	ybfP		SUBCELLULAR LOCATION: Cell membrane {ECO:0000305}; Lipid-anchor {ECO:0000305}.	SIGNAL 1..22; /evidence="ECO:0000255|PROSITE-ProRule:PRU00303"
+P75769	ybhM		SUBCELLULAR LOCATION: Cell membrane {ECO:0000305}; Multi-pass membrane protein {ECO:0000305}.	
+P75972	ymfI			
+P75973	ymfJ			
+P75975	croE			
+P75979	ymfR		SUBCELLULAR LOCATION: Cell membrane {ECO:0000305}; Multi-pass membrane protein {ECO:0000305}.	
+P76012	ycgY			
+P76023	ychS			
+P76035	yciW			
+P76096	mokB			
+P76122	yddJ			
+P76150	yneK			
+P76163	ydfV			
+P76205	arpB			
+P76210	ydjO			
+P76349	yeeL			
+P76543	yffL			
+P76544	yffM			
+P76545	yffN			
+P76547	yffP			
+P76548	yffQ			
+P76549	yffR			SIGNAL 1..19; /evidence="ECO:0000255"
+P76550	yffS			
+P76692	yzgL			
+P77136	yqeK			
+P77180	ykgH		SUBCELLULAR LOCATION: Cell membrane {ECO:0000305}; Multi-pass membrane protein {ECO:0000305}.	
+P77393	yahL			
+Q2EEP9	yafF			
+Q2EEQ3	yahH			
+Q2EER5	ymjC			
+Q2M7R5	yibT			
+Q46786	ygeF			
+Q46789	ygeI			
+Q46793	ygeN			
+Q46796	ygeP			
+Q47719	yjhV			
+Q7DFV4	ymdE			
+Q9Z3A0	yjgW			

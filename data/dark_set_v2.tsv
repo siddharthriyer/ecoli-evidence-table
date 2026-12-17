@@ -1,0 +1,55 @@
+acc	gene	b	length	tier	pe	tm
+P52138	yfjW	b2642	567	4_total_unknown	Predicted	True
+P52123	yfjH	b2623	318	4_total_unknown	Predicted	False
+P39317	ytfI	b4215	312	4_total_unknown	Predicted	False
+P77393	yahL	b0326	271	4_total_unknown	Predicted	False
+P76210	ydjO	b1730	267	4_total_unknown	Predicted	False
+Q46793	ygeN	b2858	235	4_total_unknown	Uncertain	False
+P77180	ykgH	b0310	222	4_total_unknown	Predicted	True
+P39220	yabP	b0056	216	4_total_unknown	Predicted	False
+P76543	yffL	b2443	213	4_total_unknown	Predicted	False
+P76547	yffP	b2447	197	4_total_unknown	Predicted	False
+P28915	ybfC	b0704	189	4_total_unknown	Inferred from homology	False
+P45421	yhcE	b4569	181	4_total_unknown	Uncertain	False
+P28697	mbiA	b0012	161	4_total_unknown	Evidence at transcript level	False
+P76205	arpB	b4494	157	4_total_unknown	Uncertain	False
+Q46786	ygeF	b2850	148	4_total_unknown	Uncertain	False
+P71297	yagN	b0280	146	4_total_unknown	Predicted	False
+P76012	ycgY	b1196	146	4_total_unknown	Predicted	False
+P77136	yqeK	b2849	141	4_total_unknown	Predicted	False
+P20343	cysX	b4847	130	4_total_unknown	Uncertain	False
+P76549	yffR	b2449	130	4_total_unknown	Inferred from homology	False
+P76548	yffQ	b2448	125	4_total_unknown	Predicted	False
+P76545	yffN	b2445	122	4_total_unknown	Predicted	False
+P77354	yafU	b0218	112	4_total_unknown	Uncertain	True
+P76122	yddJ	b1470	111	4_total_unknown	Uncertain	False
+Q9Z3A0	yjgW	b4274	111	4_total_unknown	Uncertain	False
+P62066	yceQ	b1085	106	4_total_unknown	Predicted	False
+Q2EEQ3	yahH	b0322	106	4_total_unknown	Uncertain	False
+P39283	yjeN	b4157	104	4_total_unknown	Predicted	False
+P75971	ymfH	b1142	103	4_total_unknown	Uncertain	True
+P75973	ymfJ	b1144	102	4_total_unknown	Predicted	False
+P75885	gfcA	b0987	101	4_total_unknown	Evidence at protein level	True
+P76163	ydfV	b1565	101	4_total_unknown	Predicted	False
+Q46796	ygeP	b2862	99	4_total_unknown	Uncertain	False
+P0AAY4	ybjH	b0843	94	4_total_unknown	Inferred from homology	False
+P76692	yzgL	b3427	93	4_total_unknown	Predicted	False
+P75711	ybbV	b0510	92	4_total_unknown	Predicted	False
+P76023	ychS	b1228	91	4_total_unknown	Predicted	False
+P32693	yjbL	b4047	84	4_total_unknown	Predicted	False
+P75692	yahM	b0327	81	4_total_unknown	Predicted	False
+P76544	yffM	b2444	81	4_total_unknown	Predicted	False
+P56257	ykgL	b0295	75	4_total_unknown	Predicted	False
+P21418	ydfC	b1573	72	4_total_unknown	Predicted	False
+Q46789	ygeI	b2853	72	4_total_unknown	Predicted	False
+P75688	b0309	b0309	70	4_total_unknown	Uncertain	False
+Q2M7R5	yibT	b4554	69	4_total_unknown	Predicted	False
+P64435	ybcW	b0559	68	4_total_unknown	Inferred from homology	False
+P58036	yjbS	b4621	67	4_total_unknown	Predicted	False
+P75718	renD	b0542	61	4_total_unknown	Uncertain	False
+P0DXX6	xtpA	b4845	60	3_no_domain_no_family	Evidence at protein level	False
+P75979	ymfR	b1150	60	4_total_unknown	Predicted	True
+P0DPP7	yqiD	b4756	56	4_total_unknown	Evidence at protein level	True
+P76096	mokB	b1420	55	3_no_domain_no_family	Predicted	False
+P39221	yabQ	b0057	52	3_no_domain_no_family	Predicted	False
+P58037	yrhD	b4612	51	4_total_unknown	Predicted	False

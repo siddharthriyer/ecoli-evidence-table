@@ -1,0 +1,45 @@
+gene	plddt	evalue	tm	qcov	tcov	pdb	desc	call
+yhiI	92.2	1.075e-20	0.4488	0.856	1.0	4tko	Structure of the periplasmic adaptor protein EmrA	STRONG
+ydcD	89.8	1.99e-19	0.9426	0.812	1.0	8wj5	Double-wing domain of E. coli YdcD	STRONG
+yggC	95.6	8.974e-19	0.9042	0.831	0.976	3c8u	Crystal structure of putative fructose transport system kinase (YP_612366.1) from Silicibacter sp. TM1040 at 1.95 A resolution	STRONG
+yieE	88.8	5.903e-09	0.6398	0.904	0.879	2c43	STRUCTURE OF AMINOADIPATE-SEMIALDEHYDE DEHYDROGENASE- PHOSPHOPANTETHEINYL TRANSFERASE IN COMPLEX WITH COENZYME A	STRONG
+ymjC	79.2	8.999e-08	0.9828	0.883	0.264	3qvo	Structure of a Rossmann-fold NAD(P)-binding family protein from Shigella flexneri.	STRONG
+yjdC	95.1	6.515e-07	0.8691	0.948	0.952	3g7r	Crystal structure of SCO4454, a TetR-family transcriptional regulator from Streptomyces coelicolor	STRONG
+frwC	91.7	9.062e-06	0.7025	0.925	0.971	8qsr	Cryo-EM structure of the glucose-specific PTS transporter IICB from E. coli in the inward-facing conformation	STRONG
+yeeL	92.9	1.304e-05	0.6976	0.91	0.605	3tov	The crystal structure of the glycosyl transferase family 9 from Veillonella parvula DSM 2008	STRONG
+yidF	87.6	1.911e-05	0.7388	0.842	0.574	4k37	Native anSMEcpe with bound AdoMet	STRONG
+ykgH	87.0	0.0001214	0.4943	0.91	0.974	6rbg	full-length bacterial polysaccharide co-polymerase	STRONG
+yhcE	88.4	0.0001234	0.3884	1.0	1.0	8eht	Cryo-EM reconstruction of the CS20 bacterial adhesion pili	STRONG
+yciW	87.4	0.0001496	0.5726	0.923	0.979	5dj4	Leucine-bound Sestrin2 from Homo sapiens	STRONG
+ymfI	78.9	0.0002833	0.799	0.717	0.82	2llz	GhoS (YjdK) monomer	STRONG
+yegI	88.7	6.101e-08	0.7403	0.454	0.933	6u2h	BRAF dimer bound to 14-3-3	strong_partial_coverage
+yzgL	67.0	0.5009	0.8244	0.505	0.738	8rtd	Stalk-Arches-IMC structure from the fully-assembled R388 type IV secretion system determined by cryo-EM.	low_confidence_model
+ybcW	71.2	0.5011	0.7809	0.544	0.812	5udo	Crystal structure of the coiled-coil domain from Listeria Innocua Phage Integrase (Tetragonal Form II)	fold_generic_weak
+yneL	67.7	0.5084	0.7594	0.864	0.526	3lsg	The crystal structure of the C-terminal domain of the two-component response regulator yesN from Fusobacterium nucleatum subsp. nucleatum ATCC 25586	low_confidence_model
+ymdE	92.4	0.5102	0.9336	0.822	0.299	5dz6	Acyl transferase from Bacillaene PKS	fold_generic_weak
+yagN	60.0	0.5104	0.8505	0.288	1.0	7sqc	Ciliary C1 central pair apparatus isolated from Chlamydomonas reinhardtii	low_confidence_model
+ymfH	59.0	0.5111	0.827	0.34	1.0	3kzi	Crystal Structure of Monomeric Form of Cyanobacterial Photosystem II	low_confidence_model
+ybfC	87.0	0.5125	0.6792	0.825	0.974	7kji	Plasmodium falciparum protein Pf12p bound to nanobody D9	fold_generic_weak
+ygeN	80.9	0.5136	0.7493	0.715	0.99	4mt8	Structure of the ERS1 dimerization and histidine phosphotransfer domain from Arabidopsis thaliana	fold_generic_weak
+ycgY	65.7	0.5166	0.7323	0.575	0.951	2m6u	NMR Structure of CbpAN from Streptococcus pneumoniae	low_confidence_model
+yjbS	81.7	0.5169	0.9123	0.687	0.455	2ghj	Crystal structure of folded and partially unfolded forms of Aquifex aeolicus ribosomal protein L20	fold_generic_weak
+yabQ	58.4	0.518	0.7834	0.538	0.968	8tow	Structure of a mutated photosystem II complex reveals perturbation of the oxygen-evolving complex	low_confidence_model
+yqiD	81.0	0.5217	0.8048	0.679	0.679	2kb7	Hybrid solution and solid-state NMR structure of monomeric phospholamban in lipid bilayers	fold_generic_weak
+ydfV	40.2	0.5218	0.6852	1.0	0.731	2k9u	Solution NMR structure of the Filamin-migfilin complex	low_confidence_model
+yffS	68.3	0.5258	0.8807	0.327	1.0	7t8i	Crystal structure of the ImmR transcriptional regulator DNA-binding domain of Bacillus subtilis	low_confidence_model
+yafU	73.9	0.5268	0.687	0.661	1.0	6c0f	Yeast nucleolar pre-60S ribosomal subunit (state 2)	fold_generic_weak
+yigG	88.6	0.527	0.8676	0.889	0.789	6tmk	Cryo-EM structure of Toxoplasma gondii mitochondrial ATP synthase dimer, composite model	fold_generic_weak
+yffL	55.3	0.5284	0.8793	0.31	1.0	1j75	Crystal Structure of the DNA-Binding Domain Zalpha of DLM-1 Bound to Z-DNA	low_confidence_model
+insO1	83.1	0.5337	0.8458	0.404	0.938	2p5l	Crystal structure of a dimer of N-terminal domains of AhrC in complex with an 18bp DNA operator site	fold_generic_weak
+yrhD	67.1	0.5756	0.8459	0.647	0.903	7b2b	Solution structure of a non-covalent extended docking domain complex of the Pax NRPS: PaxA T1-CDD/PaxB NDD	low_confidence_model
+yffM	78.2	0.5762	0.9007	0.728	0.618	2c5j	N-terminal domain of tlg1, domain-swapped dimer	fold_generic_weak
+yibG	85.8	0.5772	0.8613	0.634	0.722	1klx	Helicobacter pylori cysteine rich protein B (hcpB)	fold_generic_weak
+yrhA	87.7	0.583	0.7448	1.0	0.77	2prv	Crystal structure of an uncharacterized protein (yobk, bsu18990) from bacillus subtilis at 1.30 A resolution	circular_target_also_unknown
+ydfC	93.2	0.628	0.9543	0.681	0.662	8uz6	The structure of the native cardiac thin filament troponin core in Ca2+-free tilted state from the lower strand	fold_generic_weak
+ymfJ	75.1	0.6396	0.9392	0.451	0.958	1ec5	CRYSTAL STRUCTURE OF FOUR-HELIX BUNDLE MODEL	artifact_designed_target
+ymfR	74.1	0.6413	0.8579	0.817	0.769	8d08	Hallucinated C4 protein assembly HALC4_135	artifact_designed_target
+yibT	83.0	0.6481	0.8068	0.87	0.8	2ido	Structure of the E. coli Pol III epsilon-Hot proofreading complex	fold_generic_weak
+b0309	63.9	0.6537	0.8201	0.9	0.915	6gp7	Cell division regulator, B. subtilis GpsB, in complex with peptide fragment of Penicillin Binding Protein PBP1A	low_confidence_model
+yhfY	95.1	0.6774	0.7717	0.983	0.982	3nuf	Crystal structure of a PRD-containing transcription regulator (LSEI_2718) from Lactobacillus casei ATCC 334 at 1.38 A resolution	fold_generic_weak
+yjeN	93.9	0.6812	0.8575	0.817	0.986	8caf	N8C_Fab3b in complex with NEDD8-CUL1(WHB)	fold_generic_weak
+croE	96.2	0.7858	0.89	1.0	0.96	8co2	YdaS N-terminal domain from prophage CP-933P in E. coli O157:H7	fold_generic_weak
