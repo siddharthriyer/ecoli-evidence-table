@@ -135,14 +135,54 @@ That leaves **54 substantial dark proteins** (>=50 aa) — `data/dark_set_v2.tsv
 neighbours in the genome, with consecutive locus tags — candidate operon co-membership
 and the cheapest source of testable hypotheses. See `data/operon_context_hypotheses.tsv`.
 
+## The F plasmid
+
+The F episome is not part of the reference proteome — MG1655 was cured of F — so none of
+its genes appear anywhere in the 4,403. They are built as a separate set and counted apart.
+This is where `yuaF`, `yubD`, `traA` and the rest of the `yua*`/`yub*` namespace live; the
+chromosomal y-gene prefixes run `ya`–`yt` plus `yz` and never reach `yu`.
+
+105 proteins, from the 105 CDS features of **AP001918** (the complete F sequence), joined to
+UniProt by EMBL protein ID. Two UniProt entries — `finO` and `repA1` — have no CDS called on
+this record: `finO` is interrupted by IS3 and `repA1` by the gamma-delta (Tn*1000*) insertion,
+so NCBI annotates only the gene span. Both are kept, with the span and the reason recorded.
+`finO` runs across the origin.
+
+| level | what it means | n | % | median aa |
+|---|---|---:|---:|---:|
+| 1A | Function + process, direct experiment | 1 | 1.0% | 72 |
+| 1B | Molecular function, direct experiment | 2 | 1.9% | 1756 |
+| 1C | Process only, direct experiment | 2 | 1.9% | 717 |
+| 1D | High-throughput evidence only | 0 | 0.0% | — |
+| 2A | Homology-inferred function | 46 | 43.8% | 227 |
+| 2B | Domain/family hit only | 34 | 32.4% | 145 |
+| 3A | No domain, no family | 1 | 1.0% | 362 |
+| 3B | Nothing at all | 19 | 18.1% | 104 |
+| | **experimental evidence** | **5** | **4.8%** | |
+| | **no experimental evidence** | **100** | **95.2%** | |
+
+**Do not read that 95.2% as biology.** The chromosomal ladder takes its experimental GO codes
+from the EcoCyc GAF, and EcoCyc curates MG1655, which carries no F. The plasmid is therefore
+scored from UniProt-GOA — the same evidence codes and the same two aspects, but a different
+curator with far less *E. coli* depth. `traA`, the F pilin, has been studied since the 1970s
+and still lands in 2A, because UniProt-GOA holds no experimental GO term for it. The number
+measures curation depth, not understanding. The five proteins that do clear the bar are
+`ccdA`, `ccdB`, `traB`, `traD` and `traI`.
+
+Built by `python3 -I scripts/build_fplasmid.py`, which also writes the sequences and the
+locus map used by the table's neighbourhood view.
+
 ## Interactive table
 
 Every per-gene result from this project is merged into one browsable table:
 
 **<https://siddharthriyer.github.io/ecoli-evidence-table/>**
 
-All 4,403 genes, searchable and filterable by evidence tier, by what is actually known,
-and by whether a structural search was run. Each gene opens a panel with its domains, GO
+All 4,403 chromosomal genes, searchable and filterable by evidence tier, by what is actually
+known, and by whether a structural search was run. A replicon switch beside the search box
+brings in the 105 F plasmid proteins, on their own or alongside the chromosome; the default
+view is the chromosome, so every count on the page matches the analysis above unless you
+change it. Each gene opens a panel with its domains, GO
 evidence codes, family assignment, Foldseek/AFDB50 results, and:
 
 - **genome location** — start, end, strand and span on NC_000913.3
@@ -158,7 +198,7 @@ evidence codes, family assignment, Foldseek/AFDB50 results, and:
 A "What the tiers mean" panel above the table defines all eight evidence levels, with counts
 taken from the loaded data.
 
-Coordinates cover 4,385 of the 4,403; the other 18 (IS-element copies and a few genes
+Coordinates cover 4,385 of the 4,403 chromosomal genes and all 105 on the plasmid; the other 18 (IS-element copies and a few genes
 whose UniProt locus name has no current RefSeq equivalent) show "no current RefSeq locus"
 rather than a guess. Sequences load on the first gene opened, not at page load.
 Built from `docs/index.html` + `docs/genes.json` and served by GitHub Pages from
@@ -178,6 +218,10 @@ Built from `docs/index.html` + `docs/genes.json` and served by GitHub Pages from
 - `data/genome_coords.tsv` — start, end, strand and biotype for all 4,651 loci of
   NC_000913.3, from the RefSeq annotation (GCF_000005845.2, ASM584v2), keyed by b-number
 - `data/proteome.fasta` — the 4,403 sequences of UniProt reference proteome UP000000625
+- `data/fplasmid_genes.tsv` — the 105 F plasmid proteins with the same columns plus their
+  AP001918 coordinates, EMBL protein ID, and whether a CDS is called for them
+- `data/fplasmid_coords.tsv` — all 111 F loci, ncRNAs and disrupted genes included
+- `data/fplasmid.fasta` — the 105 F plasmid sequences
 - `scripts/` — `build_list.py` (initial join), `rebuild.py` (stable-ID join, authoritative),
   `charac.py` (physicochemical profile), `neighbors.py` (operon context),
   `retier.py` (nine-database tiering), `foldseek_pipeline.sh` (PDB search),
@@ -185,6 +229,7 @@ Built from `docs/index.html` + `docs/genes.json` and served by GitHub Pages from
   `lit_crosscheck.py` (join against Tantoso et al. literature scores),
   `make_sankey.py` (figures/evidence_sankey.svg),
   `build_coords.py` (RefSeq GFF → genome coordinates),
+  `build_fplasmid.py` (GenBank + UniProt → the F plasmid set, same ladder),
   `build_table_data.py` (merges everything into docs/*.json for the table)
 
 Scripts expect `uniprot_ecoli_k12.tsv`, `ecoli.fasta`, `xref.tsv` and `ecocyc.gaf` in the

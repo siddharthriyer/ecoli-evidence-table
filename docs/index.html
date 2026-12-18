@@ -13,7 +13,7 @@
   --mol:#0e3d7e; --rolA:#1757ac; --rolB:#2370cd; --inf:#338ced; --fam:#6aabf1; --none:#84b9f3;
   --chip:#eef4fd; --warn:#8a5a00;
   --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
-  --grid:88px 94px minmax(180px,1fr) 58px 52px minmax(150px,210px) minmax(120px,170px);
+  --grid:88px 112px minmax(180px,1fr) 58px 52px minmax(150px,210px) minmax(120px,170px);
 }
 @media (prefers-color-scheme:dark){
   :root{
@@ -178,6 +178,10 @@ button:hover,select:hover{background:var(--surf-3)}
   evidence come from Gene Ontology (GO) experimental codes and from domain assignments across nine
   databases (Pfam, InterPro, PANTHER and six others). Clicking on any gene will bring up its sequence,
   links to UniProt, EcoCyc, AlphaFold and NCBI Gene, and a schematic of its neighbourhood in the genome.</p>
+  <p class="lede" style="margin-top:9px">The <b>F plasmid</b> is held separately. Its 105 proteins are
+  not part of the reference proteome — MG1655 is F-minus — so they enter none of the counts above.
+  Switch replicon in the controls to see them, and read the caveat in <i>What the tiers mean</i> before
+  comparing the two.</p>
 
   <details class="tiers">
     <summary>What the tiers mean</summary>
@@ -188,10 +192,15 @@ button:hover,select:hover{background:var(--surf-3)}
   <div class="distlab"><span id="distL">—</span><span id="distR"></span></div>
 
   <div class="controls">
-    <input type="search" id="q" placeholder="Search gene, b-number, accession, protein name, family, Pfam…"
+    <input type="search" id="q" placeholder="Search gene, locus tag, accession, protein name, family, Pfam…"
            aria-label="Search genes" autocomplete="off" spellcheck="false">
+    <select id="rep" aria-label="Replicon">
+      <option value="chr">Chromosome</option>
+      <option value="F">F plasmid</option>
+      <option value="all">Both</option>
+    </select>
     <select id="sort" aria-label="Sort by">
-      <option value="b">Sort: b-number</option>
+      <option value="b">Sort: locus tag</option>
       <option value="g">Sort: gene name</option>
       <option value="lv">Sort: evidence tier</option>
       <option value="len">Sort: length</option>
@@ -214,6 +223,7 @@ button:hover,select:hover{background:var(--surf-3)}
   <div class="foot">
     <span id="status">Loading…</span>
     <span>Sources: UniProt reference proteome UP000000625 · EcoCyc GO annotations ·
+      F plasmid AP001918 with UniProt-GOA codes ·
       InterPro/Pfam/SUPFAM/Gene3D/PROSITE/PANTHER/CDD/SMART/NCBIfam · AlphaFold DB · Foldseek (PDB, AFDB50)</span>
   </div>
 </div>
@@ -270,7 +280,7 @@ const TIERS = [
 
 const COLS = [
   {k:"g",   t:"Gene",     cls:"g"},
-  {k:"b",   t:"b-number", cls:"b hide-s"},
+  {k:"b",   t:"Locus tag", cls:"b hide-s"},
   {k:"n",   t:"Protein",  cls:""},
   {k:"len", t:"aa",       cls:"num"},
   {k:"lv",  t:"Tier",     cls:"lv"},
@@ -280,25 +290,34 @@ const COLS = [
 const ROWH = 38;
 
 let DATA = [], view = [], sel = null;
-const state = {q:"", verdicts:new Set(), tiers:new Set(), flags:new Set(), sort:"b", dir:1};
+const state = {q:"", verdicts:new Set(), tiers:new Set(), flags:new Set(),
+               sort:"b", dir:1, rep:"chr"};
+
+// The chromosome and the F plasmid are scored on the same ladder but from
+// different GO sources, so they are counted apart. pool() is what every count
+// on the page is taken over.
+const REPNAME = {chr:"chromosomal", F:"F plasmid", all:""};
+const isF = r => r.rep === "F";
+const pool = () => state.rep === "all" ? DATA : DATA.filter(r => isF(r) === (state.rep === "F"));
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt = n => n.toLocaleString("en-US");
 
 /* ---------- load ---------- */
-let LOCI = [], LOCI_AT = {}, SEQS = null, seqPending = null;
+let LOCI = {chr: [], F: []}, LOCI_AT = {chr: {}, F: {}}, SEQS = null, seqPending = null;
 
 // bumped whenever the data files change, so a returning visitor is not served a
 // stale genes.json out of the browser cache
-const DATA_VERSION = "2026-12-17a";
+const DATA_VERSION = "2026-12-18a";
 const grab = u => fetch(u + "?v=" + DATA_VERSION)
   .then(r => { if (!r.ok) throw new Error(u + ": " + r.status); return r.json(); });
 
 Promise.all([grab("genes.json"), grab("loci.json")])
   .then(([d, l]) => {
     DATA = d; LOCI = l;
-    LOCI.forEach((x, i) => LOCI_AT[x[0]] = i);
+    for (const k of ["chr", "F"])
+      LOCI[k].forEach((x, i) => { if (x[0]) LOCI_AT[k][x[0]] = i; });
     boot();
   })
   .catch(e => { $("status").textContent = "Could not load the data (" + e.message + ")."; });
@@ -311,10 +330,17 @@ function loadSeqs(){
 }
 
 function boot(){
-  DATA.forEach(r => { r._s = [r.g, r.b, r.acc, r.n, r.fam, r.pf].join(" ").toLowerCase(); });
+  DATA.forEach(r => {
+    r._k = isF(r) ? r.acc : r.b;                // its key in the locus map
+    r._s = [r.g, r.b, r.acc, r.n, r.fam, r.pf, isF(r) ? "f plasmid episome" : "chromosome"]
+      .join(" ").toLowerCase();
+  });
   buildHead(); buildChips(); buildTiers();
   $("q").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); apply(); });
   $("sort").addEventListener("change", e => { state.sort = e.target.value; apply(); });
+  $("rep").addEventListener("change", e => {
+    state.rep = e.target.value; closeDrawer(); $("scroller").scrollTop = 0; apply();
+  });
   $("dir").addEventListener("click", () => {
     state.dir *= -1; $("dir").textContent = state.dir > 0 ? "↑" : "↓"; apply();
   });
@@ -342,14 +368,24 @@ function buildHead(){
 }
 
 function buildTiers(){
-  const n = lv => DATA.filter(r => r.lv === lv).length;
-  $("tierbody").innerHTML = TIERS.map(([head, rows]) =>
+  const P = pool();
+  const n = lv => P.filter(r => r.lv === lv).length;
+  $("tierbody").innerHTML = (state.rep === "chr" ? "" : F_CAVEAT) + TIERS.map(([head, rows]) =>
     `<p class="tgrp">${esc(head)}</p>` + rows.map(([lv, name, gloss]) =>
       `<div class="trow"><code>${lv}</code>
         <span><b>${esc(name)}</b> \u2014 ${esc(gloss)}</span>
         <span class="n">${fmt(n(lv))}</span></div>`).join("")
   ).join("");
 }
+
+const F_CAVEAT = `<p class="tgrp">A caveat on the F plasmid</p>
+  <p style="color:var(--sub);margin:0 0 12px">Chromosomal genes are scored from the EcoCyc GAF.
+  EcoCyc curates MG1655, which carries no F, so the plasmid's 105 proteins are scored from
+  UniProt-GOA instead — same evidence codes, same aspects, a different curator with far less
+  <i>E. coli</i> coverage. The effect is visible: <code>traA</code>, the F pilin, has been studied
+  for decades and still lands in 2A because UniProt-GOA holds no experimental GO term for it. Read
+  the plasmid's low experimental fraction as a statement about curation depth, not about how well
+  these proteins are understood.</p>`;
 
 function buildChips(){
   const c = $("chips");
@@ -367,19 +403,33 @@ function buildChips(){
     c.appendChild(b);
     return b;
   };
+  const P = pool();
+  CHIPS.length = 0;
   VERDICTS.forEach(([v, col]) =>
-    mk(SHORT[v], col, "verdicts", v, DATA.filter(r => r.v === v).length));
+    CHIPS.push([mk(SHORT[v], col, "verdicts", v, P.filter(r => r.v === v).length),
+                r => r.v === v]));
   const sep = document.createElement("span");
   sep.style.cssText = "width:1px;background:var(--line);align-self:stretch;margin:0 3px";
   c.appendChild(sep);
   Object.entries(FLAGS).forEach(([k, [label, fn]]) =>
-    mk(label, null, "flags", k, DATA.filter(fn).length));
+    CHIPS.push([mk(label, null, "flags", k, P.filter(fn).length), fn]));
+}
+
+// counts on the chips follow the replicon, so they always match what is listed
+const CHIPS = [];
+function refreshChips(){
+  const P = pool();
+  for (const [el, fn] of CHIPS){
+    const ct = el.querySelector(".ct");
+    if (ct) ct.textContent = fmt(P.filter(fn).length);
+  }
 }
 
 /* ---------- filter / sort ---------- */
 function apply(){
   const {q, verdicts, flags} = state;
-  view = DATA.filter(r => {
+  const P = pool();
+  view = P.filter(r => {
     if (q && !r._s.includes(q)) return false;
     if (verdicts.size && !verdicts.has(r.v)) return false;
     for (const f of flags) if (!FLAGS[f][1](r)) return false;
@@ -392,8 +442,10 @@ function apply(){
     x = String(x) || "\uffff"; y = String(y) || "\uffff";   // blanks sort last
     return x.localeCompare(y, "en") * d;
   });
-  drawDist(); paint();
-  $("status").textContent = `${fmt(view.length)} of ${fmt(DATA.length)} genes shown`;
+  drawDist(); paint(); refreshChips(); buildTiers();
+  const what = REPNAME[state.rep];
+  $("status").textContent =
+    `${fmt(view.length)} of ${fmt(P.length)}${what ? " " + what : ""} genes shown`;
 }
 
 function drawDist(){
@@ -425,7 +477,7 @@ function paint(){
       .filter(([k, [, fn]]) => fn(r) && k !== "op" && k !== "af")
       .map(([, [label]]) => `<span class="tag">${label}</span>`).join("");
     html += `<div class="row" role="button" tabindex="-1" data-i="${i}"
-      aria-selected="${sel === r.b}" style="top:${i*ROWH}px">
+      aria-selected="${sel === r.acc}" style="top:${i*ROWH}px">
       <span class="g">${esc(r.g)}</span>
       <span class="b hide-s">${esc(r.b || "—")}</span>
       <span title="${esc(r.n)}">${esc(r.n)}</span>
@@ -444,18 +496,23 @@ function paint(){
 const KINDCOL = {tRNA:"var(--faint)", rRNA:"var(--faint)", ncRNA:"var(--faint)",
                  pseudo:"var(--faint)", other:"var(--faint)"};
 
+const F_LEN = 99159;                              // AP001918, circular
+
 function neighbourhood(r){
-  const i = LOCI_AT[r.b];
+  const K = isF(r) ? "F" : "chr";
+  const arr = LOCI[K], i = LOCI_AT[K][r._k];
   if (i == null) return "";
   const W = 400, H = 118, PAD = 10, AX = 62;
-  const from = Math.max(0, i - 4), to = Math.min(LOCI.length, i + 5);
-  const win = LOCI.slice(from, to);
-  const lo = win[0][2], hi = win[win.length - 1][3], span = hi - lo || 1;
+  const from = Math.max(0, i - 4), to = Math.min(arr.length, i + 5);
+  const win = arr.slice(from, to);
+  const lo = win[0][2], hi = Math.max(...win.map(x => x[3])), span = hi - lo || 1;
   const X = bp => PAD + (bp - lo) / span * (W - 2 * PAD);
-  const byB = Object.fromEntries(DATA.map(g => [g.b, g]));
+  const byKey = Object.fromEntries(DATA.filter(g => isF(g) === (K === "F"))
+                                       .map(g => [g._k, g]));
+  const at = bp => (K === "F" ? ((bp - 1) % F_LEN) + 1 : bp).toLocaleString();
 
   let out = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img"
-    aria-label="Genes flanking ${esc(r.g)} on the chromosome">
+    aria-label="Genes flanking ${esc(r.g)} on the ${K === "F" ? "F plasmid" : "chromosome"}">
     <line x1="${PAD}" y1="${AX}" x2="${W-PAD}" y2="${AX}" stroke="var(--line)"/>`;
 
   const lastRight = {up: -99, down: -99};        // keeps labels from colliding
@@ -464,8 +521,8 @@ function neighbourhood(r){
     const fwd = strand === "+";
     const y = fwd ? AX - 20 : AX + 6;          // forward above the axis, reverse below
     const head = Math.min(7, w * 0.4);
-    const self = b === r.b;
-    const gene = byB[b];
+    const self = b === r._k;
+    const gene = byKey[b];
     const fill = gene ? VCOLOR[gene.v] : (KINDCOL[kind] || "var(--faint)");
     const path = fwd
       ? `M${x1},${y} L${x1+w-head},${y} L${x1+w},${y+7} L${x1+w-head},${y+14} L${x1},${y+14} Z`
@@ -473,8 +530,8 @@ function neighbourhood(r){
     const label = name || b;
     out += `<path d="${path}" fill="${fill}" fill-opacity="${self ? 1 : 0.5}"
       stroke="${self ? "var(--ink)" : "none"}" stroke-width="1.5"
-      ${gene ? `data-b="${esc(b)}" style="cursor:pointer"` : ""}>
-      <title>${esc(label)} · ${esc(b)} · ${st.toLocaleString()}\u2013${en.toLocaleString()} (${strand})${gene ? "" : " · " + kind}</title></path>`;
+      ${gene ? `data-k="${esc(b)}" style="cursor:pointer"` : ""}>
+      <title>${esc(label)}${gene && gene.b ? " \u00b7 " + esc(gene.b) : ""} \u00b7 ${at(st)}\u2013${at(en)} (${strand})${gene ? "" : " \u00b7 " + kind}</title></path>`;
     const half = label.length * 2.9, mid = x1 + w / 2, row = fwd ? "up" : "down";
     if (self || (w > 16 && mid - half > lastRight[row] + 3)){
       lastRight[row] = Math.max(lastRight[row], mid + half);
@@ -484,8 +541,8 @@ function neighbourhood(r){
         font-family="ui-monospace,SFMono-Regular,Menlo,monospace">${esc(label)}</text>`;
     }
   }
-  out += `<text x="${PAD}" y="${H-3}" font-size="10" fill="var(--faint)">${lo.toLocaleString()}</text>
-    <text x="${W-PAD}" y="${H-3}" font-size="10" fill="var(--faint)" text-anchor="end">${hi.toLocaleString()}</text>
+  out += `<text x="${PAD}" y="${H-3}" font-size="10" fill="var(--faint)">${at(lo)}</text>
+    <text x="${W-PAD}" y="${H-3}" font-size="10" fill="var(--faint)" text-anchor="end">${at(hi)}</text>
     <text x="${W/2}" y="${H-3}" font-size="10" fill="var(--faint)" text-anchor="middle">${(span/1000).toFixed(1)} kb</text>
     </svg>`;
   return out;
@@ -564,17 +621,24 @@ function showStructure(r){
 
 /* ---------- detail ---------- */
 function openDrawer(r){
-  sel = r.b;
+  sel = r.acc;
   const row = o => o ? `<dt>${o[0]}</dt><dd>${o[1]}</dd>` : "";
   let h = `<h2>${esc(r.g)}</h2><div class="pname">${esc(r.n || "—")}</div>`;
 
   h += `<dl class="kv">
-    ${row(["Locus tag", esc(r.b)])}
+    ${row(["Replicon", isF(r)
+        ? `F plasmid <span style="color:var(--faint)">\u00b7 AP001918, not in the reference proteome</span>`
+        : `chromosome <span style="color:var(--faint)">\u00b7 U00096.3</span>`])}
+    ${r.b ? row(["Locus tag", esc(r.b)]) : ""}
     ${row(["UniProt", esc(r.acc)])}
     ${row(["Length", r.len + " aa"])}
-    ${r.loc ? row(["Genome", `${r.loc[0].toLocaleString()}\u2013${r.loc[1].toLocaleString()} (${r.loc[2]})
-        <span style="color:var(--faint)">\u00b7 ${(r.loc[1]-r.loc[0]+1).toLocaleString()} bp</span>`])
-            : row(["Genome", `<span style="color:var(--faint)">no current RefSeq locus</span>`])}
+    ${r.loc ? row(["Position", `${r.loc[0].toLocaleString()}\u2013${r.loc[1].toLocaleString()} (${r.loc[2]})
+        <span style="color:var(--faint)">\u00b7 ${r.wrap ? "runs across the origin"
+          : (r.loc[1]-r.loc[0]+1).toLocaleString() + " bp"}</span>`])
+            : row(["Position", `<span style="color:var(--faint)">no current RefSeq locus</span>`])}
+    ${r.cut ? row(["Note", `<span style="color:var(--sub)">No CDS is called here on AP001918
+        \u2014 the reading frame is interrupted by ${esc(r.cut)}. The protein entry describes the
+        intact gene.</span>`]) : ""}
     ${row(["Evidence", `${esc(r.lv)} — ${esc(r.lvl)}`])}
     ${row(["Verdict", `<span class="sw" style="background:${VCOLOR[r.v]};display:inline-block;margin-right:6px"></span>${esc(r.v)}`])}
     ${row(["Protein level", esc(r.pe || "—")])}
@@ -622,19 +686,27 @@ function openDrawer(r){
   h += `<div class="sect"><h3>Protein sequence</h3>
     <div id="seqwrap"><p style="color:var(--faint)">Loading…</p></div></div>`;
 
-  h += `<div class="sect"><h3>Look it up</h3><div class="links">
-    <a href="https://www.uniprot.org/uniprotkb/${encodeURIComponent(r.acc)}" target="_blank" rel="noopener">UniProt</a>
-    <a href="https://ecocyc.org/gene?orgid=ECOLI&id=${encodeURIComponent(r.b)}" target="_blank" rel="noopener">EcoCyc</a>
-    <a href="https://alphafold.ebi.ac.uk/entry/${encodeURIComponent(r.acc)}" target="_blank" rel="noopener">AlphaFold</a>
-    <a href="https://www.ncbi.nlm.nih.gov/gene/?term=${encodeURIComponent(r.b + " AND Escherichia coli K-12")}" target="_blank" rel="noopener">NCBI Gene</a>
-  </div></div>`;
+  // EcoCyc and Entrez Gene cover the chromosome; the plasmid is reached through
+  // its GenBank record instead
+  const look = [[`https://www.uniprot.org/uniprotkb/${encodeURIComponent(r.acc)}`, "UniProt"],
+                [`https://alphafold.ebi.ac.uk/entry/${encodeURIComponent(r.acc)}`, "AlphaFold"]];
+  if (isF(r)){
+    if (r.pid) look.push([`https://www.ncbi.nlm.nih.gov/protein/${encodeURIComponent(r.pid)}`, "NCBI Protein"]);
+    look.push(["https://www.ncbi.nlm.nih.gov/nuccore/AP001918.1", "F plasmid (AP001918)"]);
+  } else {
+    look.splice(1, 0, [`https://ecocyc.org/gene?orgid=ECOLI&id=${encodeURIComponent(r.b)}`, "EcoCyc"]);
+    look.push([`https://www.ncbi.nlm.nih.gov/gene/?term=${encodeURIComponent(r.b + " AND Escherichia coli K-12")}`, "NCBI Gene"]);
+  }
+  h += `<div class="sect"><h3>Look it up</h3><div class="links">`
+     + look.map(([u, t]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")
+     + `</div></div>`;
 
   $("dbody").innerHTML = h;
   $("drawer").classList.add("open");
   $("drawer").setAttribute("aria-hidden", "false");
-  $("dbody").querySelectorAll("path[data-b]").forEach(el => {
-    const g = DATA.find(x => x.b === el.dataset.b);
-    if (g && g.b !== r.b) el.addEventListener("click", () => openDrawer(g));
+  $("dbody").querySelectorAll("path[data-k]").forEach(el => {
+    const g = DATA.find(x => x._k === el.dataset.k && isF(x) === isF(r));
+    if (g && g !== r) el.addEventListener("click", () => openDrawer(g));
   });
   showStructure(r);
   loadSeqs().then(S => {
@@ -666,10 +738,11 @@ function closeDrawer(){
 
 /* ---------- utilities ---------- */
 function copyTSV(){
-  const head = ["b_number","gene","uniprot","protein","length","tier","tier_label",
+  const head = ["replicon","b_number","gene","uniprot","protein","length","tier","tier_label",
                 "verdict","protein_level","go_exp_codes","n_go","catalytic","transmembrane",
                 "pfam","n_domain_db","family"].join("\t");
-  const body = view.map(r => [r.b, r.g, r.acc, r.n, r.len, r.lv, r.lvl, r.v, r.pe,
+  const body = view.map(r => [isF(r) ? "F_plasmid" : "chromosome",
+    r.b, r.g, r.acc, r.n, r.len, r.lv, r.lvl, r.v, r.pe,
     r.ec, r.ngo, r.cat, r.tm, r.pf, r.db.length, r.fam]
     .map(x => String(x ?? "").replace(/[\t\n\r]/g, " ")).join("\t")).join("\n");
   navigator.clipboard.writeText(head + "\n" + body)
@@ -685,8 +758,8 @@ function toast(msg){
 
 function reset(){
   state.q = ""; state.verdicts.clear(); state.flags.clear();
-  state.sort = "b"; state.dir = 1;
-  $("q").value = ""; $("sort").value = "b"; $("dir").textContent = "↑";
+  state.sort = "b"; state.dir = 1; state.rep = "chr";
+  $("q").value = ""; $("sort").value = "b"; $("rep").value = "chr"; $("dir").textContent = "↑";
   $("chips").querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", "false"));
   $("scroller").scrollTop = 0;
   closeDrawer(); apply();
