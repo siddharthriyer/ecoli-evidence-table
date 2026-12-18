@@ -218,6 +218,52 @@ Reproduce the whole thing from the public records:
 deletion, restores it). `scripts/sw_align.py` is the dependency-free
 Smith-Waterman used for the protein alignments.
 
+### Scanning for more of them
+
+If yabP/yabQ is one gene written as two, how many others are? `split_orf_pairs.py`
+narrows the proteome to pairs with yabP/yabQ's arrangement — adjacent, same strand,
+close enough to be one gene, and in different reading frames:
+
+| | n |
+|---|---:|
+| adjacent same-strand pairs, gap −30 to +40 nt, different frame | 1,169 |
+| of those, no experimental evidence on either side | 179 |
+| shortlisted for testing | 67 |
+
+The arrangement decides nothing on its own. A 4 bp `ATGA` overlap is normal between
+genuinely separate genes in an operon, and most of the 1,169 are exactly that.
+`split_orf_scan.py` runs the test that settled yabQ: find a full-length relative,
+then ask whether both pieces map to non-overlapping parts of it in the right order.
+
+**One of the 67 passes, and it is yabP/yabQ.** The other 66 split two ways: 34 have a
+relative of the right length but the pieces do not tile it (they overlap the same
+region, or sit in the wrong order), and 32 have no relative long enough to be the
+unsplit gene. The second group is a real negative, not a gap in coverage — every one
+of those clusters was checked and holds tens to thousands of members, with the longest
+still shorter than the two fragments combined. Operon neighbours like `fliQ`/`fliR`,
+`ddpB`/`ddpA`, `ynfG`/`ynfH` and `flgC`/`flgD` are rejected exactly as they should be.
+
+Three things the control caught, worth stating because each produced a clean-looking
+run of nothing:
+
+- the first version scored yabQ against *E. coli's own yabP* — UniRef lists members by
+  UniProt ID (`YABP_ECOLI`) and the exclusion was by accession (`P39220`)
+- UniRef's member listing carries sequences for UniProtKB members only, which in yabP's
+  cluster is 1 of 105; every UniParc relative silently disappeared
+- rate-limited requests were cached as empty results, which is indistinguishable from
+  a real negative
+- a cluster is served 500 members at a time and only the first page was read, so in
+  the ten largest clusters the longest relative — the one the test needs — could be
+  missed entirely
+
+yabP/yabQ is first in the shortlist for that reason: it has to pass before the rest of
+the run means anything.
+
+Two limits on the result. The scan tested 67 of the 179 candidate pairs, ranked, not
+all of them. And the test needs an intact relative to exist — a gene split in every
+sequenced relative is invisible to it. yabQ was findable precisely because espY1 is
+intact in other strains.
+
 ## Interactive table
 
 Every per-gene result from this project is merged into one browsable table:
@@ -268,6 +314,8 @@ Built from `docs/index.html` + `docs/genes.json` and served by GitHub Pages from
   AP001918 coordinates, EMBL protein ID, and whether a CDS is called for them
 - `data/fplasmid_coords.tsv` — all 111 F loci, ncRNAs and disrupted genes included
 - `data/fplasmid.fasta` — the 105 F plasmid sequences
+- `data/split_orf_pairs.json` — the shortlisted adjacent pairs, with the ranking numbers
+- `data/split_orf_candidates.tsv` — the scan result, one row per pair tested
 - `scripts/` — `build_list.py` (initial join), `rebuild.py` (stable-ID join, authoritative),
   `charac.py` (physicochemical profile), `neighbors.py` (operon context),
   `retier.py` (nine-database tiering), `foldseek_pipeline.sh` (PDB search),
@@ -277,6 +325,7 @@ Built from `docs/index.html` + `docs/genes.json` and served by GitHub Pages from
   `build_coords.py` (RefSeq GFF → genome coordinates),
   `build_fplasmid.py` (GenBank + UniProt → the F plasmid set, same ladder),
   `yabq_frameshift.py` + `sw_align.py` (the yabP/yabQ frameshift, reproducible),
+  `split_orf_pairs.py` + `split_orf_scan.py` (the search for other split genes),
   `build_table_data.py` (merges everything into docs/*.json for the table)
 
 Scripts expect `uniprot_ecoli_k12.tsv`, `ecoli.fasta`, `xref.tsv` and `ecocyc.gaf` in the

@@ -24,6 +24,10 @@ MIN_ID = 0.35        # identity over the aligned stretch
 MIN_COV = 0.55       # fraction of the fragment that aligns
 MAX_T = 1400         # skip targets longer than this, to bound the run
 PAUSE = 0.4          # UniProt rate-limits; this run is not in a hurry
+MAX_PAGES = 12       # 6,000 cluster members is enough to find the longest
+
+
+LINK = [""]                                          # the last response's Link header
 
 
 def get(url):
@@ -32,6 +36,7 @@ def get(url):
         try:
             time.sleep(PAUSE)
             with urllib.request.urlopen(url, timeout=90) as fh:
+                LINK[0] = fh.headers.get("Link", "")
                 return json.load(fh)
         except urllib.error.HTTPError as e:
             if e.code == 429:
@@ -62,14 +67,21 @@ def cluster_members(acc):
                 if r["id"].startswith("UniRef50_")), None)
     if not cid:
         return []                                        # do not cache a failure
-    d = get(f"https://rest.uniprot.org/uniref/{cid}/members?size=500")
-    if d is None:
-        return []
-    out = [dict(id=m["memberId"], n=int(m["sequenceLength"]),
-                name=m.get("proteinName", ""),
-                accs=set(m.get("accessions") or []),
-                seq=(m.get("sequence") or {}).get("value", ""))
-           for m in d.get("results", [])]
+    # a big cluster is served 500 at a time; the longest relative - the one
+    # that matters here - can sit on any page, so follow them all
+    url, out, pages = f"https://rest.uniprot.org/uniref/{cid}/members?size=500", [], 0
+    while url and pages < MAX_PAGES:
+        d = get(url)
+        if d is None:
+            return [] if not out else out
+        out += [dict(id=m["memberId"], n=int(m["sequenceLength"]),
+                     name=m.get("proteinName", ""),
+                     accs=set(m.get("accessions") or []),
+                     seq=(m.get("sequence") or {}).get("value", ""))
+                for m in d.get("results", [])]
+        pages += 1
+        url = next((x.split(";")[0].strip(" <>") for x in LINK[0].split(",")
+                    if 'rel="next"' in x), "")
     CACHE[acc] = out
     return out
 
