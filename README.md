@@ -172,6 +172,52 @@ measures curation depth, not understanding. The five proteins that do clear the 
 Built by `python3 -I scripts/build_fplasmid.py`, which also writes the sequences and the
 locus map used by the table's neighbourhood view.
 
+## Working up one gene from the bottom of the ladder: yabQ
+
+Level 3A holds eight genes — no domain in any of the nine databases, no family,
+nothing but a free-text note. `yabQ` (b0057, P39221, 52 aa) was picked from the four
+whose note is a placeholder rather than a stated role. What it turned out to be:
+
+**yabQ is the back half of a gene. The front half is yabP, the gene next to it.**
+
+- `yabP` (b0056, 216 aa) and `yabQ` (b0057, 52 aa) are adjacent, same strand, and
+  overlap by 4 nt: yabQ's GTG start sits inside yabP's TGA stop (`GTGA`).
+- `yabP` residues 1–193 align at **100% identity** to residues 1–193 of a 261-aa
+  *E. coli* protein; `yabQ` aligns at **98%** to that same protein's residues 222–261.
+  Its last 23 residues (194–216) match nothing — they are an out-of-frame tail.
+- Gene order either side is identical in both: `pdxA surA lptD djlA | here | rluA
+  rapA polB araD araA`. In strains where this locus is one gene it is annotated
+  **espY1**, a type III secretion effector, or "pentapeptide repeat-containing protein".
+- Aligning the MG1655 locus (58,474–59,279) against an intact one gives 94.4%
+  nucleotide identity and a **single-base deletion at chromosome position 59,053**,
+  at the end of codon 193.
+- Put that one base back and the locus reads as a continuous 268-aa ORF with no
+  internal stop, ending in yabQ's exact 52 residues.
+
+So yabP and yabQ are one frameshifted gene. The frameshift falls just before a
+15-nt tandem repeat array — a pentapeptide repeat, **Pfam PF00805** in intact
+relatives such as Q8XA11 (*E. coli* O157:H7, EspY). That array is why neither
+fragment has a domain: the split leaves too little of the repeat in either piece
+for any of the nine databases to call it.
+
+This is not a K-12 curiosity. The identical 52-aa yabQ is annotated in **33,862
+distinct assemblies**; the split form is the common one in *E. coli*, and intact
+~260-aa versions sit in a minority of strains. K-12 has no functional T3SS, so
+nothing here is under selection to stay intact.
+
+The one experimental statement attached to yabQ — UniProt's "identified as a
+multicopy suppressor of the slow growth phenotype of an rsgA (yjeQ) deletion
+mutant", citing Campbell & Brown 2008 (PMID 18223068) — could not be checked.
+PMC serves that article behind a bot challenge and Europe PMC has no full text
+for it; a Europe PMC query confirms only that the string `yabQ` occurs somewhere
+in the indexed text. The abstract names Era and IF2 as the suppressors, not yabQ.
+Treat the claim as uninspected.
+
+Reproduce the whole thing from the public records:
+`python3 -I scripts/yabq_frameshift.py` (fetches both loci, aligns them, finds the
+deletion, restores it). `scripts/sw_align.py` is the dependency-free
+Smith-Waterman used for the protein alignments.
+
 ## Interactive table
 
 Every per-gene result from this project is merged into one browsable table:
@@ -230,6 +276,7 @@ Built from `docs/index.html` + `docs/genes.json` and served by GitHub Pages from
   `make_sankey.py` (figures/evidence_sankey.svg),
   `build_coords.py` (RefSeq GFF → genome coordinates),
   `build_fplasmid.py` (GenBank + UniProt → the F plasmid set, same ladder),
+  `yabq_frameshift.py` + `sw_align.py` (the yabP/yabQ frameshift, reproducible),
   `build_table_data.py` (merges everything into docs/*.json for the table)
 
 Scripts expect `uniprot_ecoli_k12.tsv`, `ecoli.fasta`, `xref.tsv` and `ecocyc.gaf` in the
