@@ -1,0 +1,68 @@
+gA	accA	lenA	lvA	gB	accB	lenB	lvB	gap	frame	U	into_A	split	target	tlen	tname	idA	covA	rngA	idB	covB	rngB	span	note
+ykfB	P77162	155	2B	yafY	P77365	147	2A	22	1	152	97												
+ygdB	P08370	135	2B	ppdB	P08371	187	2A	-4	2	93	67												
+ypjK	P52134	78	2B	yfjS	O52982	147	2A	-1	2	92	100												
+ynfG	P0AAJ1	205	2A	ynfH	P76173	284	2A	1	1	83	40												
+stfP	P45581	209	2B	ymfS	P09154	137	2B	1	1	79	38												
+yghD	Q46832	178	2A	yghE	Q46833	286	2A	1	1	70	39												In many other E.coli strains this gene is part of a type II secretion system, but in MG1655 the locus is missing a number of genes. . | In many other E.coli strains this gene is part of a type II secretion system, but in MG1655 the locus is missing a number of genes. .
+ydjX	P76219	236	2B	ydjY	P76220	225	2B	4	1	60	25												
+agaC	P42910	267	2A	agaD	P42911	263	2A	-11	1	54	19												
+ddpB	P77308	340	2A	ddpA	P76128	516	2A	1	1	47	14												
+ynjC	P76224	511	2A	ynjD	P76909	217	2A	-1	2	47	9												
+mdlA	P77265	590	2B	mdlB	P0AAG5	593	2B	-8	1	46	7												Was originally proposed to be fused with MdlA. .
+yjfM	P39295	212	2B	yjfC	P33222	387	2A	2	2	45	21												
+fliQ	P0AC07	89	2A	fliR	P33135	261	2A	7	1	45	50												
+mgpA	P0AEC0	518	2A	yoaL	P0DPP2	52	2A	-13	2	45	8	False	MGPA_SALT1	519	Cation homeostasis protein MgpA	0.9094412331406551	1.0	1-519	0.3333333333333333	0.34615384615384615	237-254	0.48940269749518306	This gene lies upstream of and overlaps yoaE on the same strand in another reading frame. .
+yfeZ	P76538	149	2B	ypeA	P76539	141	2B	-14	1	37	22												
+yahG	P77221	472	2B	yahH	Q2EEQ3	106	3B	25	1	35	7	False	YAHG_ECOLI	472	Uncharacterized protein YahG	1.0	1.0	1-472	0.38095238095238093	0.18867924528301888	426-446	0.9449152542372882	Could be the product of a pseudogene. Seems to be an unlikely translation of a REP element. .
+hyfI	P77668	252	2A	hyfJ	P77453	137	2A	-8	1	35	13												
+jayE	P75981	263	2B	ymfQ	P75982	194	2B	-10	2	34	12												Could be the product of a pseudogene, it is missing about 90 N-terminal residues compared to orthologs. . Encoded by the e14 prophage. .
+yoaK	C1P602	32	2B	yoaJ	C1P603	24	2B	2	2	34	100												
+ybbA	P0A9T8	228	2B	ybbP	P77504	804	2B	-4	2	33	14	False	YBBP_ECOLI	804	Uncharacterized ABC transporter permease YbbP	0.2727272727272727	0.19298245614035087	241-284	1.0	1.0	1-804	0.7014925373134329	
+yjfK	P39293	219	2B	yjfL	P0AF80	132	2B	17	2	33	15												
+nrfF	P32711	127	2A	nrfG	P32712	198	2A	-4	2	32	24												
+ygcR	Q46908	259	2A	ygcS	Q46909	445	2B	-23	1	31	9												
+pflC	P32675	292	2A	frwD	P32676	113	2A	1	1	30	10												
+yhdY	P45768	367	2A	yhdZ	P45769	252	2A	7	1	30	8												
+ypjD	P64432	263	2B	yfjD	P37908	428	2B	20	2	30	11												
+ydeS	P77789	176	2B	ydeT	P76137	382	2B	13	1	29	16												
+yigF	P27842	126	2B	yigG	P27843	126	2B	13	1	29	23												
+agaV	P42904	157	2A	agaW	P42905	133	2A	10	1	28	18												Could be the product of a pseudogene. .
+ydhI	P64471	78	2B	ydhJ	P76185	285	2B	2	2	28	35	False	YDHJ_ECOLI	285	Uncharacterized protein YdhJ	0.42857142857142855	0.2692307692307692	175-195	1.0	1.0	1-285	0.3894736842105263	
+ninE	Q47270	56	2B	ybcO	P68661	96	2A	-8	1	28	44												Encoded by the cryptic lambdoid prophage DLP12. | Encoded by the cryptic lambdoid prophage DLP12.
+sgcR	P39361	260	2A	sgcE	P39362	210	2A	16	1	28	11												
+ymiA	P0CB62	46	2B	yciX	P58094	55	2B	2	2	27	57												
+gspL	P45763	387	2A	gspM	P36678	153	2A	-4	2	27	7												Part of a cryptic operon that encodes proteins involved in type II secretion machinery in other organisms, but is not expressed in strain K12. | Part of a cryptic operon that encodes proteins involved in type II secretion machinery in other organisms, but is not expressed in strain K12.
+yabP	P39220	216	3B	yabQ	P39221	52	3A	-4	2	25	11	False	YABP_ECOLI	216	Protein YabP	1.0	1.0	1-216	0.34782608695652173	0.4423076923076923	193-215	0.9953703703703703	May be missing up to 80 C-terminal residues compared to orthologs. .
+yhhZ	P46855	392	2B	yrhA	P46856	138	2B	-4	2	25	6												Could be the product of a pseudogene. .
+ydfA	P0ACW8	51	2B	ydfB	P29009	42	3B	1	1	25	48												
+quuQ	P76161	250	2A	ydfU	P76162	349	2B	13	1	25	10												
+gspI	P45760	125	2A	gspJ	P45761	195	2A	-8	1	24	17												Part of a cryptic operon that encodes proteins involved in type II secretion machinery in other organisms, but is not expressed in strain K12. | Part of a cryptic operon that encodes proteins involved in type II secretion machinery in other organisms, but is not expressed in strain K12.
+yjiG	P0AEH8	153	2B	yjiH	P39379	227	2B	-4	2	23	14												
+ppdB	P08371	187	2A	ppdA	P33554	156	2A	-10	2	23	10												
+yagG	P75683	460	2B	yagH	P77713	536	2B	11	2	23	5												
+yidJ	P31447	497	2B	yidK	P31448	571	2B	-4	2	22	4												
+ydaF	P0ACW0	51	2B	ydaG	P76061	44	2B	10	1	22	42												
+flgC	P0ABX2	134	2B	flgD	P75936	231	2A	11	2	22	16												
+ykgN	Q79E92	112	2B	yagB	P37008	116	2A	22	1	21	25												Could be the product of a pseudogene. . | Encoded by the CP4-6 prophage. An insertion element (ISX') seems to have deleted the end of yagB, fusing it to 13 insX' codons to make a 116 fusion pseudogene that may be expressed. The cognate toxin appears to have been deleted at the same time. .
+agaW	P42905	133	2A	agaA	P42906	167	2B	19	1	20	15												Could be the product of a pseudogene. . | Could be the product of a pseudogene. . In contrast to E.coli strains C and EC3132, K-12 strains cannot grow on N-acetylgalactosamine and D-galactosamine, because they carry a deletion and thus lack active PTS systems specific for these compounds. Therefore, AgaA in K-12 strains is not involved in the degradation of these compounds.
+yddJ	P76122	111	3B	yddK	P76123	318	2B	38	2	18	16												Could be the product of a pseudogene, it is missing about 320 N-terminal residues compared to orthologs. . | Missing about 125 C-terminal residues compared to orthologs. .
+ilvX	C1P619	16	2B	ilvG	P0DP89	327	2A	2	2	15	88	False	ILVG_ECOLI	548	Acetolactate synthase isozyme 2 large subunit	0.5	0.5	419-426	1.0	1.0	1-327	-0.16605839416058393	Could be the product of a pseudogene. A frameshift removes the C-terminus. A full-length restored gene can be seen in (AC P0DP90). E.coli contains genes for 3 AHAS isozymes: ilvBN, ilvGM and ilvIH. In strain K12 only the Val-inhibitable ilvBN and ilvIH are expressed; ilvGM has a frameshift that disturbs the ilvG reading frame. The ilv02096 mutation causes another frameshift which restores the open reading frame, permitting the expression of this isozyme and can be seen in entry (AC P0DP90). Restored IlvG is Val-resistant and is expressed in K12 strains having what used to be referred to as ilv0 mutations. .
+ybfO	P77779	477	2B	ybfC	P28915	189	3B	-4	2	11	2												Could be the product of a pseudogene, is missing up to 900 N-terminal residues compared to orthologs. .
+glvG	P31450	212	2B	glvB	P69789	161	2A	-1	1	8	3	False	PTXC_ECOLI	368	Phosphotransferase IIC component GlvC	0.24615384615384617	0.30660377358490565	231-285	0.4166666666666667	0.14906832298136646	264-285	0.14945652173913043	Could be the product of a pseudogene. Lacks the C-terminal half of the catalytic domain found in other members of this family. This truncated polypeptide does not display phospho-alpha- or phospho-beta-glucosidase activity (PubMed:9209025). . The GlvG polypeptide of 212 residues cross-reacts with antibodies prepared against the full-length 6-phospho-alpha-D-glucosidase (MalH) from Fusobacterium mortiferum. This operon may be cryptic in wild-type K12 strains (Probable). .
+peaD	P77528	78	2B	renD	P75718	61	3B	-4	2	8	6												Could be the product of a pseudogene. It lacks the N-terminal part of the helicase loader protein. . Encoded by the cryptic lambdoid prophage DLP12. | Could be the product of a pseudogene. The original protein is truncated by an IS3C element. . Encoded by the cryptic lambdoid prophage DLP12.
+yaiO	Q47534	257	2B	yaiX	P75697	230	2B	1	1	7	3												Could be the product of a pseudogene. The sequence shown here is interrupted by a IS2A insertion sequence. .
+yhcD	P45420	793	2A	yhcE	P45421	181	3B	-4	2	7	1	False	YHCD_ECOLI	793	Uncharacterized outer membrane usher protein YhcD	1.0	1.0	1-793	0.24719101123595505	0.4143646408839779	674-761	0.9596469104665826	Could be the product of a pseudogene. The original sequence is truncated by an IS5 element which is inserted between position 123 and 124. .
+rhsE	P24211	682	2A	ydcD	P31991	160	2B	-17	1	7	0												Could be the product of a pseudogene. .
+ygeO	Q46795	141	2B	insD4	P0CF56	301	2A	11	2	6	5												Could be the product of a pseudogene. The original protein is truncated by the IS2H element which is inserted right before residue 10. The original N-terminal of this protein is not known. .
+yfcS	P77599	250	2A	yfcU	P77196	881	2A	19	1	6	2												The operon is cryptic under classical laboratory conditions, but is functional when constitutively expressed. . | Could be the product of a pseudogene. This sequence is interrupted by a stop codon. . The operon is cryptic under classical laboratory conditions, but is functional when constitutively expressed. .
+ymdE	Q7DFV4	107	2B	ycdU	P75910	328	2B	-4	2	5	4	False	YCDU_ECOLI	328	Uncharacterized protein YcdU	0.2857142857142857	0.19626168224299065	83-103	1.0	1.0	1-328	0.75	Could be the product of a pseudogene. .
+fbpC	P37009	348	2A	afuB	P75681	120	2A	11	2	5	1												In E.coli, the afu system seems to have been deleted by an insertion sequence. AfuA is totally lost, afuB is partially present and afuC is totally conserved. | Could be the product of a pseudogene. The original protein is truncated by an IS1 element which is inserted right before residue 6. What was the original N-terminal of this protein is not known. Other genes of the operon were presumably also deleted by this IS1 event. .
+ymjC	Q2EER5	60	2B	ymjD	P0CD93	21	3B	5	2	4	7												Missing about 170 C-terminal residues compared to orthologs. . | This seems to be an N-terminal remnant of a longer hydrolase gene that can be found in some other Escherichia and Shigella strains. .
+ylbH	P77759	236	2B	ybbD	P33669	86	2B	-20	1	4	-1												Could be the product of a pseudogene. . | Could be the product of a pseudogene. .
+ykiA	P75704	93	2B	ykiD	P0DPN2	27	3B	-4	2	3	1	False	YKIA_ECOLI	93	Putative uncharacterized protein YkiA	1.0	1.0	1-93	0.4444444444444444	0.3333333333333333	15-23	0.24731182795698925	Could be the product of a pseudogene. .
+ybbC	P33668	122	2B	ylbH	P77759	236	2B	-1	2	1	1												Could be the product of a pseudogene. .
+ymfR	P75979	60	3B	beeE	P75980	157	2B	-1	2	1	1												Encoded by the e14 prophage. .; MISCELLANEOUS: Missing up to 260 C-terminal residues compared to orthologs. .
+ydfW	P76164	49	3A	ydfX	P76165	96	2B	22	1	1	2												Encoded in the Qin prophage region. It is missing about 390 N-terminal residues compared to orthologs. | Encoded in the Qin prophage. .; MISCELLANEOUS: May be missing up to 100 C-terminal residues compared to orthologs. .
+yddK	P76123	318	2B	yddL	P77519	96	2B	23	2	0	0	False	YDDK_ECOLI	318	Leucine-rich repeat domain-containing protein YddK	1.0	1.0	1-318	0.35	0.19791666666666666	51-70	0.22012578616352202	Missing about 125 C-terminal residues compared to orthologs. . | May be missing up to 300 C-terminal residues compared to other porins. .
+insD8	P0CF60	218	2A	intQ	P76168	398	2A	-26	1	0	-4												Could be the product of a pseudogene. IS2E is a partial IS2 sequence which lacks the N-terminal 83 residues of InsD. Locus b1578 is not annotated in the MG1655 genome and b1578/JW1570 is probably not expressed. . | May not be functional, the original sequence is interrupted by an IS2 element. .
