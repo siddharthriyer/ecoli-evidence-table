@@ -12,8 +12,12 @@ shows that putting one base back joins the halves into a continuous ORF.
 Run from the project root:  python3 -I scripts/yabq_frameshift.py
 Writes nothing; prints the evidence.
 """
-import re
+import os
+import sys
 import urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from nt_align import align, translate  # noqa: E402
 
 EFETCH = ("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
           "?db=nuccore&rettype=fasta&retmode=text&id={acc}"
@@ -25,48 +29,10 @@ EFETCH = ("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
 K12 = ("U00096.3", 58474, 59279)
 INTACT = ("NZ_QOFC01000007.1", 24443, 25234)
 
-CODON = {}
-for i, aa in enumerate("KNKNTTTTRSRSIIMIQHQHPPPPRRRRLLLLEDEDAAAAGGGGVVVV*Y*YSSSS*CWCLFLF"):
-    CODON["ACGT"[i // 16] + "ACGT"[i // 4 % 4] + "ACGT"[i % 4]] = aa
-
 
 def fetch(acc, a, b):
     with urllib.request.urlopen(EFETCH.format(acc=acc, a=a, b=b)) as fh:
         return "".join(fh.read().decode().split("\n")[1:])
-
-
-def translate(s):
-    return "".join(CODON.get(s[i:i + 3], "X") for i in range(0, len(s) - 2, 3))
-
-
-def align(a, b, match=5, mis=-4, gap=10, ext=1):
-    """Global (Needleman-Wunsch) alignment with affine gaps."""
-    n, m = len(a), len(b)
-    NEG = -10 ** 7
-    H = [[0] * (m + 1) for _ in range(n + 1)]
-    P = [[0] * (m + 1) for _ in range(n + 1)]
-    E = [[NEG] * (m + 1) for _ in range(n + 1)]
-    F = [[NEG] * (m + 1) for _ in range(n + 1)]
-    for i in range(1, n + 1):
-        P[i][0] = 2
-    for j in range(1, m + 1):
-        P[0][j] = 1
-    for i in range(1, n + 1):
-        for j in range(1, m + 1):
-            E[i][j] = max(E[i][j - 1] - ext, H[i][j - 1] - gap)
-            F[i][j] = max(F[i - 1][j] - ext, H[i - 1][j] - gap)
-            d = H[i - 1][j - 1] + (match if a[i - 1] == b[j - 1] else mis)
-            H[i][j], P[i][j] = max((d, 0), (E[i][j], 1), (F[i][j], 2))
-    i, j, A, B = n, m, [], []
-    while i > 0 or j > 0:
-        p = P[i][j] if i and j else (1 if i == 0 else 2)
-        if p == 0:
-            A.append(a[i - 1]); B.append(b[j - 1]); i -= 1; j -= 1
-        elif p == 1:
-            A.append("-"); B.append(b[j - 1]); j -= 1
-        else:
-            A.append(a[i - 1]); B.append("-"); i -= 1
-    return "".join(reversed(A)), "".join(reversed(B))
 
 
 k12 = fetch(*K12)

@@ -215,54 +215,129 @@ Treat the claim as uninspected.
 
 Reproduce the whole thing from the public records:
 `python3 -I scripts/yabq_frameshift.py` (fetches both loci, aligns them, finds the
-deletion, restores it). `scripts/sw_align.py` is the dependency-free
+deletion, restores it). `python3 -I scripts/yddk_frameshift.py` does the same for yddK/yddJ. `scripts/sw_align.py` is the dependency-free
 Smith-Waterman used for the protein alignments.
 
 ### Scanning for more of them
 
 If yabP/yabQ is one gene written as two, how many others are? `split_orf_pairs.py`
-narrows the proteome to pairs with yabP/yabQ's arrangement — adjacent, same strand,
-close enough to be one gene, and in different reading frames:
+narrows the proteome to pairs with that arrangement — adjacent, same strand, close
+enough to be one gene:
 
 | | n |
 |---|---:|
-| adjacent same-strand pairs, gap −30 to +40 nt, different frame | 1,169 |
-| of those, no experimental evidence on either side | 179 |
-| shortlisted for testing | 67 |
+| adjacent same-strand pairs, gap −120 to +100 nt, not characterised on both sides | 790 |
+| of those, no experimental evidence on either side | 304 |
+| of those, in the same reading frame | 194 |
+| of those, carrying a UniProt truncation or pseudogene note | 91 |
+| shortlisted and tested | 360 |
 
-The arrangement decides nothing on its own. A 4 bp `ATGA` overlap is normal between
-genuinely separate genes in an operon, and most of the 1,169 are exactly that.
-`split_orf_scan.py` runs the test that settled yabQ: find a full-length relative,
-then ask whether both pieces map to non-overlapping parts of it in the right order.
+The first version of this filter required the two halves to be in different frames and
+required no experimental evidence on either side. Both conditions were wrong, and both
+were caught by running known splits through as controls. `ygeO`/`ygeN` is split by an
+IS2H insertion that leaves the halves in the same frame, and a premature stop splits a
+gene without shifting frame at all; 194 of the 790 pairs are same-frame. `yjjP`/`yjjB`
+is a split ThrE-family transporter that is one protein in other organisms, and both
+halves are 1C, so the evidence filter discarded it. Frame is now ranked on rather than
+required, and a pair is dropped only when it is characterised on *both* sides.
 
-**One of the 67 passes, and it is yabP/yabQ.** The other 66 split two ways: 34 have a
-relative of the right length but the pieces do not tile it (they overlap the same
-region, or sit in the wrong order), and 32 have no relative long enough to be the
-unsplit gene. The second group is a real negative, not a gap in coverage — every one
-of those clusters was checked and holds tens to thousands of members, with the longest
-still shorter than the two fragments combined. Operon neighbours like `fliQ`/`fliR`,
-`ddpB`/`ddpA`, `ynfG`/`ynfH` and `flgC`/`flgD` are rejected exactly as they should be.
+The arrangement decides nothing on its own — a 4 bp `ATGA` overlap is normal between
+genuinely separate genes in an operon. `split_orf_scan.py` runs the test that settled
+yabQ: find a full-length relative, then ask whether both pieces map to non-overlapping
+parts of it in the right order.
 
-Three things the control caught, worth stating because each produced a clean-looking
-run of nothing:
+**20 of the 360 pass.** Of the rest, 133 have a relative of the right length but the
+pieces do not tile it — they overlap the same region, or sit in the wrong order — and
+207 have no relative long enough to be the unsplit gene. Operon neighbours like
+`fliQ`/`fliR`, `ddpB`/`ddpA`, `ynfG`/`ynfH` and `flgC`/`flgD` are rejected as they
+should be.
+
+**Ten of the twenty hits are IS3-family transposases**: `insC1`–`insC6` with
+`insD1`–`insD6`, and `insE2`–`insE5` with `insF2`–`insF5`. These are correct detections
+of a frameshift that is not damage. IS2 and IS3 elements encode their transposase as
+two overlapping reading frames and make the active enzyme by a programmed −1
+ribosomal frameshift, so the single-ORF relatives the scan matches them to are the
+fused transposase. They pass the test because the mechanism is real, not because the
+genes are broken. They are also the reason the scan is worth trusting on the rest: a
+test that could not find these would not find anything.
+
+One hit is an artifact. `mdtG`+`msyB` matches a 725 aa protein from *Acrobeloides
+nanus*, a nematode — two unrelated *E. coli* proteins, an MFS transporter and an acidic
+protein, both at 98–100% identity to one animal-assembly entry, covering 67% of it.
+That is bacterial sequence in a eukaryotic assembly, not a split gene.
+
+The nine that remain:
+
+| pair | aa | tier | intact relative | identity | span | gap between the aligned ends |
+|---|---|---|---|---:|---:|---:|
+| `yabP`+`yabQ` | 216+52 | 3B/3A | UPI000DF1C812, 263 aa | 88%/63% | 100% | 4 aa |
+| `ypjC`+`ypjB` | 160+263 | 2B/2B | Q3YYK2_SHISS, 492 aa | 79%/86% | 100% | 73 aa |
+| `yddK`+`yddJ` | 318+111 | 2B/3B | A7ZLR3_ECO24, 443 aa | 99%/99% | 100% | 15 aa |
+| `yfaD`+`ypaA` | 299+61 | 2A/2B | UPI0006BD4C49, 346 aa | 54%/43% | 100% | 27 aa |
+| `yjbL`+`yjbM` | 84+235 | 3B/2B | A7ZUR9_ECO24, 340 aa | 83%/88% | 100% | 9 aa |
+| `yccF`+`yccS` | 148+717 | 2B/2B | UPI00052D8B44, 792 aa | 87%/73% | 100% | 1 aa |
+| `yheT`+`yheU` | 340+72 | 2B/2B | A0A0H3IDV7_PECPM, 417 aa | 69%/74% | 97% | 16 aa |
+| `nrfE`+`nrfF` | 552+127 | 2A/2A | UPI002577BF53, 787 aa | 72%/78% | 97% | 33 aa |
+| `glvC`+`glvB` | 368+161 | 2A/2A | A7ZTN6_ECO24, 625 aa | 100%/100% | 86% | 9 aa |
+
+Five carry a UniProt note that was written without reference to the neighbour, and in
+two cases the two notes are the two ends of the same statement:
+
+- `yddK` — "Missing about 125 C-terminal residues compared to orthologs."
+- `yddJ` — "Could be the product of a pseudogene, it is missing about 320 N-terminal residues compared to orthologs."
+- `ypjC` — "Missing about 300 C-terminal amino acids compared to orthologs."
+- `ypaA` — "Could be the product of a pseudogene."
+- `glvC` — "Is shorter than orthologs at the C-terminus by about 170 amino acids."
+
+318 + 125 = 443 and 111 + 320 = 431, against a relative of 443. Neither record names
+the other gene.
+
+`nrfE`/`nrfF` and `glvC`/`glvB` are most likely ancestral splits rather than breakage:
+the *nrf* operon works in K-12, and the two subunits correspond to one CcmF-like heme
+lyase elsewhere. The test cannot tell a gene split in *E. coli* from a pair fused in
+the relative, which is the same caution that applies to `yheT`/`yheU`.
+
+### yddK + yddJ
+
+`yddk_frameshift.py` runs the DNA test on the strongest new candidate, in the same
+form as the yabQ script. b1471 (`yddK`, 318 aa) and b1470 (`yddJ`, 111 aa) sit head to
+tail on the minus strand between `narU` and `yddL`, 38 nt apart; `yddJ` is already
+flagged a pseudogene in the K-12 annotation. *E. coli* E24377A carries the locus as one
+443 aa leucine-rich repeat protein.
+
+```
+MG1655 U00096.3:1544384-1545714 (-)  1331 nt
+intact CP000800.1:1647821-1649152 (-)  1332 nt
+Nucleotide identity across the locus: 1327/1332 (99.6%)
+  one indel: 1 nt deleted in MG1655 at chromosome 1,544,763
+That is codon 318 of yddK, which is 318 codons long.
+Put that 1 nt back and the locus reads as one ORF of 443 aa with no internal stop.
+yddJ's annotated 111 residues are the tail of that ORF: yes
+```
+
+One base, at `yddK`'s last codon, and the restored frame matches the intact protein
+residue for residue.
+
+Three limits on the result. The scan tested 360 of the 790 candidate pairs, ranked, not
+all of them. The test needs an intact relative to exist, so a gene split in every
+sequenced relative is invisible to it. And it only sees a split whose halves are both
+annotated as genes: `ilvX`/`ilvG`, `ygeO`/`ygeN` and `yjjP`/`yjjB` all failed as controls
+for that reason, either because the missing half was never called as a gene or because
+the fused relative is too distant to share a UniRef50 cluster.
+
+Three bugs the yabP/yabQ control caught, worth stating because each produced a
+clean-looking run of nothing:
 
 - the first version scored yabQ against *E. coli's own yabP* — UniRef lists members by
   UniProt ID (`YABP_ECOLI`) and the exclusion was by accession (`P39220`)
 - UniRef's member listing carries sequences for UniProtKB members only, which in yabP's
   cluster is 1 of 105; every UniParc relative silently disappeared
 - rate-limited requests were cached as empty results, which is indistinguishable from
-  a real negative
-- a cluster is served 500 members at a time and only the first page was read, so in
-  the ten largest clusters the longest relative — the one the test needs — could be
-  missed entirely
+  a real negative, and a cluster is served 500 members at a time with only the first
+  page read, so in large clusters the longest relative could be missed entirely
 
 yabP/yabQ is first in the shortlist for that reason: it has to pass before the rest of
 the run means anything.
-
-Two limits on the result. The scan tested 67 of the 179 candidate pairs, ranked, not
-all of them. And the test needs an intact relative to exist — a gene split in every
-sequenced relative is invisible to it. yabQ was findable precisely because espY1 is
-intact in other strains.
 
 ## Interactive table
 
@@ -324,7 +399,8 @@ Built from `docs/index.html` + `docs/genes.json` and served by GitHub Pages from
   `make_sankey.py` (figures/evidence_sankey.svg),
   `build_coords.py` (RefSeq GFF → genome coordinates),
   `build_fplasmid.py` (GenBank + UniProt → the F plasmid set, same ladder),
-  `yabq_frameshift.py` + `sw_align.py` (the yabP/yabQ frameshift, reproducible),
+  `yabq_frameshift.py` and `yddk_frameshift.py` + `nt_align.py` (the two frameshifts,
+  reproducible from the public records), `sw_align.py` (protein alignment),
   `split_orf_pairs.py` + `split_orf_scan.py` (the search for other split genes),
   `build_table_data.py` (merges everything into docs/*.json for the table)
 
